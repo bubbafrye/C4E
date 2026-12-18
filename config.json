@@ -1,0 +1,24 @@
+{
+  "artist": {
+    "name": "Melinda Hurst Frye",
+    "site": "https://www.mhurstfrye.com",
+    "focus": "soil science, forest ecology, and photography"
+  },
+  "schedule": {
+    "timezone": "America/Los_Angeles",
+    "send_time": "07:00"
+  },
+  "email": {
+    "enabled": false,
+    "recipients": [],
+    "from_name": "C4E Search",
+    "subject_prefix": "Arts opportunities"
+  },
+  "scan": {
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "chrome_path": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "request_timeout_seconds": 25,
+    "chrome_timeout_seconds": 45,
+    "polite_delay_seconds": 0.6
+  }
+}

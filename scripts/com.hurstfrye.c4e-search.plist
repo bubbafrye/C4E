@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.hurstfrye.c4e-search</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/jhf/Desktop/PROJ/C4E-search/scripts/run_daily.sh</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>7</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <key>WorkingDirectory</key>
+  <string>/Users/jhf/Desktop/PROJ/C4E-search</string>
+  <key>StandardOutPath</key>
+  <string>/Users/jhf/Desktop/PROJ/C4E-search/output/launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/jhf/Desktop/PROJ/C4E-search/output/launchd.err.log</string>
+</dict>
+</plist>

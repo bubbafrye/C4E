@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C4E Search · Opportunity Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <div>
+        <p class="eyebrow">C4E Search</p>
+        <h1>Arts opportunities</h1>
+        <p class="lede">Calls, grants, residencies, awards, commissions, and publications for Melinda Hurst Frye. Focus: soil science, forest ecology, and photography.</p>
+      </div>
+      <p class="updated" id="updated">Loading scan…</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats" aria-label="Scan totals">
+      <article><span id="stat-total">—</span><p>Open</p></article>
+      <article><span id="stat-strong">—</span><p>Strong matches</p></article>
+      <article><span id="stat-good">—</span><p>Good matches</p></article>
+      <article><span id="stat-soon">—</span><p>Due in 14 days</p></article>
+    </section>
+
+    <section class="controls" aria-label="Filters">
+      <label class="search">
+        <span>Search</span>
+        <input id="query" type="search" placeholder="Title, place, source, theme">
+      </label>
+      <label>
+        <span>Fit</span>
+        <select id="band">
+          <option value="all">All fits</option>
+          <option value="strong">Strong</option>
+          <option value="good">Good</option>
+          <option value="watch">Watch</option>
+        </select>
+      </label>
+      <label>
+        <span>Type</span>
+        <select id="type">
+          <option value="all">All types</option>
+        </select>
+      </label>
+      <label>
+        <span>Deadline</span>
+        <select id="deadline">
+          <option value="all">Any deadline</option>
+          <option value="14">Next 14 days</option>
+          <option value="30">Next 30 days</option>
+          <option value="rolling">Rolling</option>
+        </select>
+      </label>
+      <label>
+        <span>Sort</span>
+        <select id="sort">
+          <option value="score">Best fit</option>
+          <option value="deadline">Soonest deadline</option>
+          <option value="title">Title</option>
+        </select>
+      </label>
+    </section>
+
+    <p class="result-count" id="result-count"></p>
+    <section class="list" id="list" aria-live="polite"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
