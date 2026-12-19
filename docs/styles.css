@@ -21,7 +21,8 @@
   --radius-loose: 8px;
   --radius-square: 0;
   --stroke-thin: 1px;
-  --font-display: "Special Gothic Condensed One", sans-serif;
+  --font-display: "Ramaraja", serif;
+  --font-title: "Special Gothic Condensed One", sans-serif;
   --font-body: Inter, sans-serif;
   --font-statistic: "Source Serif 4", serif;
 }
@@ -38,10 +39,14 @@ html, body {
   line-height: 24px;
 }
 
-.page {
+.page,
+main {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 25px;
+}
+
+.page {
   width: min(1200px, 100%);
   margin: 0 auto;
   padding: 30px 50px;
@@ -51,7 +56,7 @@ html, body {
   display: flex;
   gap: 40px;
   align-items: center;
-  padding-bottom: 0;
+  padding: 20px 0;
   border-bottom: var(--stroke-thin) solid var(--border-subtle);
 }
 
@@ -66,13 +71,14 @@ html, body {
 h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 48px;
+  font-size: 56px;
   font-weight: 400;
   line-height: 54px;
 }
 
 .lede {
   margin: 0;
+  min-height: 72px;
   color: var(--text-secondary);
 }
 
@@ -98,7 +104,7 @@ h1 {
   border-radius: var(--radius-tight);
   background: var(--pine-800);
   color: #fff;
-  font-family: var(--font-display);
+  font-family: var(--font-title);
   font-size: 24px;
   font-weight: 400;
   line-height: 31px;
@@ -268,13 +274,14 @@ h1 {
 
 .result-count {
   margin: 0;
+  min-height: 60px;
   color: var(--text-secondary);
 }
 
 .list {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 25px;
   padding-bottom: var(--space-32);
 }
 
@@ -298,7 +305,7 @@ h1 {
   flex: 1 1 auto;
   min-width: 0;
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-title);
   font-size: 24px;
   font-weight: 400;
   line-height: 31px;
@@ -362,10 +369,5 @@ h1 {
   .field.search {
     width: 100%;
     flex-basis: auto;
-  }
-
-  h1 {
-    font-size: 40px;
-    line-height: 46px;
   }
 }
