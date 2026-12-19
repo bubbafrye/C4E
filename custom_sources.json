@@ -1,4 +1,9 @@
 {
-  "added": [],
+  "added": [
+    {
+      "url": "https://example.com",
+      "source": "example.com"
+    }
+  ],
   "removed": []
 }
