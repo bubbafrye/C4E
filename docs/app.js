@@ -41,28 +41,30 @@ const els = {
 };
 
 const FALLBACK_SOURCES = [
-  "Artwork Archive",
-  "Creative West / CaFE",
-  "CallForEntries",
-  "Artist Communities Alliance",
-  "On the Move",
-  "4Culture",
-  "ArtsWA",
-  "Seattle Office of Arts & Culture",
-  "Aperture",
-  "ArtConnect",
-  "Web search",
-  "W. Eugene Smith Fund",
-  "Creative Capital",
-  "Guggenheim Foundation",
-  "Vital Impacts",
-  "Sitka Center for Art and Ecology",
-  "Caldera",
-  "Lenscratch",
-  "Urban Soils Institute",
-  "Orion Magazine",
-  "Terrain.org",
+  { name: "Artwork Archive", url: "https://www.artworkarchive.com/" },
+  { name: "Creative West / CaFE", url: "https://opportunities.wearecreativewest.org/" },
+  { name: "CallForEntries", url: "https://www.callforentries.com/" },
+  { name: "Artist Communities Alliance", url: "https://artistcommunities.org/" },
+  { name: "On the Move", url: "https://on-the-move.org/" },
+  { name: "4Culture", url: "https://www.4culture.org/" },
+  { name: "ArtsWA", url: "https://www.arts.wa.gov/" },
+  { name: "Seattle Office of Arts & Culture", url: "https://www.seattle.gov/arts" },
+  { name: "Aperture", url: "https://aperture.org/" },
+  { name: "ArtConnect", url: "https://www.artconnect.com/" },
+  { name: "Web search", url: "" },
+  { name: "W. Eugene Smith Fund", url: "https://www.smithfund.org/eugene-smith-grant" },
+  { name: "Creative Capital", url: "https://creative-capital.org/creative-capital-award/" },
+  { name: "Guggenheim Foundation", url: "https://www.gf.org/program/john-simon-guggenheim-memorial-foundation-fellowship/" },
+  { name: "Vital Impacts", url: "https://vitalimpacts.org/pages/the-vital-impacts-environmental-photography-grant" },
+  { name: "Sitka Center for Art and Ecology", url: "https://www.sitkacenter.org/residencies" },
+  { name: "Caldera", url: "https://www.calderaarts.org/residencies" },
+  { name: "Lenscratch", url: "https://lenscratch.com/exhibitions/submit/" },
+  { name: "Urban Soils Institute", url: "https://urbansoils.org/aes-calling-the-curious-creative" },
+  { name: "Orion Magazine", url: "https://orionmagazine.org/submissions/" },
+  { name: "Terrain.org", url: "https://www.terrain.org/submit/" },
 ];
+
+const SOURCE_URLS = Object.fromEntries(FALLBACK_SOURCES.map((source) => [source.name, source.url]));
 
 
 function daysLeft(deadline) {
@@ -243,10 +245,26 @@ function applyScan(data) {
   render();
 }
 
+function sourceRecord(item) {
+  if (typeof item === "string") {
+    return { name: item, url: SOURCE_URLS[item] || "" };
+  }
+  return {
+    name: item.name || item.source || "",
+    url: item.url || SOURCE_URLS[item.name] || "",
+  };
+}
+
 function renderSources(sources) {
-  const names = sources && sources.length ? sources : FALLBACK_SOURCES;
-  state.sources = names;
-  els.sourcesList.innerHTML = names.map((name) => `<li>${escapeHtml(name)}</li>`).join("");
+  const records = (sources && sources.length ? sources : FALLBACK_SOURCES).map(sourceRecord);
+  state.sources = records;
+  els.sourcesList.innerHTML = records.map((source) => {
+    const label = escapeHtml(source.name);
+    const name = source.url
+      ? `<a class="source-name" href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${label}</a>`
+      : `<span class="source-name">${label}</span>`;
+    return `<li><div class="source-row">${name}<button class="button-secondary source-remove" type="button" data-source="${label}" aria-label="Remove ${label}"><span class="source-remove-fill" aria-hidden="true"></span><span class="source-remove-label">Remove</span></button></div></li>`;
+  }).join("");
 }
 
 function sourcesFocusable() {
@@ -262,6 +280,7 @@ function openSources() {
   document.body.classList.add("sources-open");
   document.querySelector(".page").setAttribute("inert", "");
   els.sourcesClose.focus();
+  refreshSources().catch(() => {});
 }
 
 function closeSources() {
@@ -305,6 +324,32 @@ async function findLocalScanner() {
     }
   }
   return null;
+}
+
+async function refreshSources() {
+  const base = await findLocalScanner();
+  if (base == null) return;
+  const response = await fetch(`${base}/sources`, { cache: "no-store" });
+  const payload = await response.json().catch(() => ({}));
+  if (response.ok && payload.sources) renderSources(payload.sources);
+}
+
+async function removeSource(name) {
+  const base = await findLocalScanner();
+  if (base == null) {
+    throw new Error("Start the local scan server, then remove the source again.");
+  }
+  const response = await fetch(`${base}/sources/remove`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ source: name }),
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok || !payload.ok) {
+    throw new Error(payload.error || "The source could not be removed.");
+  }
+  renderSources(payload.sources);
+  return payload;
 }
 
 async function addSource(url) {
@@ -400,6 +445,70 @@ els.sourcesOpen.addEventListener("click", openSources);
 els.sourcesClose.addEventListener("click", closeSources);
 els.sourcesScrim.addEventListener("click", closeSources);
 
+function wait(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function waitForFill(button) {
+  const fill = button.querySelector(".source-remove-fill");
+  return new Promise((resolve) => {
+    let settled = false;
+    const done = () => {
+      if (settled) return;
+      settled = true;
+      fill.removeEventListener("transitionend", onEnd);
+      resolve();
+    };
+    const onEnd = (event) => {
+      if (event.propertyName === "left") done();
+    };
+    fill.addEventListener("transitionend", onEnd);
+    setTimeout(done, 1300);
+  });
+}
+
+async function playRemoveAnimation(button) {
+  const label = button.querySelector(".source-remove-label");
+  button.classList.add("is-removing");
+  button.setAttribute("aria-busy", "true");
+  if (prefersReducedMotion()) {
+    button.classList.add("is-removed");
+    if (label) label.textContent = "Removed";
+    return;
+  }
+  await new Promise((resolve) => requestAnimationFrame(resolve));
+  button.classList.add("is-filling");
+  await waitForFill(button);
+  await wait(150);
+  button.classList.add("is-removed");
+  if (label) label.textContent = "Removed";
+  await wait(10);
+}
+
+els.sourcesList.addEventListener("click", async (event) => {
+  const button = event.target.closest(".source-remove");
+  if (!button || button.classList.contains("is-removing")) return;
+  const source = button.dataset.source;
+  try {
+    await playRemoveAnimation(button);
+    els.sourceAddStatus.textContent = "Removing source…";
+    const payload = await removeSource(source);
+    els.sourceAddStatus.textContent = payload.published
+      ? "Source removed and published."
+      : ("Source removed locally. " + (payload.publish_error || "Publish failed."));
+  } catch (error) {
+    button.classList.remove("is-removing", "is-filling", "is-removed");
+    button.removeAttribute("aria-busy");
+    const label = button.querySelector(".source-remove-label");
+    if (label) label.textContent = "Remove";
+    els.sourceAddStatus.textContent = error.message;
+  }
+});
+
 els.sourceAdd.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (els.sourceAddButton.disabled) return;
@@ -442,7 +551,7 @@ document.addEventListener("keydown", (event) => {
 
 renderSources();
 
-load().catch((error) => {
+load().then(() => refreshSources()).catch((error) => {
   els.updated.textContent = error.message;
   els.list.innerHTML = `<p class="empty">The dashboard could not load the latest scan.</p>`;
 });

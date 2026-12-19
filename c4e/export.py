@@ -3,7 +3,7 @@ import os
 from datetime import datetime
 
 from c4e.digest import active_items
-from c4e.sources import scan_source_names
+from c4e.sources import scan_source_records
 from c4e.util import days_until
 
 
@@ -46,7 +46,7 @@ def export_dashboard(root, items, generated_at=None):
             "good": sum(1 for item in public_items if item["band"] == "good"),
             "soon": sum(1 for item in public_items if item["days_left"] is not None and item["days_left"] <= 14),
         },
-        "sources": scan_source_names(),
+        "sources": scan_source_records(),
         "items": public_items,
     }
     path = os.path.join(docs, "opportunities.json")

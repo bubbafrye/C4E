@@ -11,6 +11,8 @@
   --pine-800: #314c34;
   --pine-950: #222d21;
   --pine-hover: #426448;
+  --remove-fill: #488179;
+  --remove-done: #9b4a39;
   --stone-50: #f8f6ee;
   --badge-hue-coral: #ffebe9;
   --badge-hue-apricot: #ffecdf;
@@ -526,6 +528,105 @@ body.sources-open .page {
 .source-list li:first-child {
   border-top: 0;
   padding-top: 0;
+}
+
+.source-row {
+  display: flex;
+  gap: var(--space-12);
+  align-items: center;
+  justify-content: space-between;
+  min-height: 34px;
+}
+
+.source-name {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.source-list li:hover .source-name[href],
+.source-list li:focus-within .source-name[href] {
+  color: var(--text-accent);
+  text-decoration: underline;
+  text-underline-position: from-font;
+}
+
+.source-name:focus-visible {
+  outline: 3px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+.source-remove {
+  position: relative;
+  flex: none;
+  width: 85px;
+  min-width: 85px;
+  padding-right: 0;
+  padding-left: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.source-remove-fill {
+  position: absolute;
+  top: 0;
+  left: -100px;
+  width: 93px;
+  height: 34px;
+  background: var(--remove-fill);
+}
+
+.source-remove-label {
+  position: relative;
+  z-index: 1;
+}
+
+.source-remove.is-filling .source-remove-fill {
+  left: -7px;
+  transition: left 1.2s ease-out;
+}
+
+.source-remove.is-removing,
+.source-remove.is-removing:hover,
+.source-remove.is-removing:active {
+  background: var(--pine-800);
+}
+
+.source-remove.is-removed,
+.source-remove.is-removed:hover,
+.source-remove.is-removed:active {
+  background: var(--remove-done);
+  transition: background 10ms linear;
+}
+
+.source-remove.is-removed .source-remove-fill {
+  opacity: 0;
+  transition: opacity 10ms linear;
+}
+
+.source-list li:hover .source-remove,
+.source-list li:focus-within .source-remove,
+.source-remove.is-removing,
+.source-remove.is-removed {
+  opacity: 1;
+}
+
+.source-list li:hover .source-remove,
+.source-list li:focus-within .source-remove {
+  pointer-events: auto;
+}
+
+.source-remove.is-removing,
+.source-remove.is-removed {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .source-remove.is-filling .source-remove-fill,
+  .source-remove.is-removed,
+  .source-remove.is-removed .source-remove-fill {
+    transition: none;
+  }
 }
 
 .source-add {

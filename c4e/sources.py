@@ -406,6 +406,21 @@ SCAN_SOURCES = [
     "Web search",
 ] + [source for source, _url, _title in WATCH_PAGES]
 
+SOURCE_HOME = {
+    "Artwork Archive": "https://www.artworkarchive.com/",
+    "Creative West / CaFE": "https://opportunities.wearecreativewest.org/",
+    "CallForEntries": "https://www.callforentries.com/",
+    "Artist Communities Alliance": "https://artistcommunities.org/",
+    "On the Move": "https://on-the-move.org/",
+    "4Culture": "https://www.4culture.org/",
+    "ArtsWA": "https://www.arts.wa.gov/",
+    "Seattle Office of Arts & Culture": "https://www.seattle.gov/arts",
+    "Aperture": "https://aperture.org/",
+    "ArtConnect": "https://www.artconnect.com/",
+    "Web search": "",
+}
+SOURCE_HOME.update({source: url for source, url, _title in WATCH_PAGES})
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CUSTOM_SOURCES_FILE = os.path.join(ROOT, "custom_sources.json")
 
@@ -425,36 +440,89 @@ def source_name_from_url(url):
     return host
 
 
-def load_custom_sources():
+def load_source_state():
     if not os.path.exists(CUSTOM_SOURCES_FILE):
-        return []
+        return {"added": [], "removed": []}
     with open(CUSTOM_SOURCES_FILE, "r") as handle:
         data = json.load(handle)
-    return data if isinstance(data, list) else []
+    if isinstance(data, list):
+        return {"added": data, "removed": []}
+    if isinstance(data, dict):
+        return {
+            "added": data.get("added") if isinstance(data.get("added"), list) else [],
+            "removed": data.get("removed") if isinstance(data.get("removed"), list) else [],
+        }
+    return {"added": [], "removed": []}
+
+
+def save_source_state(state):
+    with open(CUSTOM_SOURCES_FILE, "w") as handle:
+        json.dump(state, handle, indent=2)
+        handle.write("\n")
+
+
+def load_custom_sources():
+    return load_source_state()["added"]
+
+
+def load_removed_sources():
+    return load_source_state()["removed"]
+
+
+def source_enabled(name):
+    return name not in load_removed_sources()
+
+
+def scan_source_records():
+    records = []
+    seen = set()
+    for name in SCAN_SOURCES:
+        if not source_enabled(name):
+            continue
+        records.append({"name": name, "url": SOURCE_HOME.get(name, "")})
+        seen.add(name)
+    for item in load_custom_sources():
+        name = item.get("source")
+        if not name or name in seen or not source_enabled(name):
+            continue
+        records.append({"name": name, "url": item.get("url") or ""})
+        seen.add(name)
+    return records
 
 
 def scan_source_names():
-    names = list(SCAN_SOURCES)
-    for item in load_custom_sources():
-        name = item.get("source")
-        if name and name not in names:
-            names.append(name)
-    return names
+    return [record["name"] for record in scan_source_records()]
 
 
 def add_custom_source(url):
     url = normalize_source_url(url)
-    custom = load_custom_sources()
+    state = load_source_state()
     existing = {page[1] for page in WATCH_PAGES}
-    existing.update(item.get("url") for item in custom)
+    existing.update(item.get("url") for item in state["added"])
     if url in existing:
         raise ValueError("That source is already on the list")
     entry = {"url": url, "source": source_name_from_url(url)}
-    custom.append(entry)
-    with open(CUSTOM_SOURCES_FILE, "w") as handle:
-        json.dump(custom, handle, indent=2)
-        handle.write("\n")
+    state["added"].append(entry)
+    if entry["source"] in state["removed"]:
+        state["removed"] = [name for name in state["removed"] if name != entry["source"]]
+    save_source_state(state)
     return entry
+
+
+def remove_source(name):
+    name = (name or "").strip()
+    if not name:
+        raise ValueError("Choose a source to remove")
+    state = load_source_state()
+    known = set(SCAN_SOURCES)
+    known.update(item.get("source") for item in state["added"])
+    if name not in known:
+        raise ValueError("That source is not on the list")
+    state["added"] = [item for item in state["added"] if item.get("source") != name]
+    if name in SCAN_SOURCES and name not in state["removed"]:
+        state["removed"].append(name)
+    save_source_state(state)
+    return scan_source_records()
 
 
 SEARCH_QUERIES = [
@@ -470,109 +538,122 @@ def collect(fetcher):
     found = []
     notes = []
 
-    aa_urls = [
-        "https://www.artworkarchive.com/call-for-entry?opportunity_category_filter=7",
-        "https://www.artworkarchive.com/call-for-entry?opportunity_category_filter=7&page=2",
-        "https://www.artworkarchive.com/call-for-entry?opportunity_category_filter=7&page=3",
-        "https://www.artworkarchive.com/call-for-entry",
-        "https://www.artworkarchive.com/call-for-entry?page=2",
-    ]
-    for url in aa_urls:
-        html = fetcher.get(url, js=True)
+    if source_enabled("Artwork Archive"):
+        aa_urls = [
+            "https://www.artworkarchive.com/call-for-entry?opportunity_category_filter=7",
+            "https://www.artworkarchive.com/call-for-entry?opportunity_category_filter=7&page=2",
+            "https://www.artworkarchive.com/call-for-entry?opportunity_category_filter=7&page=3",
+            "https://www.artworkarchive.com/call-for-entry",
+            "https://www.artworkarchive.com/call-for-entry?page=2",
+        ]
+        for url in aa_urls:
+            html = fetcher.get(url, js=True)
+            if html:
+                found.extend(parse_artwork_archive(html))
+            else:
+                notes.append("Artwork Archive failed: " + url)
+
+    if source_enabled("Creative West / CaFE"):
+        cw_urls = [
+            "https://opportunities.wearecreativewest.org/search?keyword=photography",
+            "https://opportunities.wearecreativewest.org/search?keyword=ecology",
+            "https://opportunities.wearecreativewest.org/search?keyword=environment",
+            "https://opportunities.wearecreativewest.org/search?keyword=grant",
+            "https://opportunities.wearecreativewest.org/",
+        ]
+        for url in cw_urls:
+            html = fetcher.get(url, js=True)
+            if html:
+                found.extend(parse_creative_west(html))
+            else:
+                notes.append("Creative West failed: " + url)
+
+    if source_enabled("CallForEntries"):
+        for url in [
+            "https://www.callforentries.com/category/photography/",
+            "https://www.callforentries.com/category/photography/?page=2",
+            "https://www.callforentries.com/category/photography/residencies/",
+            "https://www.callforentries.com/category/photography/publications/",
+        ]:
+            html = fetcher.get(url)
+            if html:
+                found.extend(parse_callforentries(html))
+            else:
+                notes.append("CallForEntries failed: " + url)
+
+    if source_enabled("Artist Communities Alliance"):
+        for url in [
+            "https://artistcommunities.org/directory/open-calls",
+            "https://artistcommunities.org/directory/ongoing-open-calls",
+        ]:
+            html = fetcher.get(url)
+            if html:
+                found.extend(parse_aca(html))
+            else:
+                notes.append("ACA failed: " + url)
+
+    if source_enabled("On the Move"):
+        for url in [
+            "https://on-the-move.org/news",
+            "https://on-the-move.org/news?page=1",
+            "https://on-the-move.org/news?page=2",
+        ]:
+            html = fetcher.get(url)
+            if html:
+                found.extend(parse_on_the_move(html))
+            else:
+                notes.append("On the Move failed: " + url)
+
+    if source_enabled("4Culture"):
+        html = fetcher.get("https://www.4culture.org/grants-artist-calls/")
         if html:
-            found.extend(parse_artwork_archive(html))
+            found.extend(parse_4culture(html))
         else:
-            notes.append("Artwork Archive failed: " + url)
+            notes.append("4Culture failed")
 
-    cw_urls = [
-        "https://opportunities.wearecreativewest.org/search?keyword=photography",
-        "https://opportunities.wearecreativewest.org/search?keyword=ecology",
-        "https://opportunities.wearecreativewest.org/search?keyword=environment",
-        "https://opportunities.wearecreativewest.org/search?keyword=grant",
-        "https://opportunities.wearecreativewest.org/",
-    ]
-    for url in cw_urls:
-        html = fetcher.get(url, js=True)
+    if source_enabled("ArtsWA"):
+        html = fetcher.get("https://www.arts.wa.gov/grants/")
         if html:
-            found.extend(parse_creative_west(html))
+            found.extend(parse_artswa(html))
         else:
-            notes.append("Creative West failed: " + url)
+            notes.append("ArtsWA failed")
 
-    for url in [
-        "https://www.callforentries.com/category/photography/",
-        "https://www.callforentries.com/category/photography/?page=2",
-        "https://www.callforentries.com/category/photography/residencies/",
-        "https://www.callforentries.com/category/photography/publications/",
-    ]:
-        html = fetcher.get(url)
+    if source_enabled("Seattle Office of Arts & Culture"):
+        html = fetcher.get("https://www.seattle.gov/arts/programs/grants")
         if html:
-            found.extend(parse_callforentries(html))
+            found.extend(parse_seattle_arts(html))
         else:
-            notes.append("CallForEntries failed: " + url)
+            notes.append("Seattle Arts failed")
 
-    for url in [
-        "https://artistcommunities.org/directory/open-calls",
-        "https://artistcommunities.org/directory/ongoing-open-calls",
-    ]:
-        html = fetcher.get(url)
+    if source_enabled("Aperture"):
+        html = fetcher.get("https://aperture.org/calls-for-entry/")
         if html:
-            found.extend(parse_aca(html))
+            found.extend(parse_aperture(html))
         else:
-            notes.append("ACA failed: " + url)
+            notes.append("Aperture failed")
 
-    for url in [
-        "https://on-the-move.org/news",
-        "https://on-the-move.org/news?page=1",
-        "https://on-the-move.org/news?page=2",
-    ]:
-        html = fetcher.get(url)
+    if source_enabled("ArtConnect"):
+        html = fetcher.get("https://www.magazine.artconnect.com/artist-opportunities/photography")
         if html:
-            found.extend(parse_on_the_move(html))
+            found.extend(parse_artconnect(html))
         else:
-            notes.append("On the Move failed: " + url)
+            notes.append("ArtConnect failed")
 
-    html = fetcher.get("https://www.4culture.org/grants-artist-calls/")
-    if html:
-        found.extend(parse_4culture(html))
-    else:
-        notes.append("4Culture failed")
-
-    html = fetcher.get("https://www.arts.wa.gov/grants/")
-    if html:
-        found.extend(parse_artswa(html))
-    else:
-        notes.append("ArtsWA failed")
-
-    html = fetcher.get("https://www.seattle.gov/arts/programs/grants")
-    if html:
-        found.extend(parse_seattle_arts(html))
-    else:
-        notes.append("Seattle Arts failed")
-
-    html = fetcher.get("https://aperture.org/calls-for-entry/")
-    if html:
-        found.extend(parse_aperture(html))
-    else:
-        notes.append("Aperture failed")
-
-    html = fetcher.get("https://www.magazine.artconnect.com/artist-opportunities/photography")
-    if html:
-        found.extend(parse_artconnect(html))
-    else:
-        notes.append("ArtConnect failed")
-
-    html = fetcher.get("https://www.magazine.artconnect.com/artist-opportunities/nature-lover-opportunities")
-    if html:
-        found.extend(parse_artconnect(html))
-
-    for query in SEARCH_QUERIES:
-        html = fetcher.get("https://html.duckduckgo.com/html/?q=" + quote_plus(query))
+        html = fetcher.get("https://www.magazine.artconnect.com/artist-opportunities/nature-lover-opportunities")
         if html:
-            found.extend(parse_ddg(html))
-        else:
-            notes.append("Web search failed: " + query)
+            found.extend(parse_artconnect(html))
+
+    if source_enabled("Web search"):
+        for query in SEARCH_QUERIES:
+            html = fetcher.get("https://html.duckduckgo.com/html/?q=" + quote_plus(query))
+            if html:
+                found.extend(parse_ddg(html))
+            else:
+                notes.append("Web search failed: " + query)
 
     for source, url, title in WATCH_PAGES:
+        if not source_enabled(source):
+            continue
         html = fetcher.get(url)
         if html:
             found.extend(parse_watch_page(html, url, source, title))
@@ -582,6 +663,8 @@ def collect(fetcher):
     for item in load_custom_sources():
         url = item.get("url")
         source = item.get("source") or source_name_from_url(url)
+        if not source_enabled(source):
+            continue
         html = fetcher.get(url)
         if html:
             found.extend(parse_watch_page(html, url, source))

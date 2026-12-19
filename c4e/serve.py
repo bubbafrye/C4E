@@ -6,7 +6,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
 from c4e.run import ROOT, main as run_scan
-from c4e.sources import add_custom_source, scan_source_names
+from c4e.sources import add_custom_source, remove_source, scan_source_records
 
 
 HOST = "127.0.0.1"
@@ -80,7 +80,7 @@ class DashboardHandler(SimpleHTTPRequestHandler):
             self._json(200, {"ok": True, "scanning": SCAN_LOCK.locked()})
             return
         if path == "/sources":
-            self._json(200, {"ok": True, "sources": scan_source_names()})
+            self._json(200, {"ok": True, "sources": scan_source_records()})
             return
         super().do_GET()
 
@@ -96,20 +96,19 @@ class DashboardHandler(SimpleHTTPRequestHandler):
             except Exception as error:
                 self._json(500, {"ok": False, "error": str(error)})
                 return
-            published = True
-            publish_error = ""
+            self._json(200, self._source_result(entry=entry))
+            return
+        if path == "/sources/remove":
             try:
-                publish_custom_sources()
+                payload = self._read_json()
+                remove_source(payload.get("source"))
+            except ValueError as error:
+                self._json(400, {"ok": False, "error": str(error)})
+                return
             except Exception as error:
-                published = False
-                publish_error = str(error)
-            self._json(200, {
-                "ok": True,
-                "source": entry,
-                "sources": scan_source_names(),
-                "published": published,
-                "publish_error": publish_error,
-            })
+                self._json(500, {"ok": False, "error": str(error)})
+                return
+            self._json(200, self._source_result())
             return
         if path != "/scan":
             self._json(404, {"ok": False, "error": "Not found"})
@@ -136,6 +135,24 @@ class DashboardHandler(SimpleHTTPRequestHandler):
 
     def log_message(self, format, *args):
         print("[%s] %s" % (self.log_date_time_string(), format % args))
+
+    def _source_result(self, entry=None):
+        published = True
+        publish_error = ""
+        try:
+            publish_custom_sources()
+        except Exception as error:
+            published = False
+            publish_error = str(error)
+        payload = {
+            "ok": True,
+            "sources": scan_source_records(),
+            "published": published,
+            "publish_error": publish_error,
+        }
+        if entry is not None:
+            payload["source"] = entry
+        return payload
 
     def _read_json(self):
         length = int(self.headers.get("Content-Length") or 0)
