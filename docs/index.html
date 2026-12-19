@@ -59,15 +59,16 @@
             <img class="chevron" src="assets/down-chevron.svg" alt="" width="14" height="14">
           </span>
         </label>
-        <label class="field">
-          <span>Type</span>
+        <div class="field">
+          <span id="type-label">Type</span>
           <span class="select-wrap">
-            <select id="type">
-              <option value="all">All types</option>
-            </select>
+            <button class="type-toggle" id="type" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="type-menu" aria-labelledby="type-label type-summary">
+              <span id="type-summary">All types</span>
+            </button>
             <img class="chevron" src="assets/down-chevron.svg" alt="" width="14" height="14">
+            <div class="type-menu" id="type-menu" role="group" aria-labelledby="type-label" hidden></div>
           </span>
-        </label>
+        </div>
         <label class="field">
           <span>Deadline</span>
           <span class="select-wrap">
@@ -93,9 +94,23 @@
         </label>
       </section>
 
-      <p class="result-count" id="result-count"></p>
+      <div class="results-bar">
+        <p class="result-count" id="result-count"></p>
+        <button class="button-secondary" id="sources-open" type="button" aria-haspopup="dialog" aria-controls="sources-dialog" aria-expanded="false">Sources</button>
+      </div>
       <section class="list" id="list" aria-live="polite"></section>
     </main>
+  </div>
+
+  <div class="scrim" id="sources-scrim" hidden></div>
+  <div class="popover" id="sources-dialog" role="dialog" aria-modal="true" aria-labelledby="sources-title" tabindex="-1" hidden>
+    <div class="popover-head">
+      <h2 id="sources-title">Sources</h2>
+      <button class="button-icon" id="sources-close" type="button" aria-label="Close">
+        <span class="button-icon-face" aria-hidden="true"></span>
+      </button>
+    </div>
+    <ul class="source-list" id="sources-list"></ul>
   </div>
 
   <script src="app.js"></script>

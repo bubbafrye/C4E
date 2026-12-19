@@ -4,7 +4,9 @@ const state = {
   items: [],
   query: "",
   band: "all",
-  type: "all",
+  types: new Set(),
+  availableTypes: [],
+  typesReady: false,
   deadline: "all",
   sort: "score",
   dataBase: "",
@@ -20,11 +22,42 @@ const els = {
   query: document.getElementById("query"),
   band: document.getElementById("band"),
   type: document.getElementById("type"),
+  typeSummary: document.getElementById("type-summary"),
+  typeMenu: document.getElementById("type-menu"),
   deadline: document.getElementById("deadline"),
   sort: document.getElementById("sort"),
   count: document.getElementById("result-count"),
   list: document.getElementById("list"),
+  sourcesOpen: document.getElementById("sources-open"),
+  sourcesClose: document.getElementById("sources-close"),
+  sourcesScrim: document.getElementById("sources-scrim"),
+  sourcesDialog: document.getElementById("sources-dialog"),
+  sourcesList: document.getElementById("sources-list"),
 };
+
+const FALLBACK_SOURCES = [
+  "Artwork Archive",
+  "Creative West / CaFE",
+  "CallForEntries",
+  "Artist Communities Alliance",
+  "On the Move",
+  "4Culture",
+  "ArtsWA",
+  "Seattle Office of Arts & Culture",
+  "Aperture",
+  "ArtConnect",
+  "Web search",
+  "W. Eugene Smith Fund",
+  "Creative Capital",
+  "Guggenheim Foundation",
+  "Vital Impacts",
+  "Sitka Center for Art and Ecology",
+  "Caldera",
+  "Lenscratch",
+  "Urban Soils Institute",
+  "Orion Magazine",
+  "Terrain.org",
+];
 
 const badgeLabel = {
   strong: "strong",
@@ -65,7 +98,7 @@ function matches(item) {
 
   if (state.query && !haystack.includes(state.query)) return false;
   if (state.band !== "all" && item.band !== state.band) return false;
-  if (state.type !== "all" && item.type !== state.type) return false;
+  if (!state.types.has(item.type)) return false;
 
   const left = daysLeft(item.deadline);
   if (state.deadline === "rolling" && item.deadline !== "rolling") return false;
@@ -132,19 +165,68 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
+function typeLabel(type) {
+  return type[0].toUpperCase() + type.slice(1);
+}
+
+function selectedTypes() {
+  return state.availableTypes.filter((type) => state.types.has(type));
+}
+
+function updateTypeSummary() {
+  const selected = selectedTypes();
+  if (!selected.length) els.typeSummary.textContent = "No types";
+  else if (selected.length === state.availableTypes.length) els.typeSummary.textContent = "All types";
+  else if (selected.length === 1) els.typeSummary.textContent = typeLabel(selected[0]);
+  else els.typeSummary.textContent = `${selected.length} types`;
+}
+
+function syncTypeChecks() {
+  const all = els.typeMenu.querySelector("#type-all");
+  const boxes = [...els.typeMenu.querySelectorAll("input[data-type]")];
+  for (const box of boxes) box.checked = state.types.has(box.dataset.type);
+  if (!all) return;
+  const selected = selectedTypes().length;
+  all.checked = selected === state.availableTypes.length && selected > 0;
+  all.indeterminate = selected > 0 && selected < state.availableTypes.length;
+  updateTypeSummary();
+}
+
 function fillTypes(items) {
-  const current = els.type.value;
-  els.type.innerHTML = `<option value="all">All types</option>`;
   const types = [...new Set(items.map((item) => item.type).filter(Boolean))].sort();
-  for (const type of types) {
-    const option = document.createElement("option");
-    option.value = type;
-    option.textContent = type[0].toUpperCase() + type.slice(1);
-    els.type.appendChild(option);
+  if (!state.typesReady) {
+    state.types = new Set(types);
+    state.typesReady = true;
+  } else {
+    const previous = new Set(state.availableTypes);
+    const next = new Set([...state.types].filter((type) => types.includes(type)));
+    for (const type of types) {
+      if (!previous.has(type)) next.add(type);
+    }
+    state.types = next;
   }
-  if ([...els.type.options].some((option) => option.value === current)) {
-    els.type.value = current;
-  }
+  state.availableTypes = types;
+  els.typeMenu.innerHTML = [
+    `<label class="type-option"><input id="type-all" type="checkbox"> All types</label>`,
+    ...types.map((type) => `<label class="type-option"><input type="checkbox" data-type="${escapeHtml(type)}"> ${escapeHtml(typeLabel(type))}</label>`),
+  ].join("");
+  syncTypeChecks();
+}
+
+function typeMenuOpen() {
+  return !els.typeMenu.hidden;
+}
+
+function openTypeMenu() {
+  els.typeMenu.hidden = false;
+  els.type.setAttribute("aria-expanded", "true");
+}
+
+function closeTypeMenu({ restoreFocus = false } = {}) {
+  if (els.typeMenu.hidden) return;
+  els.typeMenu.hidden = true;
+  els.type.setAttribute("aria-expanded", "false");
+  if (restoreFocus) els.type.focus();
 }
 
 function applyScan(data) {
@@ -157,7 +239,37 @@ function applyScan(data) {
     ? formatScanTime(data.generated_at)
     : "last: scan time unavailable";
   fillTypes(state.items);
+  renderSources(data.sources);
   render();
+}
+
+function renderSources(sources) {
+  const names = sources && sources.length ? sources : FALLBACK_SOURCES;
+  els.sourcesList.innerHTML = names.map((name) => `<li>${escapeHtml(name)}</li>`).join("");
+}
+
+function sourcesFocusable() {
+  return [...els.sourcesDialog.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])")]
+    .filter((node) => !node.disabled);
+}
+
+function openSources() {
+  closeTypeMenu();
+  els.sourcesScrim.hidden = false;
+  els.sourcesDialog.hidden = false;
+  els.sourcesOpen.setAttribute("aria-expanded", "true");
+  document.body.classList.add("sources-open");
+  document.querySelector(".page").setAttribute("inert", "");
+  els.sourcesClose.focus();
+}
+
+function closeSources() {
+  els.sourcesScrim.hidden = true;
+  els.sourcesDialog.hidden = true;
+  els.sourcesOpen.setAttribute("aria-expanded", "false");
+  document.body.classList.remove("sources-open");
+  document.querySelector(".page").removeAttribute("inert");
+  els.sourcesOpen.focus();
 }
 
 function dataUrl(path) {
@@ -208,13 +320,45 @@ async function runLocalScan() {
   await load({ refresh: true });
 }
 
-for (const key of ["query", "band", "type", "deadline", "sort"]) {
+for (const key of ["query", "band", "deadline", "sort"]) {
   els[key].addEventListener("input", () => {
     state[key] = els[key].value.trim().toLowerCase();
     if (key !== "query") state[key] = els[key].value;
     render();
   });
 }
+
+els.type.addEventListener("click", (event) => {
+  event.stopPropagation();
+  if (typeMenuOpen()) closeTypeMenu();
+  else openTypeMenu();
+});
+
+els.typeMenu.addEventListener("click", (event) => {
+  event.stopPropagation();
+});
+
+els.typeMenu.addEventListener("change", (event) => {
+  const input = event.target;
+  if (input.id === "type-all") {
+    state.types = input.checked ? new Set(state.availableTypes) : new Set();
+  } else if (input.dataset.type) {
+    if (input.checked) state.types.add(input.dataset.type);
+    else state.types.delete(input.dataset.type);
+  }
+  syncTypeChecks();
+  render();
+});
+
+document.addEventListener("click", () => {
+  closeTypeMenu();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || !typeMenuOpen()) return;
+  event.preventDefault();
+  closeTypeMenu({ restoreFocus: true });
+});
 
 els.scan.addEventListener("click", async () => {
   if (els.scan.disabled) return;
@@ -232,6 +376,34 @@ els.scan.addEventListener("click", async () => {
     els.scan.textContent = "Scan Now";
   }
 });
+
+els.sourcesOpen.addEventListener("click", openSources);
+els.sourcesClose.addEventListener("click", closeSources);
+els.sourcesScrim.addEventListener("click", closeSources);
+
+document.addEventListener("keydown", (event) => {
+  if (els.sourcesDialog.hidden) return;
+  if (event.key === "Escape" && typeMenuOpen()) return;
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeSources();
+    return;
+  }
+  if (event.key !== "Tab") return;
+  const nodes = sourcesFocusable();
+  if (!nodes.length) return;
+  const first = nodes[0];
+  const last = nodes[nodes.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});
+
+renderSources();
 
 load().catch((error) => {
   els.updated.textContent = error.message;

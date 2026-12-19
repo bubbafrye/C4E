@@ -390,6 +390,20 @@ WATCH_PAGES = [
     ("Terrain.org", "https://www.terrain.org/submit/", "Terrain.org Submissions"),
 ]
 
+SCAN_SOURCES = [
+    "Artwork Archive",
+    "Creative West / CaFE",
+    "CallForEntries",
+    "Artist Communities Alliance",
+    "On the Move",
+    "4Culture",
+    "ArtsWA",
+    "Seattle Office of Arts & Culture",
+    "Aperture",
+    "ArtConnect",
+    "Web search",
+] + [source for source, _url, _title in WATCH_PAGES]
+
 
 SEARCH_QUERIES = [
     "photography call for entry ecology OR soil OR fungi OR forest 2027",
