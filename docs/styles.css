@@ -12,6 +12,16 @@
   --pine-950: #222d21;
   --pine-hover: #426448;
   --stone-50: #f8f6ee;
+  --badge-hue-coral: #ffebe9;
+  --badge-hue-apricot: #ffecdf;
+  --badge-hue-butter: #fbefcd;
+  --badge-hue-lime: #e9f6d4;
+  --badge-hue-mint: #d8fae3;
+  --badge-hue-aqua: #cdfbf7;
+  --badge-hue-sky: #def4ff;
+  --badge-hue-periwinkle: #e9f0ff;
+  --badge-hue-lilac: #f4ecff;
+  --badge-hue-rose: #ffe9f5;
   --scrim: rgba(0, 0, 0, 0.4);
   --space-04: 4px;
   --space-08: 8px;
@@ -574,9 +584,13 @@ body.sources-open .page {
   text-transform: uppercase;
 }
 
-.badge.strong { background: var(--text-affirmative); }
-.badge.good { background: var(--surface-panel); }
-.badge.watch { background: var(--text-weak); }
+.badge.award { background: var(--badge-hue-coral); }
+.badge.commission { background: var(--badge-hue-apricot); }
+.badge.exhibition { background: var(--badge-hue-butter); }
+.badge.grant { background: var(--badge-hue-lime); }
+.badge.opportunity { background: var(--badge-hue-mint); }
+.badge.publication { background: var(--badge-hue-aqua); }
+.badge.residency { background: var(--badge-hue-sky); }
 
 .meta {
   margin: 0;

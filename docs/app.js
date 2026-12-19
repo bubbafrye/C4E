@@ -59,11 +59,6 @@ const FALLBACK_SOURCES = [
   "Terrain.org",
 ];
 
-const badgeLabel = {
-  strong: "strong",
-  good: "medium",
-  watch: "low",
-};
 
 function daysLeft(deadline) {
   if (!deadline || deadline === "rolling") return null;
@@ -112,6 +107,8 @@ function sorted(items) {
   const copy = items.slice();
   if (state.sort === "title") {
     copy.sort((a, b) => (a.title || "").localeCompare(b.title || ""));
+  } else if (state.sort === "type") {
+    copy.sort((a, b) => (a.type || "").localeCompare(b.type || "") || (a.title || "").localeCompare(b.title || ""));
   } else if (state.sort === "deadline") {
     copy.sort((a, b) => {
       const aLeft = daysLeft(a.deadline);
@@ -136,10 +133,8 @@ function render() {
   }
 
   els.list.innerHTML = visible.map((item) => {
-    const band = item.band || "watch";
-    const type = item.type ? item.type[0].toUpperCase() + item.type.slice(1) : "";
+    const type = item.type || "opportunity";
     const meta = [
-      type,
       formatDeadline(item),
       item.fee,
       item.location,
@@ -149,7 +144,7 @@ function render() {
       <article class="card">
         <div class="card-top">
           <h2><a href="${item.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title || "Untitled")}</a></h2>
-          <span class="badge ${escapeHtml(band)}">${escapeHtml(badgeLabel[band] || band)}</span>
+          <span class="badge ${escapeHtml(type)}">${escapeHtml(type)}</span>
         </div>
         <p class="meta">${escapeHtml(meta)}</p>
       </article>
