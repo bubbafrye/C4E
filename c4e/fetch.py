@@ -1,4 +1,6 @@
+import os
 import subprocess
+import sys
 import time
 from typing import Optional
 
@@ -17,10 +19,11 @@ class Fetcher:
             "Accept-Language": "en-US,en;q=0.9",
         })
         self.timeout = scan["request_timeout_seconds"]
-        self.chrome_path = scan["chrome_path"]
+        self.chrome_path = os.environ.get("C4E_CHROME_PATH") or scan["chrome_path"]
         self.chrome_timeout = scan["chrome_timeout_seconds"]
         self.delay = scan["polite_delay_seconds"]
         self.user_agent = scan["user_agent"]
+        self.no_sandbox = os.environ.get("C4E_CHROME_NO_SANDBOX") == "1" or sys.platform.startswith("linux")
         self.errors = []
 
     def get(self, url: str, js: bool = False) -> Optional[str]:
@@ -56,6 +59,8 @@ class Fetcher:
             "--dump-dom",
             url,
         ]
+        if self.no_sandbox:
+            command[1:1] = ["--no-sandbox", "--disable-dev-shm-usage"]
         try:
             result = subprocess.run(
                 command,

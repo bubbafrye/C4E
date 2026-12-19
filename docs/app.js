@@ -1,3 +1,5 @@
+const LOCAL_SCAN = "http://127.0.0.1:8765";
+
 const state = {
   items: [],
   query: "",
@@ -5,6 +7,7 @@ const state = {
   type: "all",
   deadline: "all",
   sort: "score",
+  dataBase: "",
 };
 
 const els = {
@@ -157,10 +160,52 @@ function applyScan(data) {
   render();
 }
 
+function dataUrl(path) {
+  return `${state.dataBase}${path}`;
+}
+
 async function load({ refresh = false } = {}) {
-  const response = await fetch(refresh ? `opportunities.json?t=${Date.now()}` : "opportunities.json");
+  const suffix = refresh ? `?t=${Date.now()}` : "";
+  const response = await fetch(dataUrl(`opportunities.json${suffix}`));
   if (!response.ok) throw new Error("Could not load opportunities.json");
   applyScan(await response.json());
+}
+
+function localScanBases() {
+  const bases = [];
+  if (location.hostname === "127.0.0.1" || location.hostname === "localhost") {
+    bases.push("");
+  }
+  if (!bases.includes(LOCAL_SCAN) && location.origin !== LOCAL_SCAN) {
+    bases.push(LOCAL_SCAN);
+  }
+  return bases;
+}
+
+async function findLocalScanner() {
+  for (const base of localScanBases()) {
+    try {
+      const response = await fetch(`${base}/health`, { cache: "no-store" });
+      if (response.ok) return base;
+    } catch (error) {
+      continue;
+    }
+  }
+  return null;
+}
+
+async function runLocalScan() {
+  const base = await findLocalScanner();
+  if (base == null) {
+    throw new Error("Start the local scan server, then try Scan Now again.");
+  }
+  const response = await fetch(`${base}/scan`, { method: "POST" });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok || !payload.ok) {
+    throw new Error(payload.error || "The local scan failed.");
+  }
+  state.dataBase = base;
+  await load({ refresh: true });
 }
 
 for (const key of ["query", "band", "type", "deadline", "sort"]) {
@@ -176,12 +221,11 @@ els.scan.addEventListener("click", async () => {
   els.scan.disabled = true;
   els.scan.setAttribute("aria-busy", "true");
   els.scan.textContent = "Scanning…";
-  els.updated.textContent = "Scanning for the latest published results";
+  els.updated.textContent = "Scanning on this computer";
   try {
-    await load({ refresh: true });
+    await runLocalScan();
   } catch (error) {
     els.updated.textContent = error.message;
-    els.list.innerHTML = `<p class="empty">The dashboard could not load the latest scan.</p>`;
   } finally {
     els.scan.disabled = false;
     els.scan.removeAttribute("aria-busy");

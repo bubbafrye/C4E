@@ -6,7 +6,7 @@
   },
   "schedule": {
     "timezone": "America/Los_Angeles",
-    "send_time": "07:00"
+    "scan_times": ["06:15", "18:15"]
   },
   "email": {
     "enabled": false,

@@ -1,0 +1,53 @@
+name: Scan opportunities
+
+on:
+  schedule:
+    - cron: "15 6,18 * * *"
+      timezone: "America/Los_Angeles"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: c4e-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Restore scan history
+        uses: actions/cache@v4
+        with:
+          path: data/opportunities.json
+          key: c4e-store-${{ github.run_id }}
+          restore-keys: |
+            c4e-store-
+
+      - name: Run scan
+        env:
+          C4E_CHROME_PATH: /usr/bin/google-chrome
+          C4E_CHROME_NO_SANDBOX: "1"
+        run: python3 -m c4e.run
+
+      - name: Publish dashboard data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/opportunities.json
+          if git diff --cached --quiet; then
+            echo "Dashboard data unchanged."
+            exit 0
+          fi
+          git commit -m "Update dashboard scan results."
+          git push

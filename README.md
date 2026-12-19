@@ -6,14 +6,17 @@ Scanner and dashboard for arts calls, grants, residencies, awards, commissions, 
 
 The public dashboard is served from `docs/` on GitHub Pages.
 
-Local preview:
+GitHub Actions runs a background scan at 6:15 AM and 6:15 PM Pacific and publishes `docs/opportunities.json`.
+
+## Local scan
+
+On-demand scans run on this computer. Start the local dashboard server:
 
 ```bash
-cd docs
-python3 -m http.server 8000
+python3 -m c4e.serve
 ```
 
-Then open `http://localhost:8000`.
+Then open `http://127.0.0.1:8765/` and use **Scan Now**. The same button on the GitHub Pages site can start a local scan if that server is running.
 
 ## Run a scan
 
