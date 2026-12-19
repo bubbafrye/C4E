@@ -1,10 +1,12 @@
 import json
 import os
+import subprocess
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
 from c4e.run import ROOT, main as run_scan
+from c4e.sources import add_custom_source, scan_source_names
 
 
 HOST = "127.0.0.1"
@@ -16,6 +18,41 @@ ALLOWED_ORIGINS = {
     "http://localhost:8765",
 }
 SCAN_LOCK = threading.Lock()
+CUSTOM_SOURCES = "custom_sources.json"
+
+
+def publish_custom_sources():
+    add = subprocess.run(
+        ["git", "add", "--", CUSTOM_SOURCES],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    if add.returncode != 0:
+        raise RuntimeError(add.stderr.strip() or "Could not stage custom sources")
+
+    staged = subprocess.run(
+        ["git", "diff", "--cached", "--quiet", "--", CUSTOM_SOURCES],
+        cwd=ROOT,
+    )
+    if staged.returncode != 0:
+        commit = subprocess.run(
+            ["git", "commit", "--only", "-m", "Update custom scan sources.", "--", CUSTOM_SOURCES],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        if commit.returncode != 0:
+            raise RuntimeError(commit.stderr.strip() or commit.stdout.strip() or "Could not commit custom sources")
+
+    push = subprocess.run(
+        ["git", "push", "origin", "HEAD"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    if push.returncode != 0:
+        raise RuntimeError(push.stderr.strip() or "Could not push custom sources")
 
 
 class DashboardHandler(SimpleHTTPRequestHandler):
@@ -42,10 +79,38 @@ class DashboardHandler(SimpleHTTPRequestHandler):
         if path == "/health":
             self._json(200, {"ok": True, "scanning": SCAN_LOCK.locked()})
             return
+        if path == "/sources":
+            self._json(200, {"ok": True, "sources": scan_source_names()})
+            return
         super().do_GET()
 
     def do_POST(self):
         path = urlparse(self.path).path
+        if path == "/sources":
+            try:
+                payload = self._read_json()
+                entry = add_custom_source(payload.get("url"))
+            except ValueError as error:
+                self._json(400, {"ok": False, "error": str(error)})
+                return
+            except Exception as error:
+                self._json(500, {"ok": False, "error": str(error)})
+                return
+            published = True
+            publish_error = ""
+            try:
+                publish_custom_sources()
+            except Exception as error:
+                published = False
+                publish_error = str(error)
+            self._json(200, {
+                "ok": True,
+                "source": entry,
+                "sources": scan_source_names(),
+                "published": published,
+                "publish_error": publish_error,
+            })
+            return
         if path != "/scan":
             self._json(404, {"ok": False, "error": "Not found"})
             return
@@ -71,6 +136,12 @@ class DashboardHandler(SimpleHTTPRequestHandler):
 
     def log_message(self, format, *args):
         print("[%s] %s" % (self.log_date_time_string(), format % args))
+
+    def _read_json(self):
+        length = int(self.headers.get("Content-Length") or 0)
+        if length <= 0:
+            return {}
+        return json.loads(self.rfile.read(length).decode("utf-8"))
 
     def _json(self, status, payload):
         body = json.dumps(payload).encode("utf-8")

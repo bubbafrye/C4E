@@ -111,6 +111,14 @@
         <span class="button-icon-face" aria-hidden="true"></span>
       </button>
     </div>
+    <form class="source-add" id="source-add">
+      <label class="field">
+        <span>Add source URL</span>
+        <input id="source-url" type="url" name="url" placeholder="https://" autocomplete="url" required>
+      </label>
+      <button class="button-secondary" id="source-add-button" type="submit">Add</button>
+      <p class="source-add-status" id="source-add-status" aria-live="polite"></p>
+    </form>
     <ul class="source-list" id="sources-list"></ul>
   </div>
 

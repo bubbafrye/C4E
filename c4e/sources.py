@@ -1,4 +1,6 @@
-from urllib.parse import quote_plus
+import json
+import os
+from urllib.parse import quote_plus, urlparse
 
 from bs4 import BeautifulSoup
 
@@ -404,6 +406,56 @@ SCAN_SOURCES = [
     "Web search",
 ] + [source for source, _url, _title in WATCH_PAGES]
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CUSTOM_SOURCES_FILE = os.path.join(ROOT, "custom_sources.json")
+
+
+def normalize_source_url(value):
+    url = (value or "").strip()
+    parsed = urlparse(url)
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        raise ValueError("Enter a full URL, including https://")
+    return url
+
+
+def source_name_from_url(url):
+    host = urlparse(url).netloc.lower()
+    if host.startswith("www."):
+        host = host[4:]
+    return host
+
+
+def load_custom_sources():
+    if not os.path.exists(CUSTOM_SOURCES_FILE):
+        return []
+    with open(CUSTOM_SOURCES_FILE, "r") as handle:
+        data = json.load(handle)
+    return data if isinstance(data, list) else []
+
+
+def scan_source_names():
+    names = list(SCAN_SOURCES)
+    for item in load_custom_sources():
+        name = item.get("source")
+        if name and name not in names:
+            names.append(name)
+    return names
+
+
+def add_custom_source(url):
+    url = normalize_source_url(url)
+    custom = load_custom_sources()
+    existing = {page[1] for page in WATCH_PAGES}
+    existing.update(item.get("url") for item in custom)
+    if url in existing:
+        raise ValueError("That source is already on the list")
+    entry = {"url": url, "source": source_name_from_url(url)}
+    custom.append(entry)
+    with open(CUSTOM_SOURCES_FILE, "w") as handle:
+        json.dump(custom, handle, indent=2)
+        handle.write("\n")
+    return entry
+
 
 SEARCH_QUERIES = [
     "photography call for entry ecology OR soil OR fungi OR forest 2027",
@@ -526,5 +578,14 @@ def collect(fetcher):
             found.extend(parse_watch_page(html, url, source, title))
         else:
             notes.append("Watch page failed: " + url)
+
+    for item in load_custom_sources():
+        url = item.get("url")
+        source = item.get("source") or source_name_from_url(url)
+        html = fetcher.get(url)
+        if html:
+            found.extend(parse_watch_page(html, url, source))
+        else:
+            notes.append("Custom source failed: " + url)
 
     return _dedupe(found), notes

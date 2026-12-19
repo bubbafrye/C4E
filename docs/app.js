@@ -10,6 +10,7 @@ const state = {
   deadline: "all",
   sort: "score",
   dataBase: "",
+  sources: [],
 };
 
 const els = {
@@ -33,6 +34,10 @@ const els = {
   sourcesScrim: document.getElementById("sources-scrim"),
   sourcesDialog: document.getElementById("sources-dialog"),
   sourcesList: document.getElementById("sources-list"),
+  sourceAdd: document.getElementById("source-add"),
+  sourceUrl: document.getElementById("source-url"),
+  sourceAddButton: document.getElementById("source-add-button"),
+  sourceAddStatus: document.getElementById("source-add-status"),
 };
 
 const FALLBACK_SOURCES = [
@@ -240,6 +245,7 @@ function applyScan(data) {
 
 function renderSources(sources) {
   const names = sources && sources.length ? sources : FALLBACK_SOURCES;
+  state.sources = names;
   els.sourcesList.innerHTML = names.map((name) => `<li>${escapeHtml(name)}</li>`).join("");
 }
 
@@ -299,6 +305,24 @@ async function findLocalScanner() {
     }
   }
   return null;
+}
+
+async function addSource(url) {
+  const base = await findLocalScanner();
+  if (base == null) {
+    throw new Error("Start the local scan server, then add the source again.");
+  }
+  const response = await fetch(`${base}/sources`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ url }),
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok || !payload.ok) {
+    throw new Error(payload.error || "The source could not be added.");
+  }
+  renderSources(payload.sources);
+  return payload;
 }
 
 async function runLocalScan() {
@@ -375,6 +399,24 @@ els.scan.addEventListener("click", async () => {
 els.sourcesOpen.addEventListener("click", openSources);
 els.sourcesClose.addEventListener("click", closeSources);
 els.sourcesScrim.addEventListener("click", closeSources);
+
+els.sourceAdd.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (els.sourceAddButton.disabled) return;
+  els.sourceAddButton.disabled = true;
+  els.sourceAddStatus.textContent = "Adding source…";
+  try {
+    const payload = await addSource(els.sourceUrl.value);
+    els.sourceUrl.value = "";
+    els.sourceAddStatus.textContent = payload.published
+      ? "Source added and published. Scan Now to fetch it."
+      : ("Source added locally. " + (payload.publish_error || "Publish failed."));
+  } catch (error) {
+    els.sourceAddStatus.textContent = error.message;
+  } finally {
+    els.sourceAddButton.disabled = false;
+  }
+});
 
 document.addEventListener("keydown", (event) => {
   if (els.sourcesDialog.hidden) return;
