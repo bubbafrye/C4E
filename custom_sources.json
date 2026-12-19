@@ -3,6 +3,10 @@
     {
       "url": "https://hurstfrye.com",
       "source": "hurstfrye.com"
+    },
+    {
+      "url": "https://example.com",
+      "source": "example.com"
     }
   ],
   "removed": []
