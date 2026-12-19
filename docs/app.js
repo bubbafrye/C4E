@@ -8,6 +8,7 @@ const state = {
 };
 
 const els = {
+  scan: document.getElementById("scan"),
   updated: document.getElementById("updated"),
   total: document.getElementById("stat-total"),
   strong: document.getElementById("stat-strong"),
@@ -20,6 +21,12 @@ const els = {
   sort: document.getElementById("sort"),
   count: document.getElementById("result-count"),
   list: document.getElementById("list"),
+};
+
+const badgeLabel = {
+  strong: "strong",
+  good: "medium",
+  watch: "low",
 };
 
 function daysLeft(deadline) {
@@ -35,10 +42,16 @@ function formatDeadline(item) {
   if (!item.deadline) return "Deadline not listed";
   if (item.deadline === "rolling") return "Rolling deadline";
   const left = daysLeft(item.deadline);
-  if (left === 0) return `Deadline ${item.deadline} · today`;
-  if (left === 1) return `Deadline ${item.deadline} · 1 day left`;
-  if (left != null) return `Deadline ${item.deadline} · ${left} days left`;
+  if (left === 0) return `Deadline ${item.deadline}  ·  today`;
+  if (left === 1) return `Deadline ${item.deadline}  ·  1 day left`;
+  if (left != null) return `Deadline ${item.deadline}  ·  ${left} days left`;
   return `Deadline ${item.deadline}`;
+}
+
+function formatScanTime(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "last: scan time unavailable";
+  return `last: ${date.toLocaleString()}`;
 }
 
 function matches(item) {
@@ -79,7 +92,7 @@ function sorted(items) {
 
 function render() {
   const visible = sorted(state.items.filter(matches));
-  els.count.textContent = `${visible.length} opportunit${visible.length === 1 ? "y" : "ies"} shown`;
+  els.count.textContent = `${visible.length} Opportunit${visible.length === 1 ? "y" : "ies"} found`;
 
   if (!visible.length) {
     els.list.innerHTML = `<p class="empty">No opportunities match these filters.</p>`;
@@ -87,23 +100,22 @@ function render() {
   }
 
   els.list.innerHTML = visible.map((item) => {
+    const band = item.band || "watch";
+    const type = item.type ? item.type[0].toUpperCase() + item.type.slice(1) : "";
     const meta = [
-      item.type,
+      type,
       formatDeadline(item),
       item.fee,
       item.location,
       item.source,
-    ].filter(Boolean).join(" · ");
-    const why = (item.reasons || []).join(" · ");
+    ].filter(Boolean).join("  ·  ");
     return `
       <article class="card">
         <div class="card-top">
           <h2><a href="${item.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title || "Untitled")}</a></h2>
-          <span class="badge ${escapeHtml(item.band || "watch")}">${escapeHtml(item.band || "watch")}</span>
+          <span class="badge ${escapeHtml(band)}">${escapeHtml(badgeLabel[band] || band)}</span>
         </div>
         <p class="meta">${escapeHtml(meta)}</p>
-        ${item.summary ? `<p class="summary">${escapeHtml(item.summary)}</p>` : ""}
-        ${why ? `<p class="why">${escapeHtml(why)}</p>` : ""}
       </article>
     `;
   }).join("");
@@ -118,6 +130,8 @@ function escapeHtml(value) {
 }
 
 function fillTypes(items) {
+  const current = els.type.value;
+  els.type.innerHTML = `<option value="all">All types</option>`;
   const types = [...new Set(items.map((item) => item.type).filter(Boolean))].sort();
   for (const type of types) {
     const option = document.createElement("option");
@@ -125,22 +139,28 @@ function fillTypes(items) {
     option.textContent = type[0].toUpperCase() + type.slice(1);
     els.type.appendChild(option);
   }
+  if ([...els.type.options].some((option) => option.value === current)) {
+    els.type.value = current;
+  }
 }
 
-async function load() {
-  const response = await fetch("opportunities.json");
-  if (!response.ok) throw new Error("Could not load opportunities.json");
-  const data = await response.json();
+function applyScan(data) {
   state.items = data.items || [];
   els.total.textContent = data.counts?.total ?? state.items.length;
   els.strong.textContent = data.counts?.strong ?? "0";
   els.good.textContent = data.counts?.good ?? "0";
   els.soon.textContent = data.counts?.soon ?? "0";
   els.updated.textContent = data.generated_at
-    ? `Last scan ${new Date(data.generated_at).toLocaleString()}`
-    : "Scan time unavailable";
+    ? formatScanTime(data.generated_at)
+    : "last: scan time unavailable";
   fillTypes(state.items);
   render();
+}
+
+async function load({ refresh = false } = {}) {
+  const response = await fetch(refresh ? `opportunities.json?t=${Date.now()}` : "opportunities.json");
+  if (!response.ok) throw new Error("Could not load opportunities.json");
+  applyScan(await response.json());
 }
 
 for (const key of ["query", "band", "type", "deadline", "sort"]) {
@@ -150,6 +170,24 @@ for (const key of ["query", "band", "type", "deadline", "sort"]) {
     render();
   });
 }
+
+els.scan.addEventListener("click", async () => {
+  if (els.scan.disabled) return;
+  els.scan.disabled = true;
+  els.scan.setAttribute("aria-busy", "true");
+  els.scan.textContent = "Scanning…";
+  els.updated.textContent = "Scanning for the latest published results";
+  try {
+    await load({ refresh: true });
+  } catch (error) {
+    els.updated.textContent = error.message;
+    els.list.innerHTML = `<p class="empty">The dashboard could not load the latest scan.</p>`;
+  } finally {
+    els.scan.disabled = false;
+    els.scan.removeAttribute("aria-busy");
+    els.scan.textContent = "Scan Now";
+  }
+});
 
 load().catch((error) => {
   els.updated.textContent = error.message;
