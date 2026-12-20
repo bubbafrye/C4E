@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-20T08:16:56",
+  "generated_at": "2026-12-20T18:30:17",
   "artist": "Melinda Hurst Frye",
   "focus": "Soil science, forest ecology, and photography",
   "counts": {
-    "total": 522,
+    "total": 524,
     "strong": 2,
     "good": 83,
-    "soon": 89
+    "soon": 90
   },
   "sources": [
     {
@@ -2550,7 +2550,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2026-12-20T08:16:56",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "45de4f2ace42304a",
@@ -3060,6 +3060,28 @@
       ],
       "first_seen": "2026-12-19T07:59:37",
       "is_new": false
+    },
+    {
+      "id": "9c67a3650f029ade",
+      "title": "HMVC Gallery presents [Moments 3]",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/18588/CAFE",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2027-01-31",
+      "days_left": 42,
+      "fee": "Application fee: $40 Event dates: Jan 1",
+      "eligibility": "",
+      "location": "New York, New York",
+      "type": "grant",
+      "categories": "",
+      "summary": "Grants HMVC Gallery presents [Moments 3] New York, New York Application fee: $40 Event dates: Jan 1 - Jan 31, 2027 Deadline: 11:59 p.m. MST Dec. 22, 2026",
+      "score": 18,
+      "band": "watch",
+      "reasons": [
+        "funding opportunity"
+      ],
+      "first_seen": "2026-12-20T18:30:17",
+      "is_new": true
     },
     {
       "id": "9d789e46d757beff",
@@ -3879,7 +3901,7 @@
         "deadline within 21 days"
       ],
       "first_seen": "2026-12-20T08:16:56",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "1b4ea54ec41bca69",
@@ -4099,6 +4121,28 @@
         "Pacific Northwest / local"
       ],
       "first_seen": "2026-12-19T07:59:37",
+      "is_new": false
+    },
+    {
+      "id": "27c05adb0c535032",
+      "title": "Artistonish Magazine - 78th Issue - January 2027",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/18575/CAFE",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2026-12-20",
+      "days_left": 0,
+      "fee": "Application fee: $0 Deadline: 11:59 p.m.",
+      "eligibility": "",
+      "location": "Vancouver",
+      "type": "award",
+      "categories": "",
+      "summary": "Competitions Artistonish Magazine - 78th Issue - January 2027 Vancouver Application fee: $0 Deadline: 11:59 p.m. MST Dec. 20, 2026",
+      "score": 12,
+      "band": "watch",
+      "reasons": [
+        "deadline within 7 days"
+      ],
+      "first_seen": "2026-12-19T18:30:07",
       "is_new": false
     },
     {
@@ -6581,7 +6625,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-20T08:16:56",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "956146791112a956",
@@ -8997,7 +9041,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-20T08:16:56",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "f4969a8e4b6aed23",
@@ -9697,7 +9741,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-20T08:16:56",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "3448fd54ef3b7bcb",
@@ -10037,7 +10081,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-20T08:16:56",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "163d238c4b210bde",
