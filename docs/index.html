@@ -131,30 +131,25 @@
         <span class="button-icon-face" aria-hidden="true"></span>
       </button>
     </div>
-    <form class="source-add" id="keyword-add">
-      <label class="field">
-        <span>Add keyword</span>
-        <input id="keyword-value" type="text" name="value" required>
-      </label>
-      <label class="field">
-        <span>List</span>
-        <span class="select-wrap">
-          <select id="keyword-kind">
-            <option value="queries">Web search</option>
-            <option value="terms">Individual terms</option>
-          </select>
-          <img class="chevron" src="assets/down-chevron.svg" alt="" width="14" height="14">
-        </span>
-      </label>
-      <button class="button-secondary" id="keyword-add-button" type="submit">Add</button>
-      <p class="source-add-status" id="keyword-add-status" aria-live="polite"></p>
-    </form>
+    <p class="source-add-status" id="keyword-add-status" aria-live="polite"></p>
     <section class="keyword-group" aria-labelledby="keyword-queries-title">
       <h3 id="keyword-queries-title">Web search</h3>
+      <form class="source-add" id="keyword-query-add">
+        <label class="field">
+          <input id="keyword-query-value" type="text" name="value" placeholder="Add web search query" aria-label="Add web search query" required>
+        </label>
+        <button class="button-secondary" id="keyword-query-add-button" type="submit">Add</button>
+      </form>
       <ul class="source-list" id="keyword-queries"></ul>
     </section>
     <section class="keyword-group" aria-labelledby="keyword-terms-title">
       <h3 id="keyword-terms-title">Individual terms</h3>
+      <form class="source-add" id="keyword-term-add">
+        <label class="field">
+          <input id="keyword-term-value" type="text" name="value" placeholder="Add individual term" aria-label="Add individual term" required>
+        </label>
+        <button class="button-secondary" id="keyword-term-add-button" type="submit">Add</button>
+      </form>
       <ul class="source-list" id="keyword-terms"></ul>
     </section>
   </div>

@@ -245,6 +245,15 @@ h1 {
   color: var(--text-secondary);
 }
 
+.keyword-group .field input::placeholder {
+  color: var(--text-primary);
+  opacity: 0.5;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .field input:not([type="checkbox"]):hover,
 .field select:hover,
 .type-toggle:hover {

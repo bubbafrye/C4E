@@ -43,10 +43,12 @@ const els = {
   keywordsDialog: document.getElementById("keywords-dialog"),
   keywordQueries: document.getElementById("keyword-queries"),
   keywordTerms: document.getElementById("keyword-terms"),
-  keywordAdd: document.getElementById("keyword-add"),
-  keywordValue: document.getElementById("keyword-value"),
-  keywordKind: document.getElementById("keyword-kind"),
-  keywordAddButton: document.getElementById("keyword-add-button"),
+  keywordQueryAdd: document.getElementById("keyword-query-add"),
+  keywordQueryValue: document.getElementById("keyword-query-value"),
+  keywordQueryAddButton: document.getElementById("keyword-query-add-button"),
+  keywordTermAdd: document.getElementById("keyword-term-add"),
+  keywordTermValue: document.getElementById("keyword-term-value"),
+  keywordTermAddButton: document.getElementById("keyword-term-add-button"),
   keywordAddStatus: document.getElementById("keyword-add-status"),
   modalScrim: document.getElementById("modal-scrim"),
 };
@@ -735,22 +737,31 @@ els.sourceAdd.addEventListener("submit", async (event) => {
   }
 });
 
-els.keywordAdd.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  if (els.keywordAddButton.disabled) return;
-  els.keywordAddButton.disabled = true;
+async function submitKeywordAdd(kind, input, button) {
+  if (button.disabled) return;
+  button.disabled = true;
   els.keywordAddStatus.textContent = "Adding keyword…";
   try {
-    const payload = await addKeyword(els.keywordKind.value, els.keywordValue.value);
-    els.keywordValue.value = "";
+    const payload = await addKeyword(kind, input.value);
+    input.value = "";
     els.keywordAddStatus.textContent = payload.published
       ? "Keyword added and published. Scan Now to use it."
       : ("Keyword added locally. " + (payload.publish_error || "Publish failed."));
   } catch (error) {
     els.keywordAddStatus.textContent = error.message;
   } finally {
-    els.keywordAddButton.disabled = false;
+    button.disabled = false;
   }
+}
+
+els.keywordQueryAdd.addEventListener("submit", (event) => {
+  event.preventDefault();
+  submitKeywordAdd("queries", els.keywordQueryValue, els.keywordQueryAddButton);
+});
+
+els.keywordTermAdd.addEventListener("submit", (event) => {
+  event.preventDefault();
+  submitKeywordAdd("terms", els.keywordTermValue, els.keywordTermAddButton);
 });
 
 document.addEventListener("keydown", (event) => {
