@@ -86,8 +86,15 @@ function formatDeadline(item) {
   return `Deadline ${item.deadline}`;
 }
 
+function parseScanTime(value) {
+  const text = String(value || "");
+  if (/(?:Z|[+-]\d{2}:?\d{2})$/i.test(text)) return new Date(text);
+  const localDashboard = location.hostname === "127.0.0.1" || location.hostname === "localhost";
+  return new Date(localDashboard ? text : `${text}Z`);
+}
+
 function formatScanTime(value) {
-  const date = new Date(value);
+  const date = parseScanTime(value);
   if (Number.isNaN(date.getTime())) return "last: scan time unavailable";
   return `last: ${date.toLocaleString()}`;
 }

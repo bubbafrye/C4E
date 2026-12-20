@@ -1,14 +1,21 @@
 import json
 import os
-from datetime import datetime
+from datetime import datetime, timezone
 
 from c4e.digest import active_items
 from c4e.sources import scan_source_records
 from c4e.util import days_until
 
 
+def scan_timestamp(value=None):
+    stamp = value or datetime.now(timezone.utc)
+    if stamp.tzinfo is None:
+        stamp = stamp.astimezone()
+    return stamp.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
 def export_dashboard(root, items, generated_at=None):
-    generated_at = generated_at or datetime.now()
+    generated_at = scan_timestamp(generated_at)
     docs = os.path.join(root, "docs")
     os.makedirs(docs, exist_ok=True)
 
@@ -37,7 +44,7 @@ def export_dashboard(root, items, generated_at=None):
 
     public_items.sort(key=lambda item: (-item["score"], item["days_left"] if item["days_left"] is not None else 9999, item["title"] or ""))
     payload = {
-        "generated_at": generated_at.isoformat(timespec="seconds"),
+        "generated_at": generated_at,
         "artist": "Melinda Hurst Frye",
         "focus": "Soil science, forest ecology, and photography",
         "counts": {
