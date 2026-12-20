@@ -453,7 +453,7 @@ function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-function waitForFill(button) {
+function waitForFill(button, isCancelled) {
   const fill = button.querySelector(".source-remove-fill");
   return new Promise((resolve) => {
     let settled = false;
@@ -461,53 +461,120 @@ function waitForFill(button) {
       if (settled) return;
       settled = true;
       fill.removeEventListener("transitionend", onEnd);
+      clearInterval(cancelWatch);
       resolve();
     };
     const onEnd = (event) => {
       if (event.propertyName === "left") done();
     };
+    const cancelWatch = setInterval(() => {
+      if (isCancelled()) done();
+    }, 40);
     fill.addEventListener("transitionend", onEnd);
     setTimeout(done, 1300);
   });
 }
 
-async function playRemoveAnimation(button) {
+function resetRemoveButton(button) {
+  button.classList.remove("is-removing", "is-filling", "is-removed");
+  button.removeAttribute("aria-busy");
+  const label = button.querySelector(".source-remove-label");
+  if (label) label.textContent = "Remove";
+}
+
+async function playRemoveAnimation(button, isCancelled) {
   const label = button.querySelector(".source-remove-label");
   button.classList.add("is-removing");
   button.setAttribute("aria-busy", "true");
   if (prefersReducedMotion()) {
+    await wait(1360);
+    if (isCancelled()) return false;
     button.classList.add("is-removed");
     if (label) label.textContent = "Removed";
-    return;
+    return true;
   }
   await new Promise((resolve) => requestAnimationFrame(resolve));
+  if (isCancelled()) return false;
   button.classList.add("is-filling");
-  await waitForFill(button);
+  await waitForFill(button, isCancelled);
+  if (isCancelled()) return false;
   await wait(150);
+  if (isCancelled()) return false;
   button.classList.add("is-removed");
   if (label) label.textContent = "Removed";
   await wait(10);
+  return !isCancelled();
 }
 
-els.sourcesList.addEventListener("click", async (event) => {
-  const button = event.target.closest(".source-remove");
-  if (!button || button.classList.contains("is-removing")) return;
-  const source = button.dataset.source;
+let removePress = null;
+
+function cancelRemovePress() {
+  if (!removePress || removePress.committed) return;
+  removePress.cancelled = true;
+  resetRemoveButton(removePress.button);
+  removePress = null;
+}
+
+async function startRemovePress(button) {
+  if (!button || removePress || button.classList.contains("is-removing") || button.classList.contains("is-removed")) return;
+  const press = {
+    button,
+    source: button.dataset.source,
+    cancelled: false,
+    committed: false,
+  };
+  removePress = press;
   try {
-    await playRemoveAnimation(button);
+    const finished = await playRemoveAnimation(button, () => press.cancelled);
+    if (!finished || press.cancelled) return;
+    press.committed = true;
     els.sourceAddStatus.textContent = "Removing source…";
-    const payload = await removeSource(source);
+    const payload = await removeSource(press.source);
     els.sourceAddStatus.textContent = payload.published
       ? "Source removed and published."
       : ("Source removed locally. " + (payload.publish_error || "Publish failed."));
   } catch (error) {
-    button.classList.remove("is-removing", "is-filling", "is-removed");
-    button.removeAttribute("aria-busy");
-    const label = button.querySelector(".source-remove-label");
-    if (label) label.textContent = "Remove";
+    resetRemoveButton(button);
     els.sourceAddStatus.textContent = error.message;
+  } finally {
+    if (removePress === press) removePress = null;
   }
+}
+
+els.sourcesList.addEventListener("pointerdown", (event) => {
+  const button = event.target.closest(".source-remove");
+  if (!button || event.button !== 0) return;
+  event.preventDefault();
+  startRemovePress(button);
 });
+
+els.sourcesList.addEventListener("pointerleave", (event) => {
+  const button = event.target.closest(".source-remove");
+  if (!button || !removePress || removePress.button !== button) return;
+  if (button.contains(event.relatedTarget)) return;
+  cancelRemovePress();
+}, true);
+
+els.sourcesList.addEventListener("click", (event) => {
+  if (event.target.closest(".source-remove")) event.preventDefault();
+});
+
+els.sourcesList.addEventListener("keydown", (event) => {
+  const button = event.target.closest(".source-remove");
+  if (!button || (event.key !== " " && event.key !== "Enter") || event.repeat) return;
+  event.preventDefault();
+  startRemovePress(button);
+});
+
+els.sourcesList.addEventListener("keyup", (event) => {
+  const button = event.target.closest(".source-remove");
+  if (!button || (event.key !== " " && event.key !== "Enter")) return;
+  event.preventDefault();
+  cancelRemovePress();
+});
+
+window.addEventListener("pointerup", cancelRemovePress);
+window.addEventListener("pointercancel", cancelRemovePress);
 
 els.sourceAdd.addEventListener("submit", async (event) => {
   event.preventDefault();

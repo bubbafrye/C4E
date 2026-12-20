@@ -612,11 +612,11 @@ body.sources-open .page {
 }
 
 .source-list li:hover .source-remove,
-.source-list li:focus-within .source-remove {
+.source-list li:focus-within .source-remove,
+.source-remove.is-removing {
   pointer-events: auto;
 }
 
-.source-remove.is-removing,
 .source-remove.is-removed {
   pointer-events: none;
 }
