@@ -350,6 +350,12 @@ h1 {
   align-items: flex-start;
 }
 
+.results-actions {
+  display: flex;
+  gap: var(--space-12);
+  align-items: center;
+}
+
 .result-count {
   margin: 0;
   color: var(--text-secondary);
@@ -400,11 +406,11 @@ h1 {
   cursor: default;
 }
 
-body.sources-open {
+body.modal-open {
   overflow: hidden;
 }
 
-body.sources-open .page {
+body.modal-open .page {
   filter: blur(8px);
 }
 
@@ -451,6 +457,21 @@ body.sources-open .page {
   font-size: 24px;
   font-weight: 400;
   line-height: 31px;
+}
+
+.keyword-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-08);
+}
+
+.keyword-group h3 {
+  margin: 0;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
 }
 
 .button-icon {

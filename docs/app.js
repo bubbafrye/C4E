@@ -11,6 +11,7 @@ const state = {
   sort: "score",
   dataBase: "",
   sources: [],
+  keywords: { queries: [], terms: [] },
 };
 
 const els = {
@@ -31,14 +32,26 @@ const els = {
   list: document.getElementById("list"),
   sourcesOpen: document.getElementById("sources-open"),
   sourcesClose: document.getElementById("sources-close"),
-  sourcesScrim: document.getElementById("sources-scrim"),
   sourcesDialog: document.getElementById("sources-dialog"),
   sourcesList: document.getElementById("sources-list"),
   sourceAdd: document.getElementById("source-add"),
   sourceUrl: document.getElementById("source-url"),
   sourceAddButton: document.getElementById("source-add-button"),
   sourceAddStatus: document.getElementById("source-add-status"),
+  keywordsOpen: document.getElementById("keywords-open"),
+  keywordsClose: document.getElementById("keywords-close"),
+  keywordsDialog: document.getElementById("keywords-dialog"),
+  keywordQueries: document.getElementById("keyword-queries"),
+  keywordTerms: document.getElementById("keyword-terms"),
+  keywordAdd: document.getElementById("keyword-add"),
+  keywordValue: document.getElementById("keyword-value"),
+  keywordKind: document.getElementById("keyword-kind"),
+  keywordAddButton: document.getElementById("keyword-add-button"),
+  keywordAddStatus: document.getElementById("keyword-add-status"),
+  modalScrim: document.getElementById("modal-scrim"),
 };
+
+let activeModal = null;
 
 const FALLBACK_SOURCES = [
   { name: "Artwork Archive", url: "https://www.artworkarchive.com/" },
@@ -249,6 +262,7 @@ function applyScan(data) {
     : "last: scan time unavailable";
   fillTypes(state.items);
   renderSources(data.sources);
+  renderKeywords(data.keywords);
   render();
 }
 
@@ -274,29 +288,94 @@ function renderSources(sources) {
   }).join("");
 }
 
-function sourcesFocusable() {
-  return [...els.sourcesDialog.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])")]
+const FALLBACK_KEYWORDS = {
+  queries: [
+    "photography call for entry ecology OR soil OR fungi OR forest 2027",
+    "environmental photography grant OR fellowship open call 2027",
+    "science art residency soil OR ecology OR fungi photographer",
+    "Pacific Northwest photography grant OR call for entry 2027",
+    "international artist residency ecology photography open call",
+  ],
+  terms: [
+    "photography", "ecology", "environment", "grant", "soil", "soils", "fungi",
+    "fungal", "mycelium", "mycelia", "forest floor", "understory", "mycorrhiza",
+    "humus", "loam", "subterranean", "rhizosphere", "ecological", "ecosystem",
+    "environmental", "habitat", "conservation", "climate", "watershed", "botanical",
+    "botany", "forest", "biodiversity", "regenerative", "agriculture",
+    "more-than-human", "landscape", "nature photography", "environmental photography",
+    "photographer", "photographers", "photographic", "photo exhibit",
+    "photo exhibition", "lens-based",
+  ],
+};
+
+function keywordState(keywords) {
+  const source = keywords && (keywords.queries || keywords.terms) ? keywords : FALLBACK_KEYWORDS;
+  return {
+    queries: source.queries || FALLBACK_KEYWORDS.queries,
+    terms: source.terms || FALLBACK_KEYWORDS.terms,
+  };
+}
+
+function renderKeywordList(list, kind, values) {
+  list.innerHTML = values.map((value) => {
+    const label = escapeHtml(value);
+    return `<li><div class="source-row"><span class="source-name">${label}</span><button class="button-secondary source-remove" type="button" data-kind="${kind}" data-value="${label}" aria-label="Remove ${label}"><span class="source-remove-fill" aria-hidden="true"></span><span class="source-remove-label">Remove</span></button></div></li>`;
+  }).join("");
+}
+
+function renderKeywords(keywords) {
+  const records = keywordState(keywords);
+  state.keywords = records;
+  renderKeywordList(els.keywordQueries, "queries", records.queries);
+  renderKeywordList(els.keywordTerms, "terms", records.terms);
+}
+
+function modalFocusable(dialog) {
+  return [...dialog.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])")]
     .filter((node) => !node.disabled);
 }
 
-function openSources() {
+function openModal(modal) {
   closeTypeMenu();
-  els.sourcesScrim.hidden = false;
-  els.sourcesDialog.hidden = false;
-  els.sourcesOpen.setAttribute("aria-expanded", "true");
-  document.body.classList.add("sources-open");
+  if (activeModal && activeModal !== modal) closeModal({ restoreFocus: false });
+  activeModal = modal;
+  els.modalScrim.hidden = false;
+  modal.dialog.hidden = false;
+  modal.openButton.setAttribute("aria-expanded", "true");
+  document.body.classList.add("modal-open");
   document.querySelector(".page").setAttribute("inert", "");
-  els.sourcesClose.focus();
-  refreshSources().catch(() => {});
+  modal.closeButton.focus();
+  if (modal.onOpen) modal.onOpen();
 }
 
-function closeSources() {
-  els.sourcesScrim.hidden = true;
-  els.sourcesDialog.hidden = true;
-  els.sourcesOpen.setAttribute("aria-expanded", "false");
-  document.body.classList.remove("sources-open");
+function closeModal({ restoreFocus = true } = {}) {
+  if (!activeModal) return;
+  const modal = activeModal;
+  activeModal = null;
+  els.modalScrim.hidden = true;
+  modal.dialog.hidden = true;
+  modal.openButton.setAttribute("aria-expanded", "false");
+  document.body.classList.remove("modal-open");
   document.querySelector(".page").removeAttribute("inert");
-  els.sourcesOpen.focus();
+  if (restoreFocus) modal.openButton.focus();
+}
+
+function openSources() {
+  openModal({
+    openButton: els.sourcesOpen,
+    closeButton: els.sourcesClose,
+    dialog: els.sourcesDialog,
+    onOpen: () => refreshSources().catch(() => {}),
+  });
+}
+
+function openKeywords() {
+  openModal({
+    openButton: els.keywordsOpen,
+    closeButton: els.keywordsClose,
+    dialog: els.keywordsDialog,
+    onOpen: () => refreshKeywords().catch(() => {}),
+  });
 }
 
 function dataUrl(path) {
@@ -339,6 +418,50 @@ async function refreshSources() {
   const response = await fetch(`${base}/sources`, { cache: "no-store" });
   const payload = await response.json().catch(() => ({}));
   if (response.ok && payload.sources) renderSources(payload.sources);
+}
+
+async function refreshKeywords() {
+  const base = await findLocalScanner();
+  if (base == null) return;
+  const response = await fetch(`${base}/keywords`, { cache: "no-store" });
+  const payload = await response.json().catch(() => ({}));
+  if (response.ok && payload.keywords) renderKeywords(payload.keywords);
+}
+
+async function addKeyword(kind, value) {
+  const base = await findLocalScanner();
+  if (base == null) {
+    throw new Error("Start the local scan server, then add the keyword again.");
+  }
+  const response = await fetch(`${base}/keywords`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ kind, value }),
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok || !payload.ok) {
+    throw new Error(payload.error || "The keyword could not be added.");
+  }
+  renderKeywords(payload.keywords);
+  return payload;
+}
+
+async function removeKeyword(kind, value) {
+  const base = await findLocalScanner();
+  if (base == null) {
+    throw new Error("Start the local scan server, then remove the keyword again.");
+  }
+  const response = await fetch(`${base}/keywords/remove`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ kind, value }),
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok || !payload.ok) {
+    throw new Error(payload.error || "The keyword could not be removed.");
+  }
+  renderKeywords(payload.keywords);
+  return payload;
 }
 
 async function removeSource(name) {
@@ -449,8 +572,10 @@ els.scan.addEventListener("click", async () => {
 });
 
 els.sourcesOpen.addEventListener("click", openSources);
-els.sourcesClose.addEventListener("click", closeSources);
-els.sourcesScrim.addEventListener("click", closeSources);
+els.sourcesClose.addEventListener("click", closeModal);
+els.keywordsOpen.addEventListener("click", openKeywords);
+els.keywordsClose.addEventListener("click", closeModal);
+els.modalScrim.addEventListener("click", closeModal);
 
 function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -535,50 +660,59 @@ async function startRemovePress(button) {
     const finished = await playRemoveAnimation(button, () => press.cancelled);
     if (!finished || press.cancelled) return;
     press.committed = true;
-    els.sourceAddStatus.textContent = "Removing source…";
-    const payload = await removeSource(press.source);
-    els.sourceAddStatus.textContent = payload.published
-      ? "Source removed and published."
-      : ("Source removed locally. " + (payload.publish_error || "Publish failed."));
+    const status = button.dataset.kind ? els.keywordAddStatus : els.sourceAddStatus;
+    status.textContent = button.dataset.kind ? "Removing keyword…" : "Removing source…";
+    const payload = button.dataset.kind
+      ? await removeKeyword(button.dataset.kind, button.dataset.value)
+      : await removeSource(press.source);
+    status.textContent = payload.published
+      ? (button.dataset.kind ? "Keyword removed and published." : "Source removed and published.")
+      : ((button.dataset.kind ? "Keyword removed locally. " : "Source removed locally. ") + (payload.publish_error || "Publish failed."));
   } catch (error) {
     resetRemoveButton(button);
-    els.sourceAddStatus.textContent = error.message;
+    (button.dataset.kind ? els.keywordAddStatus : els.sourceAddStatus).textContent = error.message;
   } finally {
     if (removePress === press) removePress = null;
   }
 }
 
-els.sourcesList.addEventListener("pointerdown", (event) => {
-  const button = event.target.closest(".source-remove");
-  if (!button || event.button !== 0) return;
-  event.preventDefault();
-  startRemovePress(button);
-});
+function bindRemoveList(list) {
+  list.addEventListener("pointerdown", (event) => {
+    const button = event.target.closest(".source-remove");
+    if (!button || event.button !== 0) return;
+    event.preventDefault();
+    startRemovePress(button);
+  });
 
-els.sourcesList.addEventListener("pointerleave", (event) => {
-  const button = event.target.closest(".source-remove");
-  if (!button || !removePress || removePress.button !== button) return;
-  if (button.contains(event.relatedTarget)) return;
-  cancelRemovePress();
-}, true);
+  list.addEventListener("pointerleave", (event) => {
+    const button = event.target.closest(".source-remove");
+    if (!button || !removePress || removePress.button !== button) return;
+    if (button.contains(event.relatedTarget)) return;
+    cancelRemovePress();
+  }, true);
 
-els.sourcesList.addEventListener("click", (event) => {
-  if (event.target.closest(".source-remove")) event.preventDefault();
-});
+  list.addEventListener("click", (event) => {
+    if (event.target.closest(".source-remove")) event.preventDefault();
+  });
 
-els.sourcesList.addEventListener("keydown", (event) => {
-  const button = event.target.closest(".source-remove");
-  if (!button || (event.key !== " " && event.key !== "Enter") || event.repeat) return;
-  event.preventDefault();
-  startRemovePress(button);
-});
+  list.addEventListener("keydown", (event) => {
+    const button = event.target.closest(".source-remove");
+    if (!button || (event.key !== " " && event.key !== "Enter") || event.repeat) return;
+    event.preventDefault();
+    startRemovePress(button);
+  });
 
-els.sourcesList.addEventListener("keyup", (event) => {
-  const button = event.target.closest(".source-remove");
-  if (!button || (event.key !== " " && event.key !== "Enter")) return;
-  event.preventDefault();
-  cancelRemovePress();
-});
+  list.addEventListener("keyup", (event) => {
+    const button = event.target.closest(".source-remove");
+    if (!button || (event.key !== " " && event.key !== "Enter")) return;
+    event.preventDefault();
+    cancelRemovePress();
+  });
+}
+
+bindRemoveList(els.sourcesList);
+bindRemoveList(els.keywordQueries);
+bindRemoveList(els.keywordTerms);
 
 window.addEventListener("pointerup", cancelRemovePress);
 window.addEventListener("pointercancel", cancelRemovePress);
@@ -601,16 +735,34 @@ els.sourceAdd.addEventListener("submit", async (event) => {
   }
 });
 
+els.keywordAdd.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (els.keywordAddButton.disabled) return;
+  els.keywordAddButton.disabled = true;
+  els.keywordAddStatus.textContent = "Adding keyword…";
+  try {
+    const payload = await addKeyword(els.keywordKind.value, els.keywordValue.value);
+    els.keywordValue.value = "";
+    els.keywordAddStatus.textContent = payload.published
+      ? "Keyword added and published. Scan Now to use it."
+      : ("Keyword added locally. " + (payload.publish_error || "Publish failed."));
+  } catch (error) {
+    els.keywordAddStatus.textContent = error.message;
+  } finally {
+    els.keywordAddButton.disabled = false;
+  }
+});
+
 document.addEventListener("keydown", (event) => {
-  if (els.sourcesDialog.hidden) return;
+  if (!activeModal) return;
   if (event.key === "Escape" && typeMenuOpen()) return;
   if (event.key === "Escape") {
     event.preventDefault();
-    closeSources();
+    closeModal();
     return;
   }
   if (event.key !== "Tab") return;
-  const nodes = sourcesFocusable();
+  const nodes = modalFocusable(activeModal.dialog);
   if (!nodes.length) return;
   const first = nodes[0];
   const last = nodes[nodes.length - 1];
@@ -624,8 +776,9 @@ document.addEventListener("keydown", (event) => {
 });
 
 renderSources();
+renderKeywords();
 
-load().then(() => refreshSources()).catch((error) => {
+load().then(() => Promise.all([refreshSources(), refreshKeywords()])).catch((error) => {
   els.updated.textContent = error.message;
   els.list.innerHTML = `<p class="empty">The dashboard could not load the latest scan.</p>`;
 });

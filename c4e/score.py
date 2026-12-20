@@ -1,5 +1,6 @@
 import re
 
+from c4e.keywords import load_keyword_state
 from c4e.util import clean_text, days_until
 
 
@@ -49,9 +50,12 @@ def score_opportunity(item):
     score = 0
     reasons = []
 
-    high_hits = _hits(blob, HIGH_THEME)
-    mid_hits = _hits(blob, MID_THEME)
-    photo_hits = _hits(blob, PHOTO)
+    terms = [term.lower() for term in load_keyword_state()["terms"]]
+    mid_defaults = set(MID_THEME) | {"ecology", "environment"}
+    known = set(HIGH_THEME) | mid_defaults | set(PHOTO) | {"grant"}
+    high_hits = _hits(blob, [term for term in terms if term in HIGH_THEME])
+    mid_hits = _hits(blob, [term for term in terms if term in mid_defaults or term not in known])
+    photo_hits = _hits(blob, [term for term in terms if term in PHOTO])
     local_hits = _hits(blob, LOCAL)
 
     if high_hits:

@@ -6,6 +6,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
 from c4e.run import ROOT, main as run_scan
+from c4e.keywords import add_keyword, keyword_records, remove_keyword
 from c4e.sources import add_custom_source, remove_source, scan_source_records
 
 
@@ -19,31 +20,32 @@ ALLOWED_ORIGINS = {
 }
 SCAN_LOCK = threading.Lock()
 CUSTOM_SOURCES = "custom_sources.json"
+KEYWORDS = "keywords.json"
 
 
-def publish_custom_sources():
+def publish_file(path, message):
     add = subprocess.run(
-        ["git", "add", "--", CUSTOM_SOURCES],
+        ["git", "add", "--", path],
         cwd=ROOT,
         capture_output=True,
         text=True,
     )
     if add.returncode != 0:
-        raise RuntimeError(add.stderr.strip() or "Could not stage custom sources")
+        raise RuntimeError(add.stderr.strip() or "Could not stage %s" % path)
 
     staged = subprocess.run(
-        ["git", "diff", "--cached", "--quiet", "--", CUSTOM_SOURCES],
+        ["git", "diff", "--cached", "--quiet", "--", path],
         cwd=ROOT,
     )
     if staged.returncode != 0:
         commit = subprocess.run(
-            ["git", "commit", "--only", "-m", "Update custom scan sources.", "--", CUSTOM_SOURCES],
+            ["git", "commit", "--only", "-m", message, "--", path],
             cwd=ROOT,
             capture_output=True,
             text=True,
         )
         if commit.returncode != 0:
-            raise RuntimeError(commit.stderr.strip() or commit.stdout.strip() or "Could not commit custom sources")
+            raise RuntimeError(commit.stderr.strip() or commit.stdout.strip() or "Could not commit %s" % path)
 
     push = subprocess.run(
         ["git", "push", "origin", "HEAD"],
@@ -52,7 +54,15 @@ def publish_custom_sources():
         text=True,
     )
     if push.returncode != 0:
-        raise RuntimeError(push.stderr.strip() or "Could not push custom sources")
+        raise RuntimeError(push.stderr.strip() or "Could not push %s" % path)
+
+
+def publish_custom_sources():
+    publish_file(CUSTOM_SOURCES, "Update custom scan sources.")
+
+
+def publish_keywords():
+    publish_file(KEYWORDS, "Update scan keywords.")
 
 
 class DashboardHandler(SimpleHTTPRequestHandler):
@@ -82,6 +92,9 @@ class DashboardHandler(SimpleHTTPRequestHandler):
         if path == "/sources":
             self._json(200, {"ok": True, "sources": scan_source_records()})
             return
+        if path == "/keywords":
+            self._json(200, {"ok": True, "keywords": keyword_records()})
+            return
         super().do_GET()
 
     def do_POST(self):
@@ -109,6 +122,30 @@ class DashboardHandler(SimpleHTTPRequestHandler):
                 self._json(500, {"ok": False, "error": str(error)})
                 return
             self._json(200, self._source_result())
+            return
+        if path == "/keywords":
+            try:
+                payload = self._read_json()
+                keywords = add_keyword(payload.get("kind"), payload.get("value"))
+            except ValueError as error:
+                self._json(400, {"ok": False, "error": str(error)})
+                return
+            except Exception as error:
+                self._json(500, {"ok": False, "error": str(error)})
+                return
+            self._json(200, self._keyword_result(keywords))
+            return
+        if path == "/keywords/remove":
+            try:
+                payload = self._read_json()
+                keywords = remove_keyword(payload.get("kind"), payload.get("value"))
+            except ValueError as error:
+                self._json(400, {"ok": False, "error": str(error)})
+                return
+            except Exception as error:
+                self._json(500, {"ok": False, "error": str(error)})
+                return
+            self._json(200, self._keyword_result(keywords))
             return
         if path != "/scan":
             self._json(404, {"ok": False, "error": "Not found"})
@@ -153,6 +190,21 @@ class DashboardHandler(SimpleHTTPRequestHandler):
         if entry is not None:
             payload["source"] = entry
         return payload
+
+    def _keyword_result(self, keywords):
+        published = True
+        publish_error = ""
+        try:
+            publish_keywords()
+        except Exception as error:
+            published = False
+            publish_error = str(error)
+        return {
+            "ok": True,
+            "keywords": keywords,
+            "published": published,
+            "publish_error": publish_error,
+        }
 
     def _read_json(self):
         length = int(self.headers.get("Content-Length") or 0)

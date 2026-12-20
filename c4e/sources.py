@@ -4,6 +4,7 @@ from urllib.parse import quote_plus, urlparse
 
 from bs4 import BeautifulSoup
 
+from c4e.keywords import load_keyword_state
 from c4e.util import (
     abs_url,
     classify_type,
@@ -525,15 +526,6 @@ def remove_source(name):
     return scan_source_records()
 
 
-SEARCH_QUERIES = [
-    "photography call for entry ecology OR soil OR fungi OR forest 2027",
-    "environmental photography grant OR fellowship open call 2027",
-    "science art residency soil OR ecology OR fungi photographer",
-    "Pacific Northwest photography grant OR call for entry 2027",
-    "international artist residency ecology photography open call",
-]
-
-
 def collect(fetcher):
     found = []
     notes = []
@@ -555,12 +547,9 @@ def collect(fetcher):
 
     if source_enabled("Creative West / CaFE"):
         cw_urls = [
-            "https://opportunities.wearecreativewest.org/search?keyword=photography",
-            "https://opportunities.wearecreativewest.org/search?keyword=ecology",
-            "https://opportunities.wearecreativewest.org/search?keyword=environment",
-            "https://opportunities.wearecreativewest.org/search?keyword=grant",
-            "https://opportunities.wearecreativewest.org/",
-        ]
+            "https://opportunities.wearecreativewest.org/search?keyword=" + quote_plus(term)
+            for term in load_keyword_state()["terms"]
+        ] + ["https://opportunities.wearecreativewest.org/"]
         for url in cw_urls:
             html = fetcher.get(url, js=True)
             if html:
@@ -644,7 +633,7 @@ def collect(fetcher):
             found.extend(parse_artconnect(html))
 
     if source_enabled("Web search"):
-        for query in SEARCH_QUERIES:
+        for query in load_keyword_state()["queries"]:
             html = fetcher.get("https://html.duckduckgo.com/html/?q=" + quote_plus(query))
             if html:
                 found.extend(parse_ddg(html))
