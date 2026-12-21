@@ -47,5 +47,8 @@
     "photo exhibit",
     "photo exhibition",
     "lens-based"
+  ],
+  "exclusions": [
+    "contest"
   ]
 }
