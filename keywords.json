@@ -48,5 +48,7 @@
     "photo exhibition",
     "lens-based"
   ],
-  "exclusions": []
+  "exclusions": [
+    "your face"
+  ]
 }
