@@ -11,16 +11,12 @@ const state = {
   sort: "score",
   dataBase: "",
   sources: [],
-  keywords: { queries: [], terms: [] },
+  keywords: { queries: [], terms: [], exclusions: [] },
 };
 
 const els = {
   scan: document.getElementById("scan"),
   updated: document.getElementById("updated"),
-  total: document.getElementById("stat-total"),
-  strong: document.getElementById("stat-strong"),
-  good: document.getElementById("stat-good"),
-  soon: document.getElementById("stat-soon"),
   query: document.getElementById("query"),
   band: document.getElementById("band"),
   type: document.getElementById("type"),
@@ -43,12 +39,16 @@ const els = {
   keywordsDialog: document.getElementById("keywords-dialog"),
   keywordQueries: document.getElementById("keyword-queries"),
   keywordTerms: document.getElementById("keyword-terms"),
+  keywordExclusions: document.getElementById("keyword-exclusions"),
   keywordQueryAdd: document.getElementById("keyword-query-add"),
   keywordQueryValue: document.getElementById("keyword-query-value"),
   keywordQueryAddButton: document.getElementById("keyword-query-add-button"),
   keywordTermAdd: document.getElementById("keyword-term-add"),
   keywordTermValue: document.getElementById("keyword-term-value"),
   keywordTermAddButton: document.getElementById("keyword-term-add-button"),
+  keywordExclusionAdd: document.getElementById("keyword-exclusion-add"),
+  keywordExclusionValue: document.getElementById("keyword-exclusion-value"),
+  keywordExclusionAddButton: document.getElementById("keyword-exclusion-add-button"),
   keywordAddStatus: document.getElementById("keyword-add-status"),
   modalScrim: document.getElementById("modal-scrim"),
 };
@@ -114,12 +114,28 @@ function formatScanTime(value) {
   return `last: ${date.toLocaleString()}`;
 }
 
+function escapeRegExp(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function itemExcluded(item) {
+  const blob = [
+    item.title, item.summary, item.organization, item.location,
+    item.eligibility, item.type, item.categories, item.source,
+  ].join(" ").toLowerCase();
+  return (state.keywords.exclusions || []).some((term) => {
+    const pattern = new RegExp(`\\b${escapeRegExp(String(term).toLowerCase())}\\b`);
+    return pattern.test(blob);
+  });
+}
+
 function matches(item) {
   const haystack = [
     item.title, item.summary, item.source, item.organization,
     item.location, item.type, item.categories, (item.reasons || []).join(" "),
   ].join(" ").toLowerCase();
 
+  if (itemExcluded(item)) return false;
   if (state.query && !haystack.includes(state.query)) return false;
   if (state.band !== "all" && item.band !== state.band) return false;
   if (!state.types.has(item.type)) return false;
@@ -154,7 +170,11 @@ function sorted(items) {
 
 function render() {
   const visible = sorted(state.items.filter(matches));
-  els.count.textContent = `${visible.length} Opportunit${visible.length === 1 ? "y" : "ies"} found`;
+  const dueSoon = visible.filter((item) => {
+    const left = daysLeft(item.deadline);
+    return left != null && left >= 0 && left <= 14;
+  }).length;
+  els.count.innerHTML = `<span>${visible.length} Opportunit${visible.length === 1 ? "y" : "ies"} found</span><span aria-hidden="true">|</span><span>${dueSoon} Due in &lt;14 days</span>`;
 
   if (!visible.length) {
     els.list.innerHTML = `<p class="empty">No opportunities match these filters.</p>`;
@@ -255,16 +275,12 @@ function closeTypeMenu({ restoreFocus = false } = {}) {
 
 function applyScan(data) {
   state.items = data.items || [];
-  els.total.textContent = data.counts?.total ?? state.items.length;
-  els.strong.textContent = data.counts?.strong ?? "0";
-  els.good.textContent = data.counts?.good ?? "0";
-  els.soon.textContent = data.counts?.soon ?? "0";
   els.updated.textContent = data.generated_at
     ? formatScanTime(data.generated_at)
     : "last: scan time unavailable";
-  fillTypes(state.items);
   renderSources(data.sources);
   renderKeywords(data.keywords);
+  fillTypes(state.items.filter((item) => !itemExcluded(item)));
   render();
 }
 
@@ -308,13 +324,15 @@ const FALLBACK_KEYWORDS = {
     "photographer", "photographers", "photographic", "photo exhibit",
     "photo exhibition", "lens-based",
   ],
+  exclusions: [],
 };
 
 function keywordState(keywords) {
-  const source = keywords && (keywords.queries || keywords.terms) ? keywords : FALLBACK_KEYWORDS;
+  const source = keywords && (keywords.queries || keywords.terms || keywords.exclusions) ? keywords : FALLBACK_KEYWORDS;
   return {
     queries: source.queries || FALLBACK_KEYWORDS.queries,
     terms: source.terms || FALLBACK_KEYWORDS.terms,
+    exclusions: source.exclusions || FALLBACK_KEYWORDS.exclusions,
   };
 }
 
@@ -330,6 +348,11 @@ function renderKeywords(keywords) {
   state.keywords = records;
   renderKeywordList(els.keywordQueries, "queries", records.queries);
   renderKeywordList(els.keywordTerms, "terms", records.terms);
+  renderKeywordList(els.keywordExclusions, "exclusions", records.exclusions);
+  if (state.items.length) {
+    fillTypes(state.items.filter((item) => !itemExcluded(item)));
+    render();
+  }
 }
 
 function modalFocusable(dialog) {
@@ -389,6 +412,7 @@ async function load({ refresh = false } = {}) {
   const response = await fetch(dataUrl(`opportunities.json${suffix}`));
   if (!response.ok) throw new Error("Could not load opportunities.json");
   applyScan(await response.json());
+  await refreshKeywords().catch(() => {});
 }
 
 function localScanBases() {
@@ -715,6 +739,7 @@ function bindRemoveList(list) {
 bindRemoveList(els.sourcesList);
 bindRemoveList(els.keywordQueries);
 bindRemoveList(els.keywordTerms);
+bindRemoveList(els.keywordExclusions);
 
 window.addEventListener("pointerup", cancelRemovePress);
 window.addEventListener("pointercancel", cancelRemovePress);
@@ -744,9 +769,12 @@ async function submitKeywordAdd(kind, input, button) {
   try {
     const payload = await addKeyword(kind, input.value);
     input.value = "";
+    const added = kind === "exclusions"
+      ? "Exclusion added. Matching opportunities are hidden."
+      : "Keyword added and published. Scan Now to use it.";
     els.keywordAddStatus.textContent = payload.published
-      ? "Keyword added and published. Scan Now to use it."
-      : ("Keyword added locally. " + (payload.publish_error || "Publish failed."));
+      ? added
+      : ((kind === "exclusions" ? "Exclusion added locally. " : "Keyword added locally. ") + (payload.publish_error || "Publish failed."));
   } catch (error) {
     els.keywordAddStatus.textContent = error.message;
   } finally {
@@ -762,6 +790,11 @@ els.keywordQueryAdd.addEventListener("submit", (event) => {
 els.keywordTermAdd.addEventListener("submit", (event) => {
   event.preventDefault();
   submitKeywordAdd("terms", els.keywordTermValue, els.keywordTermAddButton);
+});
+
+els.keywordExclusionAdd.addEventListener("submit", (event) => {
+  event.preventDefault();
+  submitKeywordAdd("exclusions", els.keywordExclusionValue, els.keywordExclusionAddButton);
 });
 
 document.addEventListener("keydown", (event) => {

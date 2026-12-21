@@ -5,6 +5,7 @@ from datetime import datetime
 from c4e.digest import render_digest, write_digest
 from c4e.export import export_dashboard
 from c4e.fetch import Fetcher
+from c4e.keywords import item_excluded
 from c4e.mail import send_digest
 from c4e.score import score_opportunity
 from c4e.sources import collect
@@ -28,6 +29,8 @@ def main():
     for item in raw_items:
         remaining = days_until(item.get("deadline"))
         if remaining is not None and remaining < 0:
+            continue
+        if item_excluded(item):
             continue
         scored.append(score_opportunity(item))
 

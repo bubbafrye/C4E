@@ -1,5 +1,6 @@
 import json
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEYWORDS_FILE = os.path.join(ROOT, "keywords.json")
@@ -55,6 +56,8 @@ DEFAULT_TERMS = [
     "lens-based",
 ]
 
+DEFAULT_EXCLUSIONS = []
+
 
 def _clean_list(values, fallback):
     if not isinstance(values, list):
@@ -73,14 +76,23 @@ def _clean_list(values, fallback):
 
 def load_keyword_state():
     if not os.path.exists(KEYWORDS_FILE):
-        return {"queries": list(DEFAULT_QUERIES), "terms": list(DEFAULT_TERMS)}
+        return {
+            "queries": list(DEFAULT_QUERIES),
+            "terms": list(DEFAULT_TERMS),
+            "exclusions": list(DEFAULT_EXCLUSIONS),
+        }
     with open(KEYWORDS_FILE, "r") as handle:
         data = json.load(handle)
     if not isinstance(data, dict):
-        return {"queries": list(DEFAULT_QUERIES), "terms": list(DEFAULT_TERMS)}
+        return {
+            "queries": list(DEFAULT_QUERIES),
+            "terms": list(DEFAULT_TERMS),
+            "exclusions": list(DEFAULT_EXCLUSIONS),
+        }
     return {
         "queries": _clean_list(data.get("queries"), DEFAULT_QUERIES),
         "terms": _clean_list(data.get("terms"), DEFAULT_TERMS),
+        "exclusions": _clean_list(data.get("exclusions"), DEFAULT_EXCLUSIONS),
     }
 
 
@@ -95,7 +107,30 @@ def keyword_records():
     return {
         "queries": state["queries"],
         "terms": state["terms"],
+        "exclusions": state["exclusions"],
     }
+
+
+def item_blob(item):
+    return " ".join([
+        item.get("title") or "",
+        item.get("summary") or "",
+        item.get("organization") or "",
+        item.get("location") or "",
+        item.get("eligibility") or "",
+        item.get("type") or "",
+        item.get("categories") or "",
+        item.get("source") or "",
+    ]).lower()
+
+
+def item_excluded(item, exclusions=None):
+    terms = exclusions if exclusions is not None else load_keyword_state()["exclusions"]
+    blob = item_blob(item)
+    for term in terms:
+        if re.search(r"\b%s\b" % re.escape(term.lower()), blob):
+            return True
+    return False
 
 
 def normalize_keyword(value):
@@ -106,8 +141,8 @@ def normalize_keyword(value):
 
 
 def add_keyword(kind, value):
-    if kind not in ("queries", "terms"):
-        raise ValueError("Choose web search or individual terms")
+    if kind not in ("queries", "terms", "exclusions"):
+        raise ValueError("Choose web search, individual terms, or exclusions")
     text = normalize_keyword(value)
     state = load_keyword_state()
     existing = {item.lower() for item in state[kind]}
@@ -119,8 +154,8 @@ def add_keyword(kind, value):
 
 
 def remove_keyword(kind, value):
-    if kind not in ("queries", "terms"):
-        raise ValueError("Choose web search or individual terms")
+    if kind not in ("queries", "terms", "exclusions"):
+        raise ValueError("Choose web search, individual terms, or exclusions")
     text = normalize_keyword(value)
     state = load_keyword_state()
     next_list = [item for item in state[kind] if item.lower() != text.lower()]

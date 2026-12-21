@@ -4,6 +4,7 @@ from html import escape
 
 import re
 
+from c4e.keywords import item_excluded, load_keyword_state
 from c4e.util import days_until
 
 
@@ -20,9 +21,12 @@ def _title_key(title):
 def active_items(items):
     kept = []
     seen_titles = {}
+    exclusions = load_keyword_state()["exclusions"]
     for item in items:
         remaining = days_until(item.get("deadline"))
         if remaining is not None and remaining < 0:
+            continue
+        if item_excluded(item, exclusions):
             continue
         key = _title_key(item.get("title"))
         previous = seen_titles.get(key)

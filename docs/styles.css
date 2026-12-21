@@ -38,7 +38,6 @@
   --font-display: "Ramaraja", serif;
   --font-title: "Special Gothic Condensed One", sans-serif;
   --font-body: Inter, sans-serif;
-  --font-statistic: "Source Serif 4", serif;
 }
 
 * { box-sizing: border-box; }
@@ -164,39 +163,6 @@ h1 {
   line-height: 16px;
   letter-spacing: 0.08em;
   text-align: center;
-}
-
-.stats {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  min-height: 116px;
-}
-
-.stat {
-  display: flex;
-  flex: 1 1 0;
-  flex-direction: column;
-  gap: var(--space-04);
-  min-width: 0;
-  padding: var(--space-16) var(--space-24);
-  border: var(--stroke-thin) solid var(--border-subtle);
-  border-radius: var(--radius-loose);
-  background: var(--surface-panel);
-}
-
-.stat span {
-  font-family: var(--font-statistic);
-  font-size: 32px;
-  font-weight: 400;
-  line-height: 38px;
-}
-
-.stat p {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 14px;
-  line-height: 20px;
 }
 
 .controls {
@@ -361,13 +327,17 @@ h1 {
 
 .results-actions {
   display: flex;
-  gap: var(--space-12);
+  gap: 10px;
   align-items: center;
 }
 
 .result-count {
+  display: flex;
+  gap: 10px;
+  align-items: center;
   margin: 0;
   color: var(--text-secondary);
+  white-space: nowrap;
 }
 
 .button-secondary {
@@ -476,11 +446,11 @@ body.modal-open .page {
 
 .keyword-group h3 {
   margin: 0;
-  color: var(--text-secondary);
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 20px;
+  color: var(--text-primary);
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 31px;
 }
 
 .button-icon {
@@ -762,7 +732,6 @@ body.modal-open .page {
   }
 
   .site-header,
-  .stats,
   .controls {
     flex-direction: column;
     align-items: stretch;
@@ -772,5 +741,10 @@ body.modal-open .page {
   .field.search {
     width: 100%;
     flex-basis: auto;
+  }
+
+  .result-count {
+    flex-wrap: wrap;
+    white-space: normal;
   }
 }

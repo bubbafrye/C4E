@@ -6,7 +6,7 @@
   <title>C4E Search · Opportunity Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Ramaraja&family=Source+Serif+4:opsz,wght@8..60,400&family=Special+Gothic+Condensed+One&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Ramaraja&family=Special+Gothic+Condensed+One&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -23,24 +23,13 @@
     </header>
 
     <main>
-      <section class="stats" aria-label="Scan totals">
-        <article class="stat">
-          <span id="stat-total">—</span>
-          <p>Open</p>
-        </article>
-        <article class="stat">
-          <span id="stat-strong">—</span>
-          <p>Strong matches</p>
-        </article>
-        <article class="stat">
-          <span id="stat-good">—</span>
-          <p>Good matches</p>
-        </article>
-        <article class="stat">
-          <span id="stat-soon">—</span>
-          <p>Due in 14 days</p>
-        </article>
-      </section>
+      <div class="results-bar">
+        <p class="result-count" id="result-count"></p>
+        <div class="results-actions">
+          <button class="button-secondary" id="sources-open" type="button" aria-haspopup="dialog" aria-controls="sources-dialog" aria-expanded="false">Sources</button>
+          <button class="button-secondary" id="keywords-open" type="button" aria-haspopup="dialog" aria-controls="keywords-dialog" aria-expanded="false">Keywords</button>
+        </div>
+      </div>
 
       <section class="controls" aria-label="Filters">
         <label class="field search">
@@ -94,14 +83,6 @@
           </span>
         </label>
       </section>
-
-      <div class="results-bar">
-        <p class="result-count" id="result-count"></p>
-        <div class="results-actions">
-          <button class="button-secondary" id="sources-open" type="button" aria-haspopup="dialog" aria-controls="sources-dialog" aria-expanded="false">Sources</button>
-          <button class="button-secondary" id="keywords-open" type="button" aria-haspopup="dialog" aria-controls="keywords-dialog" aria-expanded="false">Keywords</button>
-        </div>
-      </div>
       <section class="list" id="list" aria-live="polite"></section>
     </main>
   </div>
@@ -151,6 +132,16 @@
         <button class="button-secondary" id="keyword-term-add-button" type="submit">Add</button>
       </form>
       <ul class="source-list" id="keyword-terms"></ul>
+    </section>
+    <section class="keyword-group" aria-labelledby="keyword-exclusions-title">
+      <h3 id="keyword-exclusions-title">Excluded terms</h3>
+      <form class="source-add" id="keyword-exclusion-add">
+        <label class="field">
+          <input id="keyword-exclusion-value" type="text" name="value" placeholder="Add exclusion term" aria-label="Add exclusion term" required>
+        </label>
+        <button class="button-secondary" id="keyword-exclusion-add-button" type="submit">Add</button>
+      </form>
+      <ul class="source-list" id="keyword-exclusions"></ul>
     </section>
   </div>
 
