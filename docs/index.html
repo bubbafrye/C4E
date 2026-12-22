@@ -27,13 +27,12 @@
         <p class="result-count" id="result-count"></p>
         <div class="results-actions">
           <button class="button-secondary" id="sources-open" type="button" aria-haspopup="dialog" aria-controls="sources-dialog" aria-expanded="false">Sources</button>
-          <button class="button-secondary" id="keywords-open" type="button" aria-haspopup="dialog" aria-controls="keywords-dialog" aria-expanded="false">Keywords</button>
         </div>
       </div>
 
       <section class="controls" aria-label="Filters">
         <label class="field search">
-          <span>Search</span>
+          <span>Filter</span>
           <input id="query" type="search" placeholder="Title, place, source, theme">
         </label>
         <label class="field">
@@ -88,61 +87,61 @@
   </div>
 
   <div class="scrim" id="modal-scrim" hidden></div>
-  <div class="popover" id="sources-dialog" role="dialog" aria-modal="true" aria-labelledby="sources-title" tabindex="-1" hidden>
-    <div class="popover-head">
-      <h2 id="sources-title">Sources</h2>
-      <button class="button-icon" id="sources-close" type="button" aria-label="Close">
+  <div class="popover popover-tabs" id="sources-dialog" role="dialog" aria-modal="true" aria-labelledby="tab-web" tabindex="-1" hidden>
+    <div class="tab-header">
+      <div class="tab-list" role="tablist" aria-label="Search sections">
+        <button class="tab" id="tab-web" type="button" role="tab" aria-selected="true" aria-controls="panel-web">Web</button>
+        <button class="tab" id="tab-queries" type="button" role="tab" aria-selected="false" aria-controls="panel-queries" tabindex="-1">Query</button>
+        <button class="tab" id="tab-keywords" type="button" role="tab" aria-selected="false" aria-controls="panel-keywords" tabindex="-1">Keyword</button>
+        <button class="tab" id="tab-exclusion" type="button" role="tab" aria-selected="false" aria-controls="panel-exclusion" tabindex="-1">Exclude</button>
+      </div>
+      <button class="tab tab-close" id="sources-close" type="button" aria-label="Close">
         <span class="button-icon-face" aria-hidden="true"></span>
       </button>
     </div>
-    <form class="source-add" id="source-add">
-      <label class="field">
-        <span>Add source URL</span>
-        <input id="source-url" type="url" name="url" placeholder="https://" autocomplete="url" required>
-      </label>
-      <button class="button-secondary" id="source-add-button" type="submit">Add</button>
-      <p class="source-add-status" id="source-add-status" aria-live="polite"></p>
-    </form>
-    <ul class="source-list" id="sources-list"></ul>
-  </div>
-  <div class="popover" id="keywords-dialog" role="dialog" aria-modal="true" aria-labelledby="keywords-title" tabindex="-1" hidden>
-    <div class="popover-head">
-      <h2 id="keywords-title">Keywords</h2>
-      <button class="button-icon" id="keywords-close" type="button" aria-label="Close">
-        <span class="button-icon-face" aria-hidden="true"></span>
-      </button>
+    <div class="popover-body">
+      <p class="source-add-status" id="keyword-add-status" aria-live="polite"></p>
+      <section class="keyword-group" id="panel-web" role="tabpanel" aria-labelledby="tab-web">
+        <p class="modal-copy">Websites used for search results.  Add more for publications, galleries, museums and institutions that align with your work.</p>
+        <form class="source-add" id="source-add">
+          <label class="field">
+            <input id="source-url" type="url" name="url" placeholder="https://" aria-label="Add source URL" autocomplete="url" required>
+          </label>
+          <button class="button-secondary" id="source-add-button" type="submit">Add</button>
+        </form>
+        <ul class="source-list" id="sources-list"></ul>
+      </section>
+      <section class="keyword-group" id="panel-queries" role="tabpanel" aria-labelledby="tab-queries" hidden>
+        <p class="modal-copy">Search strings used in general web scans.</p>
+        <form class="source-add" id="keyword-query-add">
+          <label class="field">
+            <input id="keyword-query-value" type="text" name="value" placeholder="Add web search query" aria-label="Add web search query" required>
+          </label>
+          <button class="button-secondary" id="keyword-query-add-button" type="submit">Add</button>
+        </form>
+        <ul class="source-list" id="keyword-queries"></ul>
+      </section>
+      <section class="keyword-group" id="panel-keywords" role="tabpanel" aria-labelledby="tab-keywords" hidden>
+        <p class="modal-copy">Keywords used to filter results.  Add new keywords based off of your work and medium.</p>
+        <form class="source-add" id="keyword-term-add">
+          <label class="field">
+            <input id="keyword-term-value" type="text" name="value" placeholder="Add keyword" aria-label="Add keyword" required>
+          </label>
+          <button class="button-secondary" id="keyword-term-add-button" type="submit">Add</button>
+        </form>
+        <ul class="source-list" id="keyword-terms"></ul>
+      </section>
+      <section class="keyword-group" id="panel-exclusion" role="tabpanel" aria-labelledby="tab-exclusion" hidden>
+        <p class="modal-copy">Words excluded from the search results. For example, you may not want to see "contests".</p>
+        <form class="source-add" id="keyword-exclusion-add">
+          <label class="field">
+            <input id="keyword-exclusion-value" type="text" name="value" placeholder="Add excluded term" aria-label="Add excluded term" required>
+          </label>
+          <button class="button-secondary" id="keyword-exclusion-add-button" type="submit">Add</button>
+        </form>
+        <ul class="source-list" id="keyword-exclusions"></ul>
+      </section>
     </div>
-    <p class="source-add-status" id="keyword-add-status" aria-live="polite"></p>
-    <section class="keyword-group" aria-labelledby="keyword-queries-title">
-      <h3 id="keyword-queries-title">Web search</h3>
-      <form class="source-add" id="keyword-query-add">
-        <label class="field">
-          <input id="keyword-query-value" type="text" name="value" placeholder="Add web search query" aria-label="Add web search query" required>
-        </label>
-        <button class="button-secondary" id="keyword-query-add-button" type="submit">Add</button>
-      </form>
-      <ul class="source-list" id="keyword-queries"></ul>
-    </section>
-    <section class="keyword-group" aria-labelledby="keyword-terms-title">
-      <h3 id="keyword-terms-title">Individual terms</h3>
-      <form class="source-add" id="keyword-term-add">
-        <label class="field">
-          <input id="keyword-term-value" type="text" name="value" placeholder="Add individual term" aria-label="Add individual term" required>
-        </label>
-        <button class="button-secondary" id="keyword-term-add-button" type="submit">Add</button>
-      </form>
-      <ul class="source-list" id="keyword-terms"></ul>
-    </section>
-    <section class="keyword-group" aria-labelledby="keyword-exclusions-title">
-      <h3 id="keyword-exclusions-title">Excluded terms</h3>
-      <form class="source-add" id="keyword-exclusion-add">
-        <label class="field">
-          <input id="keyword-exclusion-value" type="text" name="value" placeholder="Add exclusion term" aria-label="Add exclusion term" required>
-        </label>
-        <button class="button-secondary" id="keyword-exclusion-add-button" type="submit">Add</button>
-      </form>
-      <ul class="source-list" id="keyword-exclusions"></ul>
-    </section>
   </div>
 
   <script src="app.js"></script>

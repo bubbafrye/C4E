@@ -211,13 +211,21 @@ h1 {
   color: var(--text-secondary);
 }
 
-.keyword-group .field input::placeholder {
+.keyword-group .field input::placeholder,
+.popover-tabs .field input::placeholder {
   color: var(--text-primary);
   opacity: 0.5;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.popover-tabs .field input[type="url"]::placeholder {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  font-size: 16px;
 }
 
 .field input:not([type="checkbox"]):hover,
@@ -412,30 +420,93 @@ body.modal-open .page {
   z-index: 21;
   display: flex;
   flex-direction: column;
-  gap: var(--space-16);
-  width: min(480px, calc(100% - 32px));
-  max-height: min(640px, calc(100% - 32px));
-  padding: var(--space-24);
-  overflow: auto;
-  border: var(--stroke-thin) solid var(--border-subtle);
+  width: min(500px, calc(100% - 32px));
+  height: min(600px, calc(100% - 32px));
+  overflow: hidden;
   border-radius: var(--radius-loose);
   background: var(--surface-panel);
   transform: translate(-50%, -50%);
 }
 
-.popover-head {
-  display: flex;
-  gap: var(--space-16);
-  align-items: center;
-  justify-content: space-between;
+.popover-tabs.has-scroll-fade::after {
+  content: "";
+  position: absolute;
+  inset: 0 -1px -1px -1px;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 -25px 20px 0 var(--surface-panel);
 }
 
-.popover h2 {
+.tab-header {
+  display: flex;
+  align-items: stretch;
+  flex: none;
+}
+
+.tab-list {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tab {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 60px;
   margin: 0;
+  padding: 13px 17px;
+  border: var(--stroke-thin) solid var(--border-subtle);
+  border-radius: var(--radius-tight) var(--radius-tight) 0 0;
+  background: var(--surface-canvas);
+  color: var(--text-primary);
   font-family: var(--font-title);
   font-size: 24px;
   font-weight: 400;
   line-height: 31px;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  color: color-mix(in srgb, var(--text-primary) 60%, transparent);
+}
+
+.tab[aria-selected="true"] {
+  border-bottom: 0;
+  background: var(--surface-panel);
+  color: var(--text-primary);
+}
+
+.tab:focus-visible {
+  outline: 3px solid var(--text-primary);
+  outline-offset: -3px;
+  z-index: 1;
+}
+
+.tab-close {
+  flex: none;
+  width: 60px;
+  padding: 8px;
+  border-bottom: 0;
+  background: var(--surface-panel);
+  opacity: 1;
+}
+
+.popover-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-height: 0;
+  padding: var(--space-24);
+  overflow: auto;
+  border-right: var(--stroke-thin) solid var(--border-subtle);
+  border-bottom: var(--stroke-thin) solid var(--border-subtle);
+  border-left: var(--stroke-thin) solid var(--border-subtle);
+  border-radius: 0 0 var(--radius-loose) var(--radius-loose);
+  background: var(--surface-panel);
 }
 
 .keyword-group {
@@ -444,13 +515,16 @@ body.modal-open .page {
   gap: var(--space-08);
 }
 
-.keyword-group h3 {
+.keyword-group[hidden] {
+  display: none;
+}
+
+.modal-copy {
   margin: 0;
   color: var(--text-primary);
-  font-family: var(--font-title);
-  font-size: 24px;
+  font-size: 16px;
   font-weight: 400;
-  line-height: 31px;
+  line-height: 24px;
 }
 
 .button-icon {
@@ -495,19 +569,23 @@ body.modal-open .page {
   transform: rotate(-45deg);
 }
 
-.button-icon:hover .button-icon-face {
+.button-icon:hover .button-icon-face,
+.tab-close:hover .button-icon-face {
   background: var(--pine-hover);
 }
 
-.button-icon:active .button-icon-face {
+.button-icon:active .button-icon-face,
+.tab-close:active .button-icon-face {
   background: var(--pine-950);
 }
 
-.button-icon:focus {
+.button-icon:focus,
+.tab-close:focus {
   outline: none;
 }
 
-.button-icon:focus-visible .button-icon-face {
+.button-icon:focus-visible .button-icon-face,
+.tab-close:focus-visible .button-icon-face {
   box-shadow:
     0 0 0 2px var(--surface-panel),
     0 0 0 5px var(--text-primary);
@@ -645,6 +723,10 @@ body.modal-open .page {
   color: var(--text-secondary);
   font-size: 14px;
   line-height: 20px;
+}
+
+.source-add-status:empty {
+  display: none;
 }
 
 .list {

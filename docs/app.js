@@ -29,14 +29,12 @@ const els = {
   sourcesOpen: document.getElementById("sources-open"),
   sourcesClose: document.getElementById("sources-close"),
   sourcesDialog: document.getElementById("sources-dialog"),
+  sourcesBody: document.querySelector("#sources-dialog .popover-body"),
+  sourceTabs: [...document.querySelectorAll("#sources-dialog [role='tab']")],
   sourcesList: document.getElementById("sources-list"),
   sourceAdd: document.getElementById("source-add"),
   sourceUrl: document.getElementById("source-url"),
   sourceAddButton: document.getElementById("source-add-button"),
-  sourceAddStatus: document.getElementById("source-add-status"),
-  keywordsOpen: document.getElementById("keywords-open"),
-  keywordsClose: document.getElementById("keywords-close"),
-  keywordsDialog: document.getElementById("keywords-dialog"),
   keywordQueries: document.getElementById("keyword-queries"),
   keywordTerms: document.getElementById("keyword-terms"),
   keywordExclusions: document.getElementById("keyword-exclusions"),
@@ -80,7 +78,6 @@ const FALLBACK_SOURCES = [
 ];
 
 const SOURCE_URLS = Object.fromEntries(FALLBACK_SOURCES.map((source) => [source.name, source.url]));
-
 
 function daysLeft(deadline) {
   if (!deadline || deadline === "rolling") return null;
@@ -304,6 +301,7 @@ function renderSources(sources) {
       : `<span class="source-name">${label}</span>`;
     return `<li><div class="source-row">${name}<button class="button-secondary source-remove" type="button" data-source="${label}" aria-label="Remove ${label}"><span class="source-remove-fill" aria-hidden="true"></span><span class="source-remove-label">Remove</span></button></div></li>`;
   }).join("");
+  updateModalFade();
 }
 
 const FALLBACK_KEYWORDS = {
@@ -349,6 +347,7 @@ function renderKeywords(keywords) {
   renderKeywordList(els.keywordQueries, "queries", records.queries);
   renderKeywordList(els.keywordTerms, "terms", records.terms);
   renderKeywordList(els.keywordExclusions, "exclusions", records.exclusions);
+  updateModalFade();
   if (state.items.length) {
     fillTypes(state.items.filter((item) => !itemExcluded(item)));
     render();
@@ -357,7 +356,31 @@ function renderKeywords(keywords) {
 
 function modalFocusable(dialog) {
   return [...dialog.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])")]
-    .filter((node) => !node.disabled);
+    .filter((node) => !node.disabled && !node.closest("[hidden]"));
+}
+
+function updateModalFade() {
+  const body = els.sourcesBody;
+  if (!body || els.sourcesDialog.hidden) {
+    els.sourcesDialog.classList.remove("has-scroll-fade");
+    return;
+  }
+  const canScroll = body.scrollHeight - body.clientHeight > 1;
+  const atBottom = body.scrollTop + body.clientHeight >= body.scrollHeight - 1;
+  els.sourcesDialog.classList.toggle("has-scroll-fade", canScroll && !atBottom);
+}
+
+function selectSourceTab(tab) {
+  for (const item of els.sourceTabs) {
+    const selected = item === tab;
+    item.setAttribute("aria-selected", selected ? "true" : "false");
+    item.tabIndex = selected ? 0 : -1;
+    const panel = document.getElementById(item.getAttribute("aria-controls"));
+    if (panel) panel.hidden = !selected;
+  }
+  els.sourcesDialog.setAttribute("aria-labelledby", tab.id);
+  els.sourcesBody.scrollTop = 0;
+  updateModalFade();
 }
 
 function openModal(modal) {
@@ -370,6 +393,7 @@ function openModal(modal) {
   document.body.classList.add("modal-open");
   document.querySelector(".page").setAttribute("inert", "");
   modal.closeButton.focus();
+  updateModalFade();
   if (modal.onOpen) modal.onOpen();
 }
 
@@ -386,20 +410,13 @@ function closeModal({ restoreFocus = true } = {}) {
 }
 
 function openSources() {
+  selectSourceTab(els.sourceTabs[0]);
+  els.keywordAddStatus.textContent = "";
   openModal({
     openButton: els.sourcesOpen,
     closeButton: els.sourcesClose,
     dialog: els.sourcesDialog,
-    onOpen: () => refreshSources().catch(() => {}),
-  });
-}
-
-function openKeywords() {
-  openModal({
-    openButton: els.keywordsOpen,
-    closeButton: els.keywordsClose,
-    dialog: els.keywordsDialog,
-    onOpen: () => refreshKeywords().catch(() => {}),
+    onOpen: () => Promise.all([refreshSources(), refreshKeywords()]).catch(() => {}),
   });
 }
 
@@ -412,7 +429,7 @@ async function load({ refresh = false } = {}) {
   const response = await fetch(dataUrl(`opportunities.json${suffix}`));
   if (!response.ok) throw new Error("Could not load opportunities.json");
   applyScan(await response.json());
-  await refreshKeywords().catch(() => {});
+  await Promise.all([refreshSources(), refreshKeywords()]).catch(() => {});
 }
 
 function localScanBases() {
@@ -597,11 +614,29 @@ els.scan.addEventListener("click", async () => {
   }
 });
 
+els.sourcesBody.addEventListener("scroll", updateModalFade);
+window.addEventListener("resize", updateModalFade);
 els.sourcesOpen.addEventListener("click", openSources);
 els.sourcesClose.addEventListener("click", closeModal);
-els.keywordsOpen.addEventListener("click", openKeywords);
-els.keywordsClose.addEventListener("click", closeModal);
 els.modalScrim.addEventListener("click", closeModal);
+
+for (const tab of els.sourceTabs) {
+  tab.addEventListener("click", () => selectSourceTab(tab));
+}
+
+els.sourcesDialog.querySelector(".tab-list").addEventListener("keydown", (event) => {
+  if (event.key !== "ArrowRight" && event.key !== "ArrowLeft" && event.key !== "Home" && event.key !== "End") return;
+  const current = els.sourceTabs.indexOf(document.activeElement);
+  if (current < 0) return;
+  event.preventDefault();
+  const last = els.sourceTabs.length - 1;
+  const next = event.key === "Home" ? 0
+    : event.key === "End" ? last
+    : event.key === "ArrowRight" ? (current + 1) % els.sourceTabs.length
+    : (current - 1 + els.sourceTabs.length) % els.sourceTabs.length;
+  selectSourceTab(els.sourceTabs[next]);
+  els.sourceTabs[next].focus();
+});
 
 function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -686,19 +721,19 @@ async function startRemovePress(button) {
     const finished = await playRemoveAnimation(button, () => press.cancelled);
     if (!finished || press.cancelled) return;
     press.committed = true;
-    const status = button.dataset.kind ? els.keywordAddStatus : els.sourceAddStatus;
-    status.textContent = button.dataset.kind ? "Removing keyword…" : "Removing source…";
+    els.keywordAddStatus.textContent = button.dataset.kind ? "Removing keyword…" : "Removing source…";
     const payload = button.dataset.kind
       ? await removeKeyword(button.dataset.kind, button.dataset.value)
       : await removeSource(press.source);
-    status.textContent = payload.published
+    els.keywordAddStatus.textContent = payload.published
       ? (button.dataset.kind ? "Keyword removed and published." : "Source removed and published.")
       : ((button.dataset.kind ? "Keyword removed locally. " : "Source removed locally. ") + (payload.publish_error || "Publish failed."));
   } catch (error) {
     resetRemoveButton(button);
-    (button.dataset.kind ? els.keywordAddStatus : els.sourceAddStatus).textContent = error.message;
+    els.keywordAddStatus.textContent = error.message;
   } finally {
     if (removePress === press) removePress = null;
+    updateModalFade();
   }
 }
 
@@ -748,17 +783,18 @@ els.sourceAdd.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (els.sourceAddButton.disabled) return;
   els.sourceAddButton.disabled = true;
-  els.sourceAddStatus.textContent = "Adding source…";
+  els.keywordAddStatus.textContent = "Adding source…";
   try {
     const payload = await addSource(els.sourceUrl.value);
     els.sourceUrl.value = "";
-    els.sourceAddStatus.textContent = payload.published
+    els.keywordAddStatus.textContent = payload.published
       ? "Source added and published. Scan Now to fetch it."
       : ("Source added locally. " + (payload.publish_error || "Publish failed."));
   } catch (error) {
-    els.sourceAddStatus.textContent = error.message;
+    els.keywordAddStatus.textContent = error.message;
   } finally {
     els.sourceAddButton.disabled = false;
+    updateModalFade();
   }
 });
 
@@ -779,6 +815,7 @@ async function submitKeywordAdd(kind, input, button) {
     els.keywordAddStatus.textContent = error.message;
   } finally {
     button.disabled = false;
+    updateModalFade();
   }
 }
 
