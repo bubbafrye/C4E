@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-22T09:02:36Z",
+  "generated_at": "2026-12-22T20:30:16Z",
   "artist": "Melinda Hurst Frye",
   "focus": "Soil science, forest ecology, and photography",
   "counts": {
-    "total": 930,
+    "total": 942,
     "strong": 2,
     "good": 88,
-    "soon": 102
+    "soon": 101
   },
   "sources": [
     {
@@ -1954,7 +1954,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2026-12-22T09:02:35",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "6aee61f55674d49e",
@@ -2611,6 +2611,28 @@
       "is_new": false
     },
     {
+      "id": "2a1411784b08a778",
+      "title": "Alatheia Center for Equine-Assisted Therapies",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/18339/CAFE",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2027-03-15",
+      "days_left": 83,
+      "fee": "Application fee: $30 Deadline: 11:59 p.m",
+      "eligibility": "",
+      "location": "Cashmere, Washington",
+      "type": "exhibition",
+      "categories": "",
+      "summary": "Exhibition Alatheia Center for Equine-Assisted Therapies Cashmere, Washington Application fee: $30 Deadline: 11:59 p.m. MDT Mar. 15, 2027",
+      "score": 20,
+      "band": "watch",
+      "reasons": [
+        "Pacific Northwest / local"
+      ],
+      "first_seen": "2026-12-22T20:30:16",
+      "is_new": true
+    },
+    {
       "id": "e95298c0576147a7",
       "title": "2027 Artworks Northwest Biennial",
       "url": "https://opportunities.wearecreativewest.org/opportunity/18259/CAFE",
@@ -3073,28 +3095,6 @@
       "is_new": false
     },
     {
-      "id": "84b6742d11ad7caa",
-      "title": "ILHABELA ISLAND, BRAZIL - FEBRUARY & MAY 2027 SESSIONS",
-      "url": "https://artistcommunities.org/directory/open-calls/ilhabela-island-brazil-february-may-2027-sessions",
-      "source": "Artist Communities Alliance",
-      "organization": "CASA NA ILHA",
-      "deadline": "2026-12-28",
-      "days_left": 6,
-      "fee": "",
-      "eligibility": "",
-      "location": "",
-      "type": "residency",
-      "categories": "",
-      "summary": "CASA NA ILHA | ILHABELA ISLAND, BRAZIL - FEBRUARY & MAY 2027 SESSIONS",
-      "score": 18,
-      "band": "watch",
-      "reasons": [
-        "deadline within 7 days"
-      ],
-      "first_seen": "2026-12-19T07:59:37",
-      "is_new": false
-    },
-    {
       "id": "a03aef55f5cce15a",
       "title": "ILHABELA ISLAND, BRAZIL- JULY/AUGUST 2027 SESSIONS",
       "url": "https://artistcommunities.org/directory/open-calls/ilhabela-island-brazil-julyaugust-2027-sessions",
@@ -3230,6 +3230,28 @@
       "is_new": false
     },
     {
+      "id": "664ae15e41619de8",
+      "title": "PJAS Holiday Charity Exhibition: Artists for Yazan",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/18713/CAFE",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2027-01-17",
+      "days_left": 26,
+      "fee": "Application fee: $0 Deadline: 11:59 p.m.",
+      "eligibility": "",
+      "location": "Philadelphia, Pennsylvania",
+      "type": "grant",
+      "categories": "",
+      "summary": "Grants PJAS Holiday Charity Exhibition: Artists for Yazan Philadelphia, Pennsylvania Application fee: $0 Deadline: 11:59 p.m. PST Jan. 17, 2027",
+      "score": 18,
+      "band": "watch",
+      "reasons": [
+        "funding opportunity"
+      ],
+      "first_seen": "2026-12-22T20:30:16",
+      "is_new": true
+    },
+    {
       "id": "fd6645281ccbf992",
       "title": "EU-COM-E: Call for Participatory Art Projects (Germany, France, Italy)",
       "url": "https://on-the-move.org/news/eu-com-e-call-participatory-art-projects-germany-france-italy",
@@ -3359,7 +3381,7 @@
         "funding opportunity"
       ],
       "first_seen": "2026-12-20T18:30:17",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "9d789e46d757beff",
@@ -3447,7 +3469,7 @@
         "funding opportunity"
       ],
       "first_seen": "2026-12-22T09:02:35",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "218e60d927efabe2",
@@ -4334,7 +4356,7 @@
         "deadline within 21 days"
       ],
       "first_seen": "2026-12-22T09:02:35",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "46f6539f7308a738",
@@ -4973,6 +4995,28 @@
       ],
       "first_seen": "2026-12-19T07:59:37",
       "is_new": false
+    },
+    {
+      "id": "77bf77215c8f4cb6",
+      "title": "2027 MoNA Art Auction",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/18589/CAFE",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2027-06-06",
+      "days_left": 166,
+      "fee": "Application fee: $0 Event dates: May 21",
+      "eligibility": "",
+      "location": "La Conner, Washington",
+      "type": "commission",
+      "categories": "",
+      "summary": "Commissions 2027 MoNA Art Auction La Conner, Washington Application fee: $0 Event dates: May 21 - Jun 6, 2027 Deadline: 11:59 p.m. PST Feb. 7, 2027",
+      "score": 14,
+      "band": "watch",
+      "reasons": [
+        "Pacific Northwest / local"
+      ],
+      "first_seen": "2026-12-22T20:30:16",
+      "is_new": true
     },
     {
       "id": "f029107b989e73e1",
@@ -5825,6 +5869,26 @@
       "is_new": false
     },
     {
+      "id": "f7201ff1b4861022",
+      "title": "Clone of ILHABELA ISLAND, BRAZIL- AUGUST/SEPTEMBER 2027 SESSIONS",
+      "url": "https://artistcommunities.org/directory/open-calls/clone-ilhabela-island-brazil-augustseptember-2027-sessions",
+      "source": "Artist Communities Alliance",
+      "organization": "CASA NA ILHA",
+      "deadline": "2027-01-15",
+      "days_left": 24,
+      "fee": "",
+      "eligibility": "",
+      "location": "",
+      "type": "residency",
+      "categories": "",
+      "summary": "CASA NA ILHA | Clone of ILHABELA ISLAND, BRAZIL- AUGUST/SEPTEMBER 2027 SESSIONS",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-22T20:30:16",
+      "is_new": true
+    },
+    {
       "id": "d318cf67c0a9dc90",
       "title": "Fall 2027",
       "url": "https://artistcommunities.org/directory/open-calls/fall-2027",
@@ -5865,6 +5929,46 @@
       "is_new": false
     },
     {
+      "id": "84b6742d11ad7caa",
+      "title": "ILHABELA ISLAND, BRAZIL - FEBRUARY & MAY 2027 SESSIONS",
+      "url": "https://artistcommunities.org/directory/open-calls/ilhabela-island-brazil-february-may-2027-sessions",
+      "source": "Artist Communities Alliance",
+      "organization": "CASA NA ILHA",
+      "deadline": "2027-01-15",
+      "days_left": 24,
+      "fee": "",
+      "eligibility": "",
+      "location": "",
+      "type": "residency",
+      "categories": "",
+      "summary": "CASA NA ILHA | ILHABELA ISLAND, BRAZIL - FEBRUARY & MAY 2027 SESSIONS",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-19T07:59:37",
+      "is_new": false
+    },
+    {
+      "id": "3e0983ec1f869c62",
+      "title": "ILHABELA ISLAND, BRAZIL- JUNE/JULY 2027 SESSIONS",
+      "url": "https://artistcommunities.org/directory/open-calls/ilhabela-island-brazil-junejuly-2027-sessions",
+      "source": "Artist Communities Alliance",
+      "organization": "CASA NA ILHA",
+      "deadline": "2027-01-15",
+      "days_left": 24,
+      "fee": "",
+      "eligibility": "",
+      "location": "",
+      "type": "residency",
+      "categories": "",
+      "summary": "CASA NA ILHA | ILHABELA ISLAND, BRAZIL- JUNE/JULY 2027 SESSIONS",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-22T20:30:16",
+      "is_new": true
+    },
+    {
       "id": "7ee9ac14f780096a",
       "title": "Jentel Artist Residency Summer/Fall 2027 Open Call",
       "url": "https://artistcommunities.org/directory/open-calls/jentel-artist-residency-summerfall-2027-open-call",
@@ -5903,6 +6007,46 @@
       "reasons": [],
       "first_seen": "2026-12-19T07:59:37",
       "is_new": false
+    },
+    {
+      "id": "b09b02378f9eeb4b",
+      "title": "PATAGONIA ARGENTINA IN AUTUMN - APRIL/MAY 2027",
+      "url": "https://artistcommunities.org/directory/open-calls/patagonia-argentina-autumn-aprilmay-2027",
+      "source": "Artist Communities Alliance",
+      "organization": "CASA NA ILHA",
+      "deadline": "2027-01-15",
+      "days_left": 24,
+      "fee": "",
+      "eligibility": "",
+      "location": "R\u00edo Negro, Argentina",
+      "type": "residency",
+      "categories": "",
+      "summary": "CASA NA ILHA | PATAGONIA ARGENTINA IN AUTUMN - APRIL/MAY 2027",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-22T20:30:16",
+      "is_new": true
+    },
+    {
+      "id": "726538d2a3dcf2d2",
+      "title": "PATAGONIA ARGENTINA IN EARLY SUMMER - DECEMBER 2027",
+      "url": "https://artistcommunities.org/directory/open-calls/patagonia-argentina-early-summer-december-2027",
+      "source": "Artist Communities Alliance",
+      "organization": "CASA NA ILHA",
+      "deadline": "2027-01-15",
+      "days_left": 24,
+      "fee": "",
+      "eligibility": "",
+      "location": "R\u00edo Negro, Argentina",
+      "type": "residency",
+      "categories": "",
+      "summary": "CASA NA ILHA | PATAGONIA ARGENTINA IN EARLY SUMMER - DECEMBER 2027",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-22T20:30:16",
+      "is_new": true
     },
     {
       "id": "ff17baff92c74e0f",
@@ -6483,6 +6627,26 @@
       "reasons": [],
       "first_seen": "2026-12-19T07:59:37",
       "is_new": false
+    },
+    {
+      "id": "735be17846d9b44a",
+      "title": "MASS MoCA: Early Application for 2028 Residencies",
+      "url": "https://artistcommunities.org/directory/open-calls/mass-moca-early-application-2028-residencies",
+      "source": "Artist Communities Alliance",
+      "organization": "MASS MoCA",
+      "deadline": "2027-02-01",
+      "days_left": 41,
+      "fee": "",
+      "eligibility": "",
+      "location": "Massachusetts, United States",
+      "type": "residency",
+      "categories": "",
+      "summary": "MASS MoCA | MASS MoCA: Early Application for 2028 Residencies",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-22T20:30:16",
+      "is_new": true
     },
     {
       "id": "ba7c3dc865ad861f",
@@ -11657,7 +11821,7 @@
       "location": "Bay Harbor Islands, Florida",
       "type": "opportunity",
       "categories": "",
-      "summary": "Fairs/Festivals Bay Harbor Islands Arts Festival 2027 - Florida Bay Harbor Islands, Florida Application fee: $25 Event dates: Jan 17 - Jan 18, 2027 Deadline: 11:59 p.m. EST Dec. 21, 2026",
+      "summary": "Fairs/Festivals Bay Harbor Islands Arts Festival 2027 - Florida Bay Harbor Islands, Florida Application fee: $25 Event dates: Jan 17 - Jan 18, 2027 Deadline: 11:59 p.m. EST Dec. 28, 2026",
       "score": 6,
       "band": "watch",
       "reasons": [],
@@ -12142,7 +12306,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-22T09:02:35",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "edf2ecd6c643778c",
@@ -13678,7 +13842,7 @@
         "deadline within 21 days"
       ],
       "first_seen": "2026-12-22T09:02:35",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "74f44a2878c37a3b",
@@ -13819,6 +13983,26 @@
       "reasons": [],
       "first_seen": "2026-12-19T07:59:37",
       "is_new": false
+    },
+    {
+      "id": "9ba05960e419ebb9",
+      "title": "Sloan's Lake Boat House Sculptural Art RFQ",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/18513/CAFE",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2027-01-17",
+      "days_left": 26,
+      "fee": "Application fee: $0 Deadline: 11:59 p.m.",
+      "eligibility": "",
+      "location": "Denver, Colorado",
+      "type": "commission",
+      "categories": "",
+      "summary": "Commissions Sloan's Lake Boat House Sculptural Art RFQ Denver, Colorado Application fee: $0 Deadline: 11:59 p.m. MST Jan. 17, 2027",
+      "score": 4,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-22T20:30:16",
+      "is_new": true
     },
     {
       "id": "b5aab9229b30066d",
@@ -14919,6 +15103,26 @@
       "reasons": [],
       "first_seen": "2026-12-21T09:03:15",
       "is_new": false
+    },
+    {
+      "id": "c4088b50331b8a4a",
+      "title": "Pima County, AZ - Suzanne Shields Pedestrian Bridge - Public Art Opportunity RFQ",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/16303/CAFE",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": null,
+      "days_left": null,
+      "fee": "Application fee: $0 Deadline passed",
+      "eligibility": "",
+      "location": "TUCSON, Arizona",
+      "type": "commission",
+      "categories": "",
+      "summary": "Commissions Pima County, AZ - Suzanne Shields Pedestrian Bridge - Public Art Opportunity RFQ TUCSON, Arizona Application fee: $0 Deadline passed",
+      "score": 4,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-22T20:30:16",
+      "is_new": true
     },
     {
       "id": "73ceb162576c1de3",
@@ -16478,7 +16682,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-22T09:02:35",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "5a6a15feba3e2fc9",
@@ -16598,7 +16802,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-22T09:02:35",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "a4e15bd498ab21fb",
@@ -16838,7 +17042,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-21T22:10:13",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "4e740303619d5b1c",
@@ -16938,7 +17142,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-21T09:03:15",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "bb36123d1ad07a40",
@@ -17098,7 +17302,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-22T09:02:35",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "209c752ad9f11b16",
@@ -17721,6 +17925,26 @@
       "is_new": false
     },
     {
+      "id": "7ee63d15d268f78a",
+      "title": "Silverthorne Fine Art Festival 2027 - 9th Annual",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/15351/ZAPP",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2027-07-11",
+      "days_left": 201,
+      "fee": "Application fee: $35 Event dates: Jul 10",
+      "eligibility": "",
+      "location": "Silverthorne, Colorado",
+      "type": "opportunity",
+      "categories": "",
+      "summary": "Fairs/Festivals Silverthorne Fine Art Festival 2027 - 9th Annual Silverthorne, Colorado Application fee: $35 Event dates: Jul 10 - Jul 11, 2027 Deadline: 11:59 p.m. MDT Apr. 1, 2027",
+      "score": 0,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-22T20:30:16",
+      "is_new": true
+    },
+    {
       "id": "df5dd6d38fb5b8fc",
       "title": "Whitefish Bay Art Fest 2027",
       "url": "https://opportunities.wearecreativewest.org/opportunity/15019/ZAPP",
@@ -18158,6 +18382,26 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-22T09:02:35",
+      "is_new": false
+    },
+    {
+      "id": "79c2b1bb3c255b0f",
+      "title": "Burr Ridge Art Fair 2027",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/15003/ZAPP",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2027-08-15",
+      "days_left": 236,
+      "fee": "Application fee: $20 / $25 Event dates:",
+      "eligibility": "",
+      "location": "Burr Ridge, Illinois",
+      "type": "opportunity",
+      "categories": "",
+      "summary": "Fairs/Festivals Burr Ridge Art Fair 2027 Burr Ridge, Illinois Application fee: $20 / $25 Event dates: Aug 14 - Aug 15, 2027 Deadline: 11:59 p.m. CST Jan. 18, 2027",
+      "score": 0,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-22T20:30:16",
       "is_new": true
     },
     {
