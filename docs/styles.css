@@ -480,6 +480,12 @@ body.modal-open .page {
   color: var(--text-primary);
 }
 
+.tab:hover:not([aria-selected="true"]):not(.tab-close) {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-position: from-font;
+}
+
 .tab:focus-visible {
   outline: 3px solid var(--text-primary);
   outline-offset: -3px;
