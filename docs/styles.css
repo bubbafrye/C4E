@@ -474,6 +474,7 @@ body.modal-open .page {
 }
 
 .tab[aria-selected="true"] {
+  border-right: 0;
   border-bottom: 0;
   background: var(--surface-panel);
   color: var(--text-primary);
@@ -489,7 +490,9 @@ body.modal-open .page {
   flex: none;
   width: 60px;
   padding: 8px;
+  border-right: var(--stroke-thin) solid var(--border-subtle);
   border-bottom: 0;
+  border-left: 0;
   background: var(--surface-panel);
   opacity: 1;
 }
