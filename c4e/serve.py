@@ -19,33 +19,33 @@ ALLOWED_ORIGINS = {
     "http://localhost:8765",
 }
 SCAN_LOCK = threading.Lock()
-CUSTOM_SOURCES = "custom_sources.json"
-KEYWORDS = "keywords.json"
+CATALOG_FILES = ["search.csv", os.path.join("docs", "search.csv")]
 
 
 def publish_file(path, message):
+    paths = path if isinstance(path, (list, tuple)) else [path]
     add = subprocess.run(
-        ["git", "add", "--", path],
+        ["git", "add", "--"] + list(paths),
         cwd=ROOT,
         capture_output=True,
         text=True,
     )
     if add.returncode != 0:
-        raise RuntimeError(add.stderr.strip() or "Could not stage %s" % path)
+        raise RuntimeError(add.stderr.strip() or "Could not stage %s" % ", ".join(paths))
 
     staged = subprocess.run(
-        ["git", "diff", "--cached", "--quiet", "--", path],
+        ["git", "diff", "--cached", "--quiet", "--"] + list(paths),
         cwd=ROOT,
     )
     if staged.returncode != 0:
         commit = subprocess.run(
-            ["git", "commit", "--only", "-m", message, "--", path],
+            ["git", "commit", "--only", "-m", message, "--"] + list(paths),
             cwd=ROOT,
             capture_output=True,
             text=True,
         )
         if commit.returncode != 0:
-            raise RuntimeError(commit.stderr.strip() or commit.stdout.strip() or "Could not commit %s" % path)
+            raise RuntimeError(commit.stderr.strip() or commit.stdout.strip() or "Could not commit %s" % ", ".join(paths))
 
     push = subprocess.run(
         ["git", "push", "origin", "HEAD"],
@@ -54,15 +54,11 @@ def publish_file(path, message):
         text=True,
     )
     if push.returncode != 0:
-        raise RuntimeError(push.stderr.strip() or "Could not push %s" % path)
+        raise RuntimeError(push.stderr.strip() or "Could not push %s" % ", ".join(paths))
 
 
-def publish_custom_sources():
-    publish_file(CUSTOM_SOURCES, "Update custom scan sources.")
-
-
-def publish_keywords():
-    publish_file(KEYWORDS, "Update scan keywords.")
+def publish_catalog(message):
+    publish_file(CATALOG_FILES, message)
 
 
 class DashboardHandler(SimpleHTTPRequestHandler):
@@ -177,7 +173,7 @@ class DashboardHandler(SimpleHTTPRequestHandler):
         published = True
         publish_error = ""
         try:
-            publish_custom_sources()
+            publish_catalog("Update search sources.")
         except Exception as error:
             published = False
             publish_error = str(error)
@@ -195,7 +191,7 @@ class DashboardHandler(SimpleHTTPRequestHandler):
         published = True
         publish_error = ""
         try:
-            publish_keywords()
+            publish_catalog("Update search keywords.")
         except Exception as error:
             published = False
             publish_error = str(error)

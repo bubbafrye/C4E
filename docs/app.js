@@ -416,7 +416,7 @@ function openSources() {
     openButton: els.sourcesOpen,
     closeButton: els.sourcesClose,
     dialog: els.sourcesDialog,
-    onOpen: () => Promise.all([refreshSources(), refreshKeywords()]).catch(() => {}),
+    onOpen: () => refreshCatalog().catch(() => {}),
   });
 }
 
@@ -429,7 +429,7 @@ async function load({ refresh = false } = {}) {
   const response = await fetch(dataUrl(`opportunities.json${suffix}`));
   if (!response.ok) throw new Error("Could not load opportunities.json");
   applyScan(await response.json());
-  await Promise.all([refreshSources(), refreshKeywords()]).catch(() => {});
+  await refreshCatalog().catch(() => {});
 }
 
 function localScanBases() {
@@ -455,7 +455,98 @@ async function findLocalScanner() {
   return null;
 }
 
+function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  let cell = "";
+  let quoted = false;
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index];
+    if (quoted) {
+      if (char === '"') {
+        if (text[index + 1] === '"') {
+          cell += '"';
+          index += 1;
+        } else {
+          quoted = false;
+        }
+      } else {
+        cell += char;
+      }
+    } else if (char === '"') {
+      quoted = true;
+    } else if (char === ",") {
+      row.push(cell);
+      cell = "";
+    } else if (char === "\n") {
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = "";
+    } else if (char !== "\r") {
+      cell += char;
+    }
+  }
+  if (cell || row.length) {
+    row.push(cell);
+    rows.push(row);
+  }
+  return rows;
+}
+
+function catalogColumn(rows, name) {
+  const header = rows[0] || [];
+  const index = header.indexOf(name);
+  if (index < 0) return [];
+  return rows.slice(1).map((row) => (row[index] || "").trim()).filter(Boolean);
+}
+
+function sourceFromCatalogValue(value) {
+  const normalized = value.replace(/\/$/, "");
+  const known = FALLBACK_SOURCES.find((source) => (
+    source.name === value || (source.url && source.url.replace(/\/$/, "") === normalized)
+  ));
+  if (known) return known;
+  if (/^https?:\/\//i.test(value)) {
+    try {
+      return { name: new URL(value).hostname.replace(/^www\./, ""), url: value };
+    } catch (error) {
+      return { name: value, url: value };
+    }
+  }
+  return { name: value, url: SOURCE_URLS[value] || "" };
+}
+
+async function refreshCatalog() {
+  const suffix = `?t=${Date.now()}`;
+  const urls = [];
+  const local = await findLocalScanner();
+  if (local != null) urls.push(`${local}/search.csv${suffix}`);
+  urls.push(dataUrl(`search.csv${suffix}`));
+  for (const url of urls) {
+    try {
+      const response = await fetch(url, { cache: "no-store" });
+      if (!response.ok) continue;
+      const text = await response.text();
+      if (!text.startsWith("media,")) continue;
+      const rows = parseCsv(text);
+      if (removePress && !removePress.committed) return true;
+      renderSources(catalogColumn(rows, "sources").map(sourceFromCatalogValue));
+      renderKeywords({
+        queries: catalogColumn(rows, "queries"),
+        terms: catalogColumn(rows, "keywords"),
+        exclusions: catalogColumn(rows, "exclusion"),
+      });
+      return true;
+    } catch (error) {
+      continue;
+    }
+  }
+  return false;
+}
+
 async function refreshSources() {
+  if (await refreshCatalog()) return;
   const base = await findLocalScanner();
   if (base == null) return;
   const response = await fetch(`${base}/sources`, { cache: "no-store" });
@@ -464,6 +555,7 @@ async function refreshSources() {
 }
 
 async function refreshKeywords() {
+  if (await refreshCatalog()) return;
   const base = await findLocalScanner();
   if (base == null) return;
   const response = await fetch(`${base}/keywords`, { cache: "no-store" });
@@ -742,6 +834,7 @@ function bindRemoveList(list) {
     const button = event.target.closest(".source-remove");
     if (!button || event.button !== 0) return;
     event.preventDefault();
+    button.setPointerCapture(event.pointerId);
     startRemovePress(button);
   });
 
@@ -859,7 +952,7 @@ document.addEventListener("keydown", (event) => {
 renderSources();
 renderKeywords();
 
-load().then(() => Promise.all([refreshSources(), refreshKeywords()])).catch((error) => {
+load().then(() => refreshCatalog()).catch((error) => {
   els.updated.textContent = error.message;
   els.list.innerHTML = `<p class="empty">The dashboard could not load the latest scan.</p>`;
 });

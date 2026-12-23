@@ -1,9 +1,6 @@
-import json
-import os
 import re
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KEYWORDS_FILE = os.path.join(ROOT, "keywords.json")
+from c4e.catalog import catalog_exists, column_values, load_catalog, save_catalog
 
 DEFAULT_QUERIES = [
     "photography call for entry ecology OR soil OR fungi OR forest 2027",
@@ -59,47 +56,27 @@ DEFAULT_TERMS = [
 DEFAULT_EXCLUSIONS = []
 
 
-def _clean_list(values, fallback):
-    if not isinstance(values, list):
-        return list(fallback)
-    cleaned = []
-    seen = set()
-    for value in values:
-        text = " ".join(str(value or "").split())
-        key = text.lower()
-        if not text or key in seen:
-            continue
-        cleaned.append(text)
-        seen.add(key)
-    return cleaned
-
-
 def load_keyword_state():
-    if not os.path.exists(KEYWORDS_FILE):
+    if not catalog_exists():
         return {
             "queries": list(DEFAULT_QUERIES),
             "terms": list(DEFAULT_TERMS),
             "exclusions": list(DEFAULT_EXCLUSIONS),
         }
-    with open(KEYWORDS_FILE, "r") as handle:
-        data = json.load(handle)
-    if not isinstance(data, dict):
-        return {
-            "queries": list(DEFAULT_QUERIES),
-            "terms": list(DEFAULT_TERMS),
-            "exclusions": list(DEFAULT_EXCLUSIONS),
-        }
+    catalog = load_catalog()
     return {
-        "queries": _clean_list(data.get("queries"), DEFAULT_QUERIES),
-        "terms": _clean_list(data.get("terms"), DEFAULT_TERMS),
-        "exclusions": _clean_list(data.get("exclusions"), DEFAULT_EXCLUSIONS),
+        "queries": column_values(catalog, "queries"),
+        "terms": column_values(catalog, "keywords"),
+        "exclusions": column_values(catalog, "exclusion"),
     }
 
 
 def save_keyword_state(state):
-    with open(KEYWORDS_FILE, "w") as handle:
-        json.dump(state, handle, indent=2)
-        handle.write("\n")
+    catalog = load_catalog()
+    catalog["queries"] = list(state.get("queries") or [])
+    catalog["keywords"] = list(state.get("terms") or [])
+    catalog["exclusion"] = list(state.get("exclusions") or [])
+    save_catalog(catalog)
 
 
 def keyword_records():

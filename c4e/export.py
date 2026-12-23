@@ -2,6 +2,7 @@ import json
 import os
 from datetime import datetime, timezone
 
+from c4e.catalog import load_catalog, save_catalog
 from c4e.digest import active_items
 from c4e.keywords import keyword_records
 from c4e.sources import scan_source_records
@@ -19,6 +20,7 @@ def export_dashboard(root, items, generated_at=None):
     generated_at = scan_timestamp(generated_at)
     docs = os.path.join(root, "docs")
     os.makedirs(docs, exist_ok=True)
+    save_catalog(load_catalog())
 
     public_items = []
     for item in active_items(items):

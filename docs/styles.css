@@ -699,6 +699,13 @@ body.modal-open .page {
   pointer-events: none;
 }
 
+@media (hover: none) {
+  .source-remove {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .source-remove.is-filling .source-remove-fill,
   .source-remove.is-removed,

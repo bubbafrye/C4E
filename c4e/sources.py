@@ -1,9 +1,9 @@
-import json
 import os
 from urllib.parse import quote_plus, urlparse
 
 from bs4 import BeautifulSoup
 
+from c4e.catalog import catalog_exists, column_values, load_catalog, save_catalog
 from c4e.keywords import load_keyword_state
 from c4e.util import (
     abs_url,
@@ -423,7 +423,6 @@ SOURCE_HOME = {
 SOURCE_HOME.update({source: url for source, url, _title in WATCH_PAGES})
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CUSTOM_SOURCES_FILE = os.path.join(ROOT, "custom_sources.json")
 
 
 def normalize_source_url(value):
@@ -441,53 +440,61 @@ def source_name_from_url(url):
     return host
 
 
-def load_source_state():
-    if not os.path.exists(CUSTOM_SOURCES_FILE):
-        return {"added": [], "removed": []}
-    with open(CUSTOM_SOURCES_FILE, "r") as handle:
-        data = json.load(handle)
-    if isinstance(data, list):
-        return {"added": data, "removed": []}
-    if isinstance(data, dict):
-        return {
-            "added": data.get("added") if isinstance(data.get("added"), list) else [],
-            "removed": data.get("removed") if isinstance(data.get("removed"), list) else [],
-        }
-    return {"added": [], "removed": []}
+def builtin_source_lookup():
+    by_name = {}
+    by_url = {}
+    for name in SCAN_SOURCES:
+        record = {"name": name, "url": SOURCE_HOME.get(name, "")}
+        by_name[name.lower()] = record
+        if record["url"]:
+            by_url[record["url"].rstrip("/").lower()] = record
+    return by_name, by_url
 
 
-def save_source_state(state):
-    with open(CUSTOM_SOURCES_FILE, "w") as handle:
-        json.dump(state, handle, indent=2)
-        handle.write("\n")
+def resolve_source(value):
+    text = (value or "").strip()
+    if not text:
+        return None
+    by_name, by_url = builtin_source_lookup()
+    if text.lower() in by_name:
+        return dict(by_name[text.lower()])
+    if text.startswith("http://") or text.startswith("https://"):
+        known = by_url.get(text.rstrip("/").lower())
+        if known:
+            return dict(known)
+        return {"name": source_name_from_url(text), "url": text}
+    return {"name": text, "url": SOURCE_HOME.get(text, "")}
+
+
+def catalog_source_values():
+    if not catalog_exists():
+        return [SOURCE_HOME.get(name) or name for name in SCAN_SOURCES]
+    return column_values(load_catalog(), "sources")
 
 
 def load_custom_sources():
-    return load_source_state()["added"]
-
-
-def load_removed_sources():
-    return load_source_state()["removed"]
+    records = []
+    for value in catalog_source_values():
+        record = resolve_source(value)
+        if record and record["name"] not in SCAN_SOURCES:
+            records.append({"url": record["url"], "source": record["name"]})
+    return records
 
 
 def source_enabled(name):
-    return name not in load_removed_sources()
+    return name in scan_source_names()
 
 
 def scan_source_records():
     records = []
     seen = set()
-    for name in SCAN_SOURCES:
-        if not source_enabled(name):
+    values = catalog_source_values()
+    for value in values:
+        record = resolve_source(value)
+        if not record or record["name"] in seen:
             continue
-        records.append({"name": name, "url": SOURCE_HOME.get(name, "")})
-        seen.add(name)
-    for item in load_custom_sources():
-        name = item.get("source")
-        if not name or name in seen or not source_enabled(name):
-            continue
-        records.append({"name": name, "url": item.get("url") or ""})
-        seen.add(name)
+        records.append(record)
+        seen.add(record["name"])
     return records
 
 
@@ -497,32 +504,32 @@ def scan_source_names():
 
 def add_custom_source(url):
     url = normalize_source_url(url)
-    state = load_source_state()
-    existing = {page[1] for page in WATCH_PAGES}
-    existing.update(item.get("url") for item in state["added"])
-    if url in existing:
+    existing_urls = {record["url"] for record in scan_source_records() if record.get("url")}
+    existing_urls.update(page[1] for page in WATCH_PAGES)
+    if url in existing_urls:
         raise ValueError("That source is already on the list")
-    entry = {"url": url, "source": source_name_from_url(url)}
-    state["added"].append(entry)
-    if entry["source"] in state["removed"]:
-        state["removed"] = [name for name in state["removed"] if name != entry["source"]]
-    save_source_state(state)
-    return entry
+    catalog = load_catalog()
+    catalog["sources"] = catalog_source_values() + [url]
+    save_catalog(catalog)
+    return {"url": url, "source": source_name_from_url(url)}
 
 
 def remove_source(name):
     name = (name or "").strip()
     if not name:
         raise ValueError("Choose a source to remove")
-    state = load_source_state()
-    known = set(SCAN_SOURCES)
-    known.update(item.get("source") for item in state["added"])
-    if name not in known:
+    current = scan_source_records()
+    if name not in {record["name"] for record in current}:
         raise ValueError("That source is not on the list")
-    state["added"] = [item for item in state["added"] if item.get("source") != name]
-    if name in SCAN_SOURCES and name not in state["removed"]:
-        state["removed"].append(name)
-    save_source_state(state)
+    catalog = load_catalog()
+    next_sources = []
+    for value in catalog_source_values():
+        record = resolve_source(value)
+        if record and record["name"] == name:
+            continue
+        next_sources.append(value)
+    catalog["sources"] = next_sources
+    save_catalog(catalog)
     return scan_source_records()
 
 
