@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-23T08:53:31Z",
+  "generated_at": "2026-12-23T20:02:15Z",
   "artist": "Melinda Hurst Frye",
   "focus": "Soil science, forest ecology, and photography",
   "counts": {
-    "total": 946,
+    "total": 956,
     "strong": 2,
-    "good": 88,
+    "good": 89,
     "soon": 98
   },
   "sources": [
@@ -611,7 +611,7 @@
         "deadline within 21 days"
       ],
       "first_seen": "2026-12-23T08:53:31",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "818861bbd8f98075",
@@ -1667,6 +1667,28 @@
       ],
       "first_seen": "2026-12-19T07:59:37",
       "is_new": false
+    },
+    {
+      "id": "bfea5ae36385e9a2",
+      "title": "Open Call 2027 (Round 1): Photography & Visual Arts Residency in Argentina, with Solo Exhibition",
+      "url": "https://artistcommunities.org/directory/open-calls/open-call-2027-round-1-photography-visual-arts-residency-argentina-solo",
+      "source": "Artist Communities Alliance",
+      "organization": "Residencia Coraz\u00f3n",
+      "deadline": "2027-03-31",
+      "days_left": 98,
+      "fee": "",
+      "eligibility": "",
+      "location": "Buenos Aires, Argentina",
+      "type": "residency",
+      "categories": "",
+      "summary": "Residencia Coraz\u00f3n | Open Call 2027 (Round 1): Photography & Visual Arts Residency in Argentina, with Solo Exhibition",
+      "score": 32,
+      "band": "good",
+      "reasons": [
+        "photography"
+      ],
+      "first_seen": "2026-12-23T20:02:15",
+      "is_new": true
     },
     {
       "id": "2c7163155823ed01",
@@ -3205,7 +3227,7 @@
         "funding opportunity"
       ],
       "first_seen": "2026-12-23T08:53:31",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "fd6645281ccbf992",
@@ -3469,7 +3491,7 @@
         "funding opportunity"
       ],
       "first_seen": "2026-12-23T08:53:31",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "89ccfde0e058df70",
@@ -4136,7 +4158,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2026-12-23T08:53:31",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "5769c4b15c20ee68",
@@ -6186,7 +6208,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-23T08:53:31",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "9bb79263e860f4be",
@@ -6966,7 +6988,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-23T08:53:31",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "1608e8dc194a14f3",
@@ -8917,6 +8939,26 @@
       "is_new": false
     },
     {
+      "id": "2a7f89a68b15848a",
+      "title": "Chaos and Harmony - 2027 (3rd Juried Annual Exhibition, Promotion, Sales)",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/18690/CAFE",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2027-08-01",
+      "days_left": 221,
+      "fee": "Application fee: $0 Event dates: Jun 1 -",
+      "eligibility": "",
+      "location": "Vancouver",
+      "type": "exhibition",
+      "categories": "",
+      "summary": "Exhibition Chaos and Harmony - 2027 (3rd Juried Annual Exhibition, Promotion, Sales) Vancouver Application fee: $0 Event dates: Jun 1 - Aug 1, 2027 Deadline: 11:59 p.m. MST Jan. 1, 2027",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-23T20:02:15",
+      "is_new": true
+    },
+    {
       "id": "cd3f83566c25caf8",
       "title": "PROUD+ 2027",
       "url": "https://opportunities.wearecreativewest.org/opportunity/18504/CAFE",
@@ -8935,6 +8977,26 @@
       "reasons": [],
       "first_seen": "2026-12-21T09:03:15",
       "is_new": false
+    },
+    {
+      "id": "894af23dbfb22073",
+      "title": "NUDUS - 2027 (5th Juried Annual Exhibition, Publication, Sales)",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/18689/CAFE",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2027-08-08",
+      "days_left": 228,
+      "fee": "Application fee: $0 Event dates: Jun 8 -",
+      "eligibility": "",
+      "location": "Vancouver",
+      "type": "award",
+      "categories": "",
+      "summary": "Competitions NUDUS - 2027 (5th Juried Annual Exhibition, Publication, Sales) Vancouver Application fee: $0 Event dates: Jun 8 - Aug 8, 2027 Deadline: 11:59 p.m. MST Jan. 1, 2027",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-23T20:02:15",
+      "is_new": true
     },
     {
       "id": "76f62be4505de699",
@@ -8975,6 +9037,28 @@
       "reasons": [],
       "first_seen": "2026-12-20T08:16:56",
       "is_new": false
+    },
+    {
+      "id": "e7e3887a158b9894",
+      "title": "Corvallis Fall Festival 2027",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/15136/ZAPP",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2027-09-26",
+      "days_left": 277,
+      "fee": "Application fee: $45 Event dates: Sep 25",
+      "eligibility": "",
+      "location": "Corvallis, Oregon",
+      "type": "opportunity",
+      "categories": "",
+      "summary": "Fairs/Festivals Corvallis Fall Festival 2027 Corvallis, Oregon Application fee: $45 Event dates: Sep 25 - Sep 26, 2027 Deadline: 11:59 p.m. PDT May 1, 2027",
+      "score": 10,
+      "band": "watch",
+      "reasons": [
+        "Pacific Northwest / local"
+      ],
+      "first_seen": "2026-12-23T20:02:15",
+      "is_new": true
     },
     {
       "id": "68186dd7d1469444",
@@ -9034,7 +9118,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-23T08:53:31",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "f8667ff33da11593",
@@ -12088,7 +12172,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-23T08:53:31",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "763a27a23b5a82e0",
@@ -12369,6 +12453,26 @@
       "reasons": [],
       "first_seen": "2026-12-19T07:59:37",
       "is_new": false
+    },
+    {
+      "id": "9a9eed48b91a2794",
+      "title": "VisArts' Rockville Arts Festival 2027",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/15181/ZAPP",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2027-05-02",
+      "days_left": 130,
+      "fee": "Application fee: $35 / $45 Event dates:",
+      "eligibility": "",
+      "location": "Rockville, Maryland",
+      "type": "opportunity",
+      "categories": "",
+      "summary": "Fairs/Festivals VisArts' Rockville Arts Festival 2027 Rockville, Maryland Application fee: $35 / $45 Event dates: May 1 - May 2, 2027 Deadline: 11:59 p.m. EST Jan. 8, 2027",
+      "score": 6,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-23T20:02:15",
+      "is_new": true
     },
     {
       "id": "dedb9aa96533c1ee",
@@ -16022,7 +16126,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-22T09:02:35",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "2525b366aa4f3a51",
@@ -16042,7 +16146,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-22T09:02:35",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "4b95b972c98d9b2e",
@@ -16522,7 +16626,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-22T09:02:35",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "6d08ae3cbfc05de9",
@@ -16663,6 +16767,26 @@
       "reasons": [],
       "first_seen": "2026-12-21T09:03:15",
       "is_new": false
+    },
+    {
+      "id": "ad7aacca2f881acf",
+      "title": "Clinch River Spring Antique Festival 2027 (Artisans on Main) 22nd Annual",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/15434/ZAPP",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2027-05-01",
+      "days_left": 129,
+      "fee": "Application fee: $15 / $20 Event dates:",
+      "eligibility": "",
+      "location": "Clinton, Tennessee",
+      "type": "opportunity",
+      "categories": "",
+      "summary": "Fairs/Festivals Clinch River Spring Antique Festival 2027 (Artisans on Main) 22nd Annual Clinton, Tennessee Application fee: $15 / $20 Event dates: May 1 - May 1, 2027 Deadline: 11:59 p.m. EDT Apr. 1, 2027",
+      "score": 0,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-23T20:02:15",
+      "is_new": true
     },
     {
       "id": "f7c655e0f4e0a85b",
@@ -17385,6 +17509,26 @@
       "is_new": false
     },
     {
+      "id": "86acf106d65fbc04",
+      "title": "Prairie Village Art Show 2027",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/15421/ZAPP",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2027-06-06",
+      "days_left": 165,
+      "fee": "Application fee: $50 Event dates: Jun 4",
+      "eligibility": "",
+      "location": "Prairie Village, Kansas",
+      "type": "opportunity",
+      "categories": "",
+      "summary": "Fairs/Festivals Prairie Village Art Show 2027 Prairie Village, Kansas Application fee: $50 Event dates: Jun 4 - Jun 6, 2027 Deadline: 11:59 p.m. CST Mar. 1, 2027",
+      "score": 0,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-23T20:02:15",
+      "is_new": true
+    },
+    {
       "id": "3eacd6460535071c",
       "title": "Rittenhouse Square Fine Art Show - 100th Annual, June 2027",
       "url": "https://opportunities.wearecreativewest.org/opportunity/15092/ZAPP",
@@ -17902,7 +18046,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-23T08:53:31",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "24cd1a95d02594b4",
@@ -18325,6 +18469,26 @@
       "is_new": false
     },
     {
+      "id": "b4dd4923e7e48b93",
+      "title": "Minnesota Pottery Festival 2027",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/14946/ZAPP",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2027-07-25",
+      "days_left": 214,
+      "fee": "Application fee: $25 Event dates: Jul 24",
+      "eligibility": "",
+      "location": "Hutchinson, Minnesota",
+      "type": "opportunity",
+      "categories": "",
+      "summary": "Fairs/Festivals Minnesota Pottery Festival 2027 Hutchinson, Minnesota Application fee: $25 Event dates: Jul 24 - Jul 25, 2027 Deadline: 11:59 p.m. CST Feb. 28, 2027",
+      "score": 0,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-23T20:02:15",
+      "is_new": true
+    },
+    {
       "id": "d5a805d69f1ec69e",
       "title": "Orchard Lake Fine Art Show by Hot Works - July 24 & 25, 2027 - 24th year",
       "url": "https://opportunities.wearecreativewest.org/opportunity/14845/ZAPP",
@@ -18362,7 +18526,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-23T08:53:31",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "ec87264ca4147162",
@@ -19005,6 +19169,26 @@
       "is_new": false
     },
     {
+      "id": "20b0626e9d93778c",
+      "title": "Clinch River Fall Antique Festival 2027 (Artisans on Main) 26th Annual",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/15432/ZAPP",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2027-10-02",
+      "days_left": 283,
+      "fee": "Application fee: $15 / $20 Event dates:",
+      "eligibility": "",
+      "location": "Clinton, Tennessee",
+      "type": "opportunity",
+      "categories": "",
+      "summary": "Fairs/Festivals Clinch River Fall Antique Festival 2027 (Artisans on Main) 26th Annual Clinton, Tennessee Application fee: $15 / $20 Event dates: Oct 2 - Oct 2, 2027 Deadline: 11:59 p.m. EDT Aug. 30, 2027",
+      "score": 0,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-23T20:02:15",
+      "is_new": true
+    },
+    {
       "id": "40b4c88c631b6840",
       "title": "Colors by the Lake A&C October 2-3, 2027",
       "url": "https://opportunities.wearecreativewest.org/opportunity/15163/ZAPP",
@@ -19042,7 +19226,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-22T09:02:35",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "77395f282f9a49e0",
@@ -19623,6 +19807,26 @@
       "reasons": [],
       "first_seen": "2026-12-19T07:59:37",
       "is_new": false
+    },
+    {
+      "id": "c870c06d36da79e4",
+      "title": "Painting & Drawing Open Calls",
+      "url": "https://www.magazine.artconnect.com/artist-opportunities/painting-drawing-open-calls",
+      "source": "ArtConnect",
+      "organization": "",
+      "deadline": null,
+      "days_left": null,
+      "fee": "",
+      "eligibility": "",
+      "location": "",
+      "type": "opportunity",
+      "categories": "",
+      "summary": "Painting & Drawing Open Calls",
+      "score": 0,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-23T20:02:15",
+      "is_new": true
     },
     {
       "id": "e2cabec465ace090",
