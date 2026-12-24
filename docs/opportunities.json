@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-24T08:57:47Z",
+  "generated_at": "2026-12-24T20:02:54Z",
   "artist": "Melinda Hurst Frye",
   "focus": "Soil science, forest ecology, and photography",
   "counts": {
-    "total": 960,
+    "total": 961,
     "strong": 2,
     "good": 90,
-    "soon": 102
+    "soon": 103
   },
   "sources": [
     {
@@ -2591,7 +2591,7 @@
         "Pacific Northwest / local"
       ],
       "first_seen": "2026-12-24T08:57:47",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "1a8383b23f1ccb31",
@@ -4953,7 +4953,7 @@
         "deadline within 21 days"
       ],
       "first_seen": "2026-12-24T08:57:47",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "0c068563e57e46c3",
@@ -5750,6 +5750,28 @@
       "is_new": false
     },
     {
+      "id": "ff0f8ee7cb60087f",
+      "title": "Impressions: Contemporary Printmaking",
+      "url": "https://www.artworkarchive.com/call-for-entry/impressions-contemporary-printmaking-2027",
+      "source": "Artwork Archive",
+      "organization": "",
+      "deadline": "2027-01-03",
+      "days_left": 10,
+      "fee": "",
+      "eligibility": "",
+      "location": "",
+      "type": "opportunity",
+      "categories": "",
+      "summary": "Annmarie invites original contemporary printmaking, from traditional processes to experimental and expanded forms, for its Kay Daugherty Gallery exhibition.",
+      "score": 10,
+      "band": "watch",
+      "reasons": [
+        "deadline within 21 days"
+      ],
+      "first_seen": "2026-12-24T20:02:53",
+      "is_new": true
+    },
+    {
       "id": "fe5e759d9abcfcaf",
       "title": "Longboat Key Festival of the Arts in Sarasota County January 2027 Howard Alan Events",
       "url": "https://opportunities.wearecreativewest.org/opportunity/14676/ZAPP",
@@ -5813,7 +5835,7 @@
         "deadline within 21 days"
       ],
       "first_seen": "2026-12-24T08:57:47",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "fe3ff3f76e0cc4ef",
@@ -5835,7 +5857,7 @@
         "deadline within 21 days"
       ],
       "first_seen": "2026-12-24T08:57:47",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "a70c4326d03ebc7d",
@@ -7243,7 +7265,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-24T08:57:47",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "c289c6a5509c21b2",
@@ -7783,7 +7805,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-24T08:57:47",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "4769839b5bf9596e",
