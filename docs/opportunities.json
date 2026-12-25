@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T09:08:23Z",
+  "generated_at": "2026-12-25T19:56:14Z",
   "artist": "Melinda Hurst Frye",
   "focus": "Soil science, forest ecology, and photography",
   "counts": {
@@ -12771,7 +12771,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-23T20:02:15",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "dedb9aa96533c1ee",
@@ -14359,7 +14359,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-25T09:08:23",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "c5a9f49819d4b3a0",
@@ -19379,7 +19379,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-25T09:08:23",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "799595db594a66b5",
