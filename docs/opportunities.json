@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-26T08:46:56Z",
+  "generated_at": "2026-12-26T18:56:46Z",
   "artist": "Melinda Hurst Frye",
   "focus": "Soil science, forest ecology, and photography",
   "counts": {
-    "total": 964,
+    "total": 966,
     "strong": 3,
     "good": 88,
     "soon": 108
@@ -2967,7 +2967,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2026-12-26T08:46:56",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "dabb82ff9c8fb18c",
@@ -6624,6 +6624,26 @@
       "is_new": false
     },
     {
+      "id": "8cb9aa433d2a35bb",
+      "title": "\ud83c\udf31\ud83d\udce3 R.A.R.O. BARCELONA | Spring Residency 2027 \ud83d\udce3\ud83c\udf3c",
+      "url": "https://artistcommunities.org/directory/open-calls/raro-barcelona-spring-residency-2027",
+      "source": "Artist Communities Alliance",
+      "organization": "R.A.R.O. Barcelona",
+      "deadline": "2027-01-29",
+      "days_left": 34,
+      "fee": "",
+      "eligibility": "",
+      "location": "Barcelona, Spain",
+      "type": "residency",
+      "categories": "",
+      "summary": "R.A.R.O. Barcelona | \ud83c\udf31\ud83d\udce3 R.A.R.O. BARCELONA | Spring Residency 2027 \ud83d\udce3\ud83c\udf3c",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-19T07:59:37",
+      "is_new": false
+    },
+    {
       "id": "50db0fb2df149d76",
       "title": "COEXISTENCE 2027 \u2014 Open Call for Residents (20 Feb \u2013 30 May 2027, near Naples, Italy)",
       "url": "https://artistcommunities.org/directory/open-calls/coexistence-2027-open-call-residents-20-feb-30-may-2027-near-naples-italy",
@@ -6721,6 +6741,26 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-21T09:03:15",
+      "is_new": false
+    },
+    {
+      "id": "c84df25e40a9cd14",
+      "title": "R.A.R.O. BARCELONA | Spring 2027 Multi-Residency Program",
+      "url": "https://artistcommunities.org/directory/open-calls/raro-barcelona-spring-2027-multi-residency-program",
+      "source": "Artist Communities Alliance",
+      "organization": "R.A.R.O. Barcelona",
+      "deadline": "2027-01-31",
+      "days_left": 36,
+      "fee": "",
+      "eligibility": "",
+      "location": "Barcelona, Spain",
+      "type": "residency",
+      "categories": "",
+      "summary": "R.A.R.O. Barcelona | R.A.R.O. BARCELONA | Spring 2027 Multi-Residency Program",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-19T07:59:37",
       "is_new": false
     },
     {
@@ -16283,7 +16323,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-26T08:46:56",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "5315d19cd3ba1497",
