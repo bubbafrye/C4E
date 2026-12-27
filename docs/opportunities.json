@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-27T08:57:03Z",
+  "generated_at": "2026-12-27T18:58:02Z",
   "artist": "Melinda Hurst Frye",
   "focus": "Soil science, forest ecology, and photography",
   "counts": {
-    "total": 967,
+    "total": 969,
     "strong": 3,
     "good": 88,
-    "soon": 114
+    "soon": 115
   },
   "sources": [
     {
@@ -3015,28 +3015,6 @@
       "is_new": false
     },
     {
-      "id": "54a68b9065a7df1b",
-      "title": "FRESH AF Exhibition",
-      "url": "https://opportunities.wearecreativewest.org/opportunity/18550/CAFE",
-      "source": "Creative West / CaFE",
-      "organization": "",
-      "deadline": "2026-12-27",
-      "days_left": 0,
-      "fee": "Application fee: $25 Deadline: 11:59 p.m",
-      "eligibility": "",
-      "location": "Oceanside, California",
-      "type": "exhibition",
-      "categories": "",
-      "summary": "Exhibition FRESH AF Exhibition Oceanside, California Application fee: $25 Deadline: 11:59 p.m. PST Dec. 27, 2026",
-      "score": 18,
-      "band": "watch",
-      "reasons": [
-        "deadline within 7 days"
-      ],
-      "first_seen": "2026-12-21T09:03:15",
-      "is_new": false
-    },
-    {
       "id": "a03aef55f5cce15a",
       "title": "ILHABELA ISLAND, BRAZIL- JULY/AUGUST 2027 SESSIONS",
       "url": "https://artistcommunities.org/directory/open-calls/ilhabela-island-brazil-julyaugust-2027-sessions",
@@ -3078,6 +3056,28 @@
         "deadline within 7 days"
       ],
       "first_seen": "2026-12-19T07:59:37",
+      "is_new": false
+    },
+    {
+      "id": "54a68b9065a7df1b",
+      "title": "FRESH AF Exhibition",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/18550/CAFE",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2026-12-29",
+      "days_left": 2,
+      "fee": "Application fee: $25 Deadline: 11:59 p.m",
+      "eligibility": "",
+      "location": "Oceanside, California",
+      "type": "exhibition",
+      "categories": "",
+      "summary": "Exhibition FRESH AF Exhibition Oceanside, California Application fee: $25 Deadline: 11:59 p.m. PST Dec. 29, 2026",
+      "score": 18,
+      "band": "watch",
+      "reasons": [
+        "deadline within 7 days"
+      ],
+      "first_seen": "2026-12-21T09:03:15",
       "is_new": false
     },
     {
@@ -4387,6 +4387,28 @@
       "is_new": false
     },
     {
+      "id": "5769c4b15c20ee68",
+      "title": "Experimental Visual Art for Hardcover Book Editions & Online (Art Reviews)",
+      "url": "https://www.artworkarchive.com/call-for-entry/series-29-art-reviews-published-in-hardcover-book-editions-2025",
+      "source": "Artwork Archive",
+      "organization": "Point Pleasant Publishing",
+      "deadline": "2026-12-29",
+      "days_left": 2,
+      "fee": "",
+      "eligibility": "International",
+      "location": "",
+      "type": "opportunity",
+      "categories": "",
+      "summary": "Point Pleasant Publishing is an international contemporary arts publisher based in the New Jersey Shore which specializes in writing and publishing critical essays in premium linen wrap hardcover books, on...",
+      "score": 14,
+      "band": "watch",
+      "reasons": [
+        "deadline within 7 days"
+      ],
+      "first_seen": "2026-12-19T07:59:37",
+      "is_new": false
+    },
+    {
       "id": "e1c282e1bfc2f1a2",
       "title": "Gnration/Teatro das Figuras: Performance Work in Media Art Residency and Presentation 2027 (Portugal)",
       "url": "https://on-the-move.org/news/gnrationteatro-das-figuras-performance-work-media-art-residency-and-presentation-2027-portugal",
@@ -4409,25 +4431,25 @@
       "is_new": false
     },
     {
-      "id": "5769c4b15c20ee68",
-      "title": "The Value of a Quality Human-Authored Review",
-      "url": "https://www.artworkarchive.com/call-for-entry/series-29-art-reviews-published-in-hardcover-book-editions-2025",
+      "id": "0bdb34ee0eb42e85",
+      "title": "Post-Contemporary: Solo Art Book & Solo Exhibition Contest",
+      "url": "https://www.artworkarchive.com/call-for-entry/international-call-for-writers-enchanted-magnolia-fawn-book-of-poetry-hardcover-2025",
       "source": "Artwork Archive",
       "organization": "Point Pleasant Publishing",
-      "deadline": "2026-12-29",
-      "days_left": 2,
+      "deadline": "2026-12-30",
+      "days_left": 3,
       "fee": "",
       "eligibility": "International",
       "location": "",
       "type": "opportunity",
       "categories": "",
-      "summary": "Artists: Did you know some galleries and institutions will not even consider an artist unless they have been critically recognized? This means a critical review published in a book, newspaper, or...",
+      "summary": "Synopsis: Selected artists will be featured in a permanent online group exhibition on Artwork Archive and curated by Point Pleasant Publishing. Grand Prize: \u2022 Solo art book published (monograph) with a 800+...",
       "score": 14,
       "band": "watch",
       "reasons": [
         "deadline within 7 days"
       ],
-      "first_seen": "2026-12-19T07:59:37",
+      "first_seen": "2026-12-24T08:57:47",
       "is_new": false
     },
     {
@@ -7249,6 +7271,26 @@
       "reasons": [],
       "first_seen": "2026-12-19T07:59:37",
       "is_new": false
+    },
+    {
+      "id": "4226d6ce803ba254",
+      "title": "Open call winter and spring 2027",
+      "url": "https://artistcommunities.org/directory/open-calls/open-call-winter-and-spring-2027",
+      "source": "Artist Communities Alliance",
+      "organization": "Ruby Mountain Project",
+      "deadline": "2027-02-15",
+      "days_left": 50,
+      "fee": "",
+      "eligibility": "",
+      "location": "California, United States",
+      "type": "residency",
+      "categories": "",
+      "summary": "Ruby Mountain Project | Open call winter and spring 2027",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-27T18:58:02",
+      "is_new": true
     },
     {
       "id": "703e486edcaade52",
@@ -12480,7 +12522,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-27T08:57:03",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "474d9a664549a82c",
@@ -16350,7 +16392,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-27T08:57:03",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "fc6c3016bbfe586a",
@@ -16390,7 +16432,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-27T08:57:03",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "2525b366aa4f3a51",
