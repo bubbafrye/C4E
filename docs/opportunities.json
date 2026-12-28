@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-28T09:55:24Z",
+  "generated_at": "2026-12-28T23:53:44Z",
   "artist": "Melinda Hurst Frye",
   "focus": "Soil science, forest ecology, and photography",
   "counts": {
-    "total": 970,
-    "strong": 3,
-    "good": 86,
+    "total": 973,
+    "strong": 4,
+    "good": 87,
     "soon": 120
   },
   "sources": [
@@ -173,6 +173,30 @@
       ],
       "first_seen": "2026-12-19T07:59:37",
       "is_new": false
+    },
+    {
+      "id": "bbd4cc4d7049146b",
+      "title": "A Smith Gallery | botanical",
+      "url": "https://www.callforentries.com/a-smith-gallery-botanical-27.html",
+      "source": "CallForEntries",
+      "organization": "",
+      "deadline": "2027-01-25",
+      "days_left": 28,
+      "fee": "",
+      "eligibility": "",
+      "location": "",
+      "type": "exhibition",
+      "categories": "Photography",
+      "summary": "Entry Deadline: Monday, January 25, 2027",
+      "score": 50,
+      "band": "strong",
+      "reasons": [
+        "environmental theme: botanical",
+        "photography",
+        "photography plus environmental theme"
+      ],
+      "first_seen": "2026-12-28T23:53:44",
+      "is_new": true
     },
     {
       "id": "088e10c568b50b60",
@@ -1472,6 +1496,28 @@
       "is_new": false
     },
     {
+      "id": "bc9360b2441ea587",
+      "title": "The Beauty in Decay 2027",
+      "url": "https://www.callforentries.com/the-beauty-in-decay-2027.html",
+      "source": "CallForEntries",
+      "organization": "",
+      "deadline": "2027-01-20",
+      "days_left": 23,
+      "fee": "",
+      "eligibility": "",
+      "location": "",
+      "type": "exhibition",
+      "categories": "Photography",
+      "summary": "Entry Deadline: Wednesday, January 20, 2027",
+      "score": 32,
+      "band": "good",
+      "reasons": [
+        "photography"
+      ],
+      "first_seen": "2026-12-28T23:53:44",
+      "is_new": true
+    },
+    {
       "id": "f8a8d44bed0f637f",
       "title": "13th International Call for Photography",
       "url": "https://opportunities.wearecreativewest.org/opportunity/18515/CAFE",
@@ -1758,6 +1804,28 @@
       "is_new": false
     },
     {
+      "id": "c5727146152f7b88",
+      "title": "7th Annual Photography Exhibition at the Carriage Barn",
+      "url": "https://www.callforentries.com/members/user_account_add.php",
+      "source": "CallForEntries",
+      "organization": "",
+      "deadline": null,
+      "days_left": null,
+      "fee": "",
+      "eligibility": "",
+      "location": "",
+      "type": "exhibition",
+      "categories": "Photography",
+      "summary": "",
+      "score": 32,
+      "band": "good",
+      "reasons": [
+        "photography"
+      ],
+      "first_seen": "2026-12-19T07:59:37",
+      "is_new": false
+    },
+    {
       "id": "9fdd3c3a4bf95073",
       "title": "Artist Spotlight: Featured Interview Opportunity",
       "url": "https://www.artworkarchive.com/call-for-entry/artist-spotlight-featured-interview-opportunity-2026",
@@ -1771,28 +1839,6 @@
       "type": "award",
       "categories": "Craft/Traditional Arts, Photography, Drawing, Film/Video/New Media, Mixed-Media/Multi-Discipline, Painting, Sculpture",
       "summary": "Every artist has a story worth telling. The Pennsylvania Journal of Arts & Sciences (PJAS) invites artists to share the inspiration, experiences, and creative perspectives behind their work through their...",
-      "score": 32,
-      "band": "good",
-      "reasons": [
-        "photography"
-      ],
-      "first_seen": "2026-12-19T07:59:37",
-      "is_new": false
-    },
-    {
-      "id": "c5727146152f7b88",
-      "title": "Homo Technologicus",
-      "url": "https://www.callforentries.com/members/user_account_add.php",
-      "source": "CallForEntries",
-      "organization": "",
-      "deadline": null,
-      "days_left": null,
-      "fee": "",
-      "eligibility": "",
-      "location": "",
-      "type": "exhibition",
-      "categories": "Photography",
-      "summary": "",
       "score": 32,
       "band": "good",
       "reasons": [
@@ -4200,7 +4246,7 @@
         "funding opportunity"
       ],
       "first_seen": "2026-12-28T09:55:24",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "a235c4a9bb9c2ccd",
@@ -7594,6 +7640,26 @@
       "reasons": [],
       "first_seen": "2026-12-19T07:59:37",
       "is_new": false
+    },
+    {
+      "id": "f4a2708e2558d1f8",
+      "title": "Time and Space",
+      "url": "https://artistcommunities.org/directory/open-calls/time-and-space",
+      "source": "Artist Communities Alliance",
+      "organization": "Maison Les Buis",
+      "deadline": "2027-02-28",
+      "days_left": 62,
+      "fee": "",
+      "eligibility": "",
+      "location": "France",
+      "type": "residency",
+      "categories": "",
+      "summary": "Maison Les Buis | Time and Space",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-28T23:53:44",
+      "is_new": true
     },
     {
       "id": "76dc975b9875537a",
@@ -12487,7 +12553,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-28T09:55:24",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "ea950d81b6138b88",
@@ -14351,7 +14417,7 @@
         "deadline within 21 days"
       ],
       "first_seen": "2026-12-28T09:55:24",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "af7a3c553170f6e9",
