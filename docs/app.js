@@ -14,11 +14,12 @@ const STATUS_FILTERS = [
   { id: "mute", label: "Mute" },
   { id: "default", label: "•••" },
 ];
+const DEFAULT_STATUS_FILTERS = ["in-progress", "complete", "default"];
 
 const state = {
   items: [],
   query: "",
-  statusFilters: new Set(STATUS_FILTERS.map((status) => status.id)),
+  statusFilters: new Set(DEFAULT_STATUS_FILTERS),
   types: new Set(),
   availableTypes: [],
   typesReady: false,
