@@ -1,9 +1,17 @@
 const LOCAL_SCAN = "http://127.0.0.1:8765";
+const STATUS_STORAGE = "c4e-opportunity-status";
+const STATUS_OPTIONS = [
+  { id: "in-progress", label: "IN PROGRESS", name: "In progress" },
+  { id: "complete", label: "COMPLETE", name: "Complete" },
+  { id: "follow-up", label: "FOLLOW UP", name: "Follow up" },
+  { id: "mute", label: "MUTE", name: "Mute" },
+  { id: "ellipses", label: "•••", name: "Clear status" },
+];
 
 const state = {
   items: [],
   query: "",
-  band: "all",
+  statusFilter: "all",
   types: new Set(),
   availableTypes: [],
   typesReady: false,
@@ -12,13 +20,14 @@ const state = {
   dataBase: "",
   sources: [],
   keywords: { queries: [], terms: [], exclusions: [] },
+  statuses: loadStatuses(),
 };
 
 const els = {
   scan: document.getElementById("scan"),
   updated: document.getElementById("updated"),
   query: document.getElementById("query"),
-  band: document.getElementById("band"),
+  statusFilter: document.getElementById("status-filter"),
   type: document.getElementById("type"),
   typeSummary: document.getElementById("type-summary"),
   typeMenu: document.getElementById("type-menu"),
@@ -134,7 +143,7 @@ function matches(item) {
 
   if (itemExcluded(item)) return false;
   if (state.query && !haystack.includes(state.query)) return false;
-  if (state.band !== "all" && item.band !== state.band) return false;
+  if (state.statusFilter !== "all" && opportunityStatus(item) !== state.statusFilter) return false;
   if (!state.types.has(item.type)) return false;
 
   const left = daysLeft(item.deadline);
@@ -165,6 +174,83 @@ function sorted(items) {
   return copy;
 }
 
+function loadStatuses() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STATUS_STORAGE) || "{}");
+    return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveStatuses() {
+  localStorage.setItem(STATUS_STORAGE, JSON.stringify(state.statuses));
+}
+
+function opportunityKey(item) {
+  return item.id || item.url || item.title || "";
+}
+
+function opportunityStatus(item) {
+  const value = state.statuses[opportunityKey(item)];
+  return STATUS_OPTIONS.some((option) => option.id === value && option.id !== "ellipses") ? value : "default";
+}
+
+function statusMarkup(item) {
+  const key = opportunityKey(item);
+  const value = opportunityStatus(item);
+  const selected = STATUS_OPTIONS.find((option) => option.id === value);
+  const isDefault = value === "default";
+  const menuId = `status-menu-${key}`;
+  const options = STATUS_OPTIONS.map((option) => {
+    const checked = isDefault ? option.id === "ellipses" : option.id === value;
+    return `<button class="status-option" type="button" role="option" id="${escapeHtml(menuId)}-${option.id}" data-status="${option.id}" aria-selected="${checked}" aria-label="${escapeHtml(option.name)}"><span>${escapeHtml(option.label)}</span>${checked ? `<img src="assets/selected-option-checkmark.svg" alt="" width="16" height="16">` : ""}</button>`;
+  }).join("");
+  return `
+    <div class="status${isDefault ? " is-default" : ""}" data-id="${escapeHtml(key)}">
+      <button class="status-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="${escapeHtml(menuId)}" aria-label="${escapeHtml(isDefault ? "Status" : `Status: ${selected.name}`)}">
+        <span class="status-value">${isDefault ? "•••" : escapeHtml(selected.label)}</span>
+        ${isDefault ? "" : `<img class="status-chevron" src="assets/down-chevron.svg" alt="" width="14" height="14">`}
+      </button>
+      <div class="status-menu" id="${escapeHtml(menuId)}" role="listbox" aria-label="Status" hidden>${options}</div>
+    </div>
+  `;
+}
+
+function statusMenuOpen() {
+  return Boolean(els.list.querySelector('.status-toggle[aria-expanded="true"]'));
+}
+
+function closeStatusMenus({ restoreFocus = false } = {}) {
+  for (const toggle of els.list.querySelectorAll('.status-toggle[aria-expanded="true"]')) {
+    toggle.setAttribute("aria-expanded", "false");
+    const menu = toggle.parentElement.querySelector(".status-menu");
+    if (menu) menu.hidden = true;
+    if (restoreFocus) toggle.focus();
+  }
+}
+
+function openStatusMenu(toggle) {
+  closeTypeMenu();
+  closeStatusMenus();
+  const menu = toggle.parentElement.querySelector(".status-menu");
+  if (!menu) return;
+  toggle.setAttribute("aria-expanded", "true");
+  menu.hidden = false;
+  const current = menu.querySelector('[aria-selected="true"]') || menu.querySelector(".status-option");
+  if (current) current.focus();
+}
+
+function setOpportunityStatus(id, value) {
+  if (!id) return;
+  if (value === "ellipses" || value === "default") delete state.statuses[id];
+  else state.statuses[id] = value;
+  saveStatuses();
+  render();
+  const toggle = els.list.querySelector(`.status[data-id="${CSS.escape(id)}"] .status-toggle`);
+  if (toggle) toggle.focus();
+}
+
 function render() {
   const visible = sorted(state.items.filter(matches));
   const dueSoon = visible.filter((item) => {
@@ -191,6 +277,7 @@ function render() {
         <div class="card-top">
           <h2><a href="${item.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title || "Untitled")}</a></h2>
           <span class="badge ${escapeHtml(type)}">${escapeHtml(type)}</span>
+          ${statusMarkup(item)}
         </div>
         <p class="meta">${escapeHtml(meta)}</p>
       </article>
@@ -649,13 +736,20 @@ async function runLocalScan() {
   await load({ refresh: true });
 }
 
-for (const key of ["query", "band", "deadline", "sort"]) {
+for (const key of ["query", "deadline", "sort"]) {
   els[key].addEventListener("input", () => {
     state[key] = els[key].value.trim().toLowerCase();
     if (key !== "query") state[key] = els[key].value;
+    closeStatusMenus();
     render();
   });
 }
+
+els.statusFilter.addEventListener("input", () => {
+  state.statusFilter = els.statusFilter.value;
+  closeStatusMenus();
+  render();
+});
 
 els.type.addEventListener("click", (event) => {
   event.stopPropagation();
@@ -676,15 +770,70 @@ els.typeMenu.addEventListener("change", (event) => {
     else state.types.delete(input.dataset.type);
   }
   syncTypeChecks();
+  closeStatusMenus();
   render();
+});
+
+els.list.addEventListener("click", (event) => {
+  const toggle = event.target.closest(".status-toggle");
+  if (toggle) {
+    event.stopPropagation();
+    if (toggle.getAttribute("aria-expanded") === "true") closeStatusMenus({ restoreFocus: true });
+    else openStatusMenu(toggle);
+    return;
+  }
+  const option = event.target.closest(".status-option");
+  if (!option) return;
+  event.stopPropagation();
+  const wrap = option.closest(".status");
+  setOpportunityStatus(wrap && wrap.dataset.id, option.dataset.status);
+});
+
+els.list.addEventListener("keydown", (event) => {
+  const toggle = event.target.closest(".status-toggle");
+  if (toggle && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+    event.preventDefault();
+    openStatusMenu(toggle);
+    return;
+  }
+  const option = event.target.closest(".status-option");
+  if (!option) return;
+  const menu = option.closest(".status-menu");
+  const options = [...menu.querySelectorAll(".status-option")];
+  const index = options.indexOf(option);
+  if (event.key === "ArrowDown") {
+    event.preventDefault();
+    options[(index + 1) % options.length].focus();
+  } else if (event.key === "ArrowUp") {
+    event.preventDefault();
+    options[(index - 1 + options.length) % options.length].focus();
+  } else if (event.key === "Home") {
+    event.preventDefault();
+    options[0].focus();
+  } else if (event.key === "End") {
+    event.preventDefault();
+    options[options.length - 1].focus();
+  } else if (event.key === "Escape") {
+    event.preventDefault();
+    closeStatusMenus({ restoreFocus: true });
+  } else if (event.key === "Tab") {
+    closeStatusMenus();
+  }
 });
 
 document.addEventListener("click", () => {
   closeTypeMenu();
+  closeStatusMenus();
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key !== "Escape" || !typeMenuOpen()) return;
+  if (event.key !== "Escape") return;
+  if (statusMenuOpen()) {
+    event.preventDefault();
+    closeStatusMenus({ restoreFocus: true });
+    return;
+  }
+  if (!typeMenuOpen()) return;
   event.preventDefault();
   closeTypeMenu({ restoreFocus: true });
 });
@@ -929,7 +1078,7 @@ els.keywordExclusionAdd.addEventListener("submit", (event) => {
 
 document.addEventListener("keydown", (event) => {
   if (!activeModal) return;
-  if (event.key === "Escape" && typeMenuOpen()) return;
+  if (event.key === "Escape" && (typeMenuOpen() || statusMenuOpen())) return;
   if (event.key === "Escape") {
     event.preventDefault();
     closeModal();

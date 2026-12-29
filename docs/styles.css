@@ -809,6 +809,112 @@ body.modal-open .page {
 .badge.publication { background: var(--badge-publication); }
 .badge.residency { background: var(--badge-residency); }
 
+.card:has(.status-toggle[aria-expanded="true"]) {
+  position: relative;
+  z-index: 3;
+}
+
+.status {
+  position: relative;
+  flex: none;
+}
+
+.status-toggle {
+  display: flex;
+  gap: var(--space-08);
+  align-items: center;
+  padding: var(--space-04) var(--space-08);
+  border: var(--stroke-thin) solid var(--border-control);
+  background: var(--surface-panel);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.status.is-default .status-toggle {
+  border-radius: var(--radius-loose);
+  color: var(--text-accent);
+}
+
+.status-toggle:hover {
+  border-color: var(--text-secondary);
+  background: var(--surface-canvas);
+}
+
+.status-toggle[aria-expanded="true"] {
+  border-color: var(--text-accent);
+}
+
+.status-toggle:focus {
+  outline: none;
+}
+
+.status-toggle:focus-visible {
+  outline: 3px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+.status-chevron {
+  display: block;
+}
+
+.status-toggle[aria-expanded="true"] .status-chevron {
+  transform: rotate(180deg);
+}
+
+.status-menu {
+  position: absolute;
+  top: calc(100% + var(--space-04));
+  right: 0;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-04);
+  min-width: 130px;
+  padding: var(--space-04);
+  border: var(--stroke-thin) solid var(--border-control);
+  background: var(--surface-panel);
+}
+
+.status-menu[hidden] {
+  display: none;
+}
+
+.status-option {
+  display: flex;
+  gap: var(--space-08);
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 26px;
+  padding: var(--space-04) var(--space-08);
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.status-option[aria-selected="true"] {
+  background: var(--surface-canvas);
+  color: var(--text-accent);
+}
+
+.status-option:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: -2px;
+}
+
 .meta {
   margin: 0;
   color: var(--text-secondary);
