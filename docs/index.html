@@ -35,20 +35,16 @@
           <span>Filter</span>
           <input id="query" type="search" placeholder="Title, place, source, theme">
         </label>
-        <label class="field">
-          <span>Status</span>
+        <div class="field">
+          <span id="status-label">Status</span>
           <span class="select-wrap">
-            <select id="status-filter">
-              <option value="all">All statuses</option>
-              <option value="in-progress">In progress</option>
-              <option value="complete">Complete</option>
-              <option value="follow-up">Follow up</option>
-              <option value="mute">Mute</option>
-              <option value="default">Default</option>
-            </select>
+            <button class="type-toggle" id="status-filter" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="status-filter-menu" aria-labelledby="status-label status-summary">
+              <span id="status-summary">All statuses</span>
+            </button>
             <img class="chevron" src="assets/down-chevron.svg" alt="" width="14" height="14">
+            <div class="type-menu" id="status-filter-menu" role="group" aria-labelledby="status-label" hidden></div>
           </span>
-        </label>
+        </div>
         <div class="field">
           <span id="type-label">Type</span>
           <span class="select-wrap">
@@ -143,6 +139,53 @@
         </form>
         <ul class="source-list" id="keyword-exclusions"></ul>
       </section>
+    </div>
+  </div>
+
+  <div class="popover popover-follow-up" id="follow-up-dialog" role="dialog" aria-modal="true" aria-labelledby="follow-up-title" tabindex="-1" hidden>
+    <div class="follow-up-header">
+      <button class="button-icon" id="follow-up-close" type="button" aria-label="Close">
+        <span class="button-icon-face" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="follow-up-body">
+      <h2 class="follow-up-title" id="follow-up-title"></h2>
+      <p class="modal-copy">When do you want to follow up on this opportunity?</p>
+      <div class="follow-up-fields">
+        <div class="follow-up-relative">
+          <label class="field">
+            <input id="follow-up-amount" type="text" inputmode="numeric" placeholder="99" aria-label="Follow-up amount" autocomplete="off">
+          </label>
+          <label class="field follow-up-unit">
+            <span class="select-wrap">
+              <select id="follow-up-unit" aria-label="Follow-up unit">
+                <option value="days">Days</option>
+                <option value="weeks">Weeks</option>
+                <option value="months">Months</option>
+              </select>
+              <img class="chevron" src="assets/down-chevron.svg" alt="" width="14" height="14">
+            </span>
+          </label>
+        </div>
+        <p class="follow-up-error follow-up-time-error" id="follow-up-time-error" hidden>Invalid format. Please enter a valid number.</p>
+        <div class="follow-up-or" aria-hidden="true"><span>or</span></div>
+        <div class="follow-up-date-row">
+          <label class="field">
+            <input id="follow-up-date" type="text" inputmode="numeric" placeholder="mm/dd/yyyy" aria-label="Follow-up date" autocomplete="off">
+          </label>
+          <span class="follow-up-picker">
+            <img src="assets/date-picker.svg" alt="" width="25" height="25">
+            <input id="follow-up-native-date" type="date" aria-label="Choose date">
+          </span>
+        </div>
+        <div class="follow-up-date-error">
+          <p class="follow-up-error" id="follow-up-error" hidden>Invalid date.  Please use mm/dd/yyyy format.</p>
+        </div>
+      </div>
+      <div class="follow-up-actions">
+        <button class="button-secondary button-outline" id="follow-up-none" type="button">No followup date</button>
+        <button class="button-secondary" id="follow-up-apply" type="button">Apply date</button>
+      </div>
     </div>
   </div>
 

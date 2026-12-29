@@ -7,11 +7,18 @@ const STATUS_OPTIONS = [
   { id: "mute", label: "MUTE", name: "Mute" },
   { id: "ellipses", label: "•••", name: "Clear status" },
 ];
+const STATUS_FILTERS = [
+  { id: "in-progress", label: "In progress" },
+  { id: "complete", label: "Complete" },
+  { id: "follow-up", label: "Follow up" },
+  { id: "mute", label: "Mute" },
+  { id: "default", label: "•••" },
+];
 
 const state = {
   items: [],
   query: "",
-  statusFilter: "all",
+  statusFilters: new Set(STATUS_FILTERS.map((status) => status.id)),
   types: new Set(),
   availableTypes: [],
   typesReady: false,
@@ -28,6 +35,8 @@ const els = {
   updated: document.getElementById("updated"),
   query: document.getElementById("query"),
   statusFilter: document.getElementById("status-filter"),
+  statusSummary: document.getElementById("status-summary"),
+  statusFilterMenu: document.getElementById("status-filter-menu"),
   type: document.getElementById("type"),
   typeSummary: document.getElementById("type-summary"),
   typeMenu: document.getElementById("type-menu"),
@@ -58,9 +67,21 @@ const els = {
   keywordExclusionAddButton: document.getElementById("keyword-exclusion-add-button"),
   keywordAddStatus: document.getElementById("keyword-add-status"),
   modalScrim: document.getElementById("modal-scrim"),
+  followUpDialog: document.getElementById("follow-up-dialog"),
+  followUpClose: document.getElementById("follow-up-close"),
+  followUpTitle: document.getElementById("follow-up-title"),
+  followUpAmount: document.getElementById("follow-up-amount"),
+  followUpUnit: document.getElementById("follow-up-unit"),
+  followUpDate: document.getElementById("follow-up-date"),
+  followUpNativeDate: document.getElementById("follow-up-native-date"),
+  followUpError: document.getElementById("follow-up-error"),
+  followUpTimeError: document.getElementById("follow-up-time-error"),
+  followUpNone: document.getElementById("follow-up-none"),
+  followUpApply: document.getElementById("follow-up-apply"),
 };
 
 let activeModal = null;
+let pendingFollowUp = null;
 
 const FALLBACK_SOURCES = [
   { name: "Artwork Archive", url: "https://www.artworkarchive.com/" },
@@ -143,7 +164,7 @@ function matches(item) {
 
   if (itemExcluded(item)) return false;
   if (state.query && !haystack.includes(state.query)) return false;
-  if (state.statusFilter !== "all" && opportunityStatus(item) !== state.statusFilter) return false;
+  if (!state.statusFilters.has(opportunityStatus(item))) return false;
   if (!state.types.has(item.type)) return false;
 
   const left = daysLeft(item.deadline);
@@ -191,9 +212,206 @@ function opportunityKey(item) {
   return item.id || item.url || item.title || "";
 }
 
+function statusRecord(id) {
+  const value = state.statuses[id];
+  if (!value) return { status: "default" };
+  if (typeof value === "string") {
+    return STATUS_OPTIONS.some((option) => option.id === value && option.id !== "ellipses")
+      ? { status: value }
+      : { status: "default" };
+  }
+  if (value && typeof value === "object" && STATUS_OPTIONS.some((option) => option.id === value.status && option.id !== "ellipses")) {
+    return value;
+  }
+  return { status: "default" };
+}
+
 function opportunityStatus(item) {
-  const value = state.statuses[opportunityKey(item)];
-  return STATUS_OPTIONS.some((option) => option.id === value && option.id !== "ellipses") ? value : "default";
+  return statusRecord(opportunityKey(item)).status;
+}
+
+function formatFollowUpDisplay(date) {
+  return `${String(date.getMonth() + 1).padStart(2, "0")}/${String(date.getDate()).padStart(2, "0")}/${date.getFullYear()}`;
+}
+
+function followUpDateFromRelative(amount, unit) {
+  const date = new Date();
+  date.setHours(0, 0, 0, 0);
+  if (unit === "weeks") date.setDate(date.getDate() + amount * 7);
+  else if (unit === "months") {
+    const day = date.getDate();
+    date.setDate(1);
+    date.setMonth(date.getMonth() + amount);
+    const last = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+    date.setDate(Math.min(day, last));
+  } else date.setDate(date.getDate() + amount);
+  const display = formatFollowUpDisplay(date);
+  return {
+    kind: "date",
+    value: `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`,
+    display,
+  };
+}
+
+function followUpLabel(followUp) {
+  if (!followUp) return "";
+  if (followUp.kind === "date") return followUp.display || "";
+  if (followUp.kind !== "relative" || !followUp.amount || !followUp.unit) return "";
+  return followUpDateFromRelative(followUp.amount, followUp.unit).display;
+}
+
+function findOpportunity(id) {
+  return state.items.find((item) => opportunityKey(item) === id);
+}
+
+function parseFollowUpDate(value) {
+  const match = String(value || "").trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!match) return null;
+  const month = Number(match[1]);
+  const day = Number(match[2]);
+  const year = Number(match[3]);
+  const date = new Date(year, month - 1, day);
+  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
+  return {
+    kind: "date",
+    value: `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`,
+    display: formatFollowUpDisplay(date),
+  };
+}
+
+function parseFollowUpRelative(amount, unit) {
+  const text = String(amount || "").trim();
+  if (!/^\d+$/.test(text)) return null;
+  const value = Number(text);
+  if (value < 1) return null;
+  return { kind: "relative", amount: value, unit };
+}
+
+function formatNativeDate(value) {
+  const match = String(value || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return match ? `${match[2]}/${match[3]}/${match[1]}` : "";
+}
+
+function hideFollowUpError() {
+  els.followUpError.hidden = true;
+  els.followUpTimeError.hidden = true;
+}
+
+function showFollowUpError(message) {
+  els.followUpTimeError.hidden = true;
+  els.followUpError.textContent = message;
+  els.followUpError.hidden = false;
+}
+
+function showFollowUpTimeError() {
+  els.followUpError.hidden = true;
+  els.followUpTimeError.hidden = false;
+}
+
+function isFollowUpInteger(value) {
+  return /^\d+$/.test(String(value || "").trim());
+}
+
+function fillFollowUpForm(record) {
+  els.followUpAmount.value = "";
+  els.followUpUnit.value = "days";
+  els.followUpDate.value = "";
+  els.followUpNativeDate.value = "";
+  hideFollowUpError();
+  const followUp = record && record.followUp;
+  if (!followUp) return;
+  if (followUp.kind === "relative") {
+    els.followUpAmount.value = String(followUp.amount);
+    els.followUpUnit.value = followUp.unit || "days";
+  } else if (followUp.kind === "date") {
+    els.followUpDate.value = followUp.display || "";
+    els.followUpNativeDate.value = followUp.value || "";
+  }
+}
+
+function focusOpportunityStatus(id) {
+  const toggle = els.list.querySelector(`.status[data-id="${CSS.escape(id)}"] .status-toggle`);
+  if (toggle) toggle.focus();
+}
+
+function commitFollowUp(id, followUp) {
+  if (!id) return;
+  state.statuses[id] = followUp ? { status: "follow-up", followUp } : "follow-up";
+  saveStatuses();
+  render();
+  focusOpportunityStatus(id);
+}
+
+function openFollowUpModal(id) {
+  const item = findOpportunity(id);
+  if (!item) return;
+  const toggle = els.list.querySelector(`.status[data-id="${CSS.escape(id)}"] .status-toggle`);
+  pendingFollowUp = { id, record: statusRecord(id) };
+  els.followUpTitle.textContent = item.title || "Untitled";
+  fillFollowUpForm(pendingFollowUp.record.status === "follow-up" ? pendingFollowUp.record : null);
+  closeStatusMenus();
+  openModal({
+    openButton: toggle || els.followUpClose,
+    closeButton: els.followUpClose,
+    dialog: els.followUpDialog,
+    onClose: () => {
+      if (!pendingFollowUp) return;
+      const pending = pendingFollowUp;
+      pendingFollowUp = null;
+      const keepDate = pending.record.status === "follow-up" ? pending.record.followUp : null;
+      commitFollowUp(pending.id, keepDate);
+    },
+  });
+}
+
+function applyFollowUpDate() {
+  if (!pendingFollowUp) return;
+  const dateText = els.followUpDate.value.trim();
+  const amountText = els.followUpAmount.value.trim();
+  let followUp = null;
+  if (dateText && amountText) {
+    showFollowUpError("Multiple dates selected. Please clear one or both fields.");
+    els.followUpDate.focus();
+    return;
+  }
+  if (dateText) {
+    followUp = parseFollowUpDate(dateText);
+    if (!followUp) {
+      showFollowUpError("Invalid date.  Please use mm/dd/yyyy format.");
+      els.followUpDate.focus();
+      return;
+    }
+  } else if (amountText) {
+    if (!isFollowUpInteger(amountText)) {
+      showFollowUpTimeError();
+      els.followUpAmount.focus();
+      return;
+    }
+    const relative = parseFollowUpRelative(amountText, els.followUpUnit.value);
+    if (!relative) {
+      showFollowUpError("Invalid date.  Please use mm/dd/yyyy format.");
+      els.followUpAmount.focus();
+      return;
+    }
+    followUp = followUpDateFromRelative(relative.amount, relative.unit);
+  } else {
+    showFollowUpError("Invalid date.  Please use mm/dd/yyyy format.");
+    els.followUpDate.focus();
+    return;
+  }
+  const id = pendingFollowUp.id;
+  pendingFollowUp = null;
+  hideFollowUpError();
+  closeModal({ restoreFocus: false });
+  commitFollowUp(id, followUp);
+}
+
+function skipFollowUpDate() {
+  if (!pendingFollowUp) return;
+  const id = pendingFollowUp.id;
+  pendingFollowUp = null;
+  closeModal({ restoreFocus: false });
+  commitFollowUp(id, null);
 }
 
 function statusMarkup(item) {
@@ -232,6 +450,7 @@ function closeStatusMenus({ restoreFocus = false } = {}) {
 
 function openStatusMenu(toggle) {
   closeTypeMenu();
+  closeStatusFilterMenu();
   closeStatusMenus();
   const menu = toggle.parentElement.querySelector(".status-menu");
   if (!menu) return;
@@ -243,12 +462,15 @@ function openStatusMenu(toggle) {
 
 function setOpportunityStatus(id, value) {
   if (!id) return;
+  if (value === "follow-up") {
+    openFollowUpModal(id);
+    return;
+  }
   if (value === "ellipses" || value === "default") delete state.statuses[id];
   else state.statuses[id] = value;
   saveStatuses();
   render();
-  const toggle = els.list.querySelector(`.status[data-id="${CSS.escape(id)}"] .status-toggle`);
-  if (toggle) toggle.focus();
+  focusOpportunityStatus(id);
 }
 
 function render() {
@@ -279,7 +501,10 @@ function render() {
           <span class="badge ${escapeHtml(type)}">${escapeHtml(type)}</span>
           ${statusMarkup(item)}
         </div>
-        <p class="meta">${escapeHtml(meta)}</p>
+        <div class="card-meta">
+          <p class="meta">${escapeHtml(meta)}</p>
+          ${followUpLabel(statusRecord(opportunityKey(item)).followUp) ? `<p class="follow-up-date">${escapeHtml(followUpLabel(statusRecord(opportunityKey(item)).followUp))}</p>` : ""}
+        </div>
       </article>
     `;
   }).join("");
@@ -295,6 +520,55 @@ function escapeHtml(value) {
 
 function typeLabel(type) {
   return type[0].toUpperCase() + type.slice(1);
+}
+
+function selectedStatusFilters() {
+  return STATUS_FILTERS.filter((status) => state.statusFilters.has(status.id));
+}
+
+function updateStatusSummary() {
+  const selected = selectedStatusFilters();
+  if (!selected.length) els.statusSummary.textContent = "No statuses";
+  else if (selected.length === STATUS_FILTERS.length) els.statusSummary.textContent = "All statuses";
+  else if (selected.length === 1) els.statusSummary.textContent = selected[0].label;
+  else els.statusSummary.textContent = `${selected.length} statuses`;
+}
+
+function syncStatusChecks() {
+  const all = els.statusFilterMenu.querySelector("#status-all");
+  const boxes = [...els.statusFilterMenu.querySelectorAll("input[data-status]")];
+  for (const box of boxes) box.checked = state.statusFilters.has(box.dataset.status);
+  if (!all) return;
+  const selected = selectedStatusFilters().length;
+  all.checked = selected === STATUS_FILTERS.length && selected > 0;
+  all.indeterminate = selected > 0 && selected < STATUS_FILTERS.length;
+  updateStatusSummary();
+}
+
+function fillStatusFilter() {
+  els.statusFilterMenu.innerHTML = [
+    `<label class="type-option"><input id="status-all" type="checkbox"> All statuses</label>`,
+    ...STATUS_FILTERS.map((status) => `<label class="type-option"><input type="checkbox" data-status="${escapeHtml(status.id)}"> ${escapeHtml(status.label)}</label>`),
+  ].join("");
+  syncStatusChecks();
+}
+
+function statusFilterMenuOpen() {
+  return !els.statusFilterMenu.hidden;
+}
+
+function openStatusFilterMenu() {
+  closeTypeMenu();
+  closeStatusMenus();
+  els.statusFilterMenu.hidden = false;
+  els.statusFilter.setAttribute("aria-expanded", "true");
+}
+
+function closeStatusFilterMenu({ restoreFocus = false } = {}) {
+  if (els.statusFilterMenu.hidden) return;
+  els.statusFilterMenu.hidden = true;
+  els.statusFilter.setAttribute("aria-expanded", "false");
+  if (restoreFocus) els.statusFilter.focus();
 }
 
 function selectedTypes() {
@@ -346,6 +620,8 @@ function typeMenuOpen() {
 }
 
 function openTypeMenu() {
+  closeStatusFilterMenu();
+  closeStatusMenus();
   els.typeMenu.hidden = false;
   els.type.setAttribute("aria-expanded", "true");
 }
@@ -490,10 +766,13 @@ function closeModal({ restoreFocus = true } = {}) {
   activeModal = null;
   els.modalScrim.hidden = true;
   modal.dialog.hidden = true;
-  modal.openButton.setAttribute("aria-expanded", "false");
+  if (modal.openButton && modal.openButton.hasAttribute("aria-expanded")) {
+    modal.openButton.setAttribute("aria-expanded", "false");
+  }
   document.body.classList.remove("modal-open");
   document.querySelector(".page").removeAttribute("inert");
-  if (restoreFocus) modal.openButton.focus();
+  if (modal.onClose) modal.onClose();
+  else if (restoreFocus && modal.openButton) modal.openButton.focus();
 }
 
 function openSources() {
@@ -745,8 +1024,25 @@ for (const key of ["query", "deadline", "sort"]) {
   });
 }
 
-els.statusFilter.addEventListener("input", () => {
-  state.statusFilter = els.statusFilter.value;
+els.statusFilter.addEventListener("click", (event) => {
+  event.stopPropagation();
+  if (statusFilterMenuOpen()) closeStatusFilterMenu();
+  else openStatusFilterMenu();
+});
+
+els.statusFilterMenu.addEventListener("click", (event) => {
+  event.stopPropagation();
+});
+
+els.statusFilterMenu.addEventListener("change", (event) => {
+  const input = event.target;
+  if (input.id === "status-all") {
+    state.statusFilters = input.checked ? new Set(STATUS_FILTERS.map((status) => status.id)) : new Set();
+  } else if (input.dataset.status) {
+    if (input.checked) state.statusFilters.add(input.dataset.status);
+    else state.statusFilters.delete(input.dataset.status);
+  }
+  syncStatusChecks();
   closeStatusMenus();
   render();
 });
@@ -823,6 +1119,7 @@ els.list.addEventListener("keydown", (event) => {
 
 document.addEventListener("click", () => {
   closeTypeMenu();
+  closeStatusFilterMenu();
   closeStatusMenus();
 });
 
@@ -831,6 +1128,11 @@ document.addEventListener("keydown", (event) => {
   if (statusMenuOpen()) {
     event.preventDefault();
     closeStatusMenus({ restoreFocus: true });
+    return;
+  }
+  if (statusFilterMenuOpen()) {
+    event.preventDefault();
+    closeStatusFilterMenu({ restoreFocus: true });
     return;
   }
   if (!typeMenuOpen()) return;
@@ -859,7 +1161,20 @@ els.sourcesBody.addEventListener("scroll", updateModalFade);
 window.addEventListener("resize", updateModalFade);
 els.sourcesOpen.addEventListener("click", openSources);
 els.sourcesClose.addEventListener("click", closeModal);
+els.followUpClose.addEventListener("click", closeModal);
 els.modalScrim.addEventListener("click", closeModal);
+els.followUpNone.addEventListener("click", skipFollowUpDate);
+els.followUpApply.addEventListener("click", applyFollowUpDate);
+els.followUpNativeDate.addEventListener("click", () => {
+  const parsed = parseFollowUpDate(els.followUpDate.value);
+  if (parsed) els.followUpNativeDate.value = parsed.value;
+});
+els.followUpNativeDate.addEventListener("change", () => {
+  els.followUpDate.value = formatNativeDate(els.followUpNativeDate.value);
+  hideFollowUpError();
+});
+els.followUpDate.addEventListener("input", hideFollowUpError);
+els.followUpAmount.addEventListener("input", hideFollowUpError);
 
 for (const tab of els.sourceTabs) {
   tab.addEventListener("click", () => selectSourceTab(tab));
@@ -1078,7 +1393,7 @@ els.keywordExclusionAdd.addEventListener("submit", (event) => {
 
 document.addEventListener("keydown", (event) => {
   if (!activeModal) return;
-  if (event.key === "Escape" && (typeMenuOpen() || statusMenuOpen())) return;
+  if (event.key === "Escape" && (typeMenuOpen() || statusFilterMenuOpen() || statusMenuOpen())) return;
   if (event.key === "Escape") {
     event.preventDefault();
     closeModal();
@@ -1098,6 +1413,7 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+fillStatusFilter();
 renderSources();
 renderKeywords();
 
