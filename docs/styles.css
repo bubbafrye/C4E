@@ -14,13 +14,13 @@
   --remove-fill: #488179;
   --remove-done: #9b4a39;
   --stone-50: #f8f6ee;
-  --badge-hue-coral: #ffebe9;
-  --badge-hue-apricot: #ffecdf;
-  --badge-hue-butter: #fbefcd;
-  --badge-hue-lime: #e9f6d4;
-  --badge-hue-mint: #d8fae3;
-  --badge-hue-aqua: #cdfbf7;
-  --badge-hue-sky: #def4ff;
+  --badge-award: #ffebe9;
+  --badge-commission: #ffecdf;
+  --badge-exhibition: #fbefcd;
+  --badge-grant: #e9f6d4;
+  --badge-opportunity: #d8fae3;
+  --badge-publication: #cdfbf7;
+  --badge-residency: #def4ff;
   --badge-hue-periwinkle: #e9f0ff;
   --badge-hue-lilac: #f4ecff;
   --badge-hue-rose: #ffe9f5;
@@ -801,13 +801,13 @@ body.modal-open .page {
   text-transform: uppercase;
 }
 
-.badge.award { background: var(--badge-hue-coral); }
-.badge.commission { background: var(--badge-hue-apricot); }
-.badge.exhibition { background: var(--badge-hue-butter); }
-.badge.grant { background: var(--badge-hue-lime); }
-.badge.opportunity { background: var(--badge-hue-mint); }
-.badge.publication { background: var(--badge-hue-aqua); }
-.badge.residency { background: var(--badge-hue-sky); }
+.badge.award { background: var(--badge-award); }
+.badge.commission { background: var(--badge-commission); }
+.badge.exhibition { background: var(--badge-exhibition); }
+.badge.grant { background: var(--badge-grant); }
+.badge.opportunity { background: var(--badge-opportunity); }
+.badge.publication { background: var(--badge-publication); }
+.badge.residency { background: var(--badge-residency); }
 
 .meta {
   margin: 0;
