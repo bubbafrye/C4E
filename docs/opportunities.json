@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-29T09:43:43Z",
+  "generated_at": "2026-12-29T21:17:54Z",
   "artist": "Melinda Hurst Frye",
   "focus": "Soil science, forest ecology, and photography",
   "counts": {
-    "total": 974,
+    "total": 983,
     "strong": 3,
-    "good": 88,
-    "soon": 123
+    "good": 89,
+    "soon": 124
   },
   "sources": [
     {
@@ -1516,6 +1516,28 @@
       "is_new": false
     },
     {
+      "id": "d731b136d5fa14ed",
+      "title": "Monthly C4E Art Competition - January 2027",
+      "url": "https://www.callforentries.com/monthly-c4e-art-competition-january-2027.html",
+      "source": "CallForEntries",
+      "organization": "",
+      "deadline": "2027-01-24",
+      "days_left": 26,
+      "fee": "",
+      "eligibility": "",
+      "location": "",
+      "type": "exhibition",
+      "categories": "Photography",
+      "summary": "Artists and photographers\u2014get your work seen. Submit to the C4E directory for exposure to jurors, gallerists, and art organizations. Featured on our homepage and newsletter. Free entry.",
+      "score": 32,
+      "band": "good",
+      "reasons": [
+        "photography"
+      ],
+      "first_seen": "2026-12-29T21:17:54",
+      "is_new": true
+    },
+    {
       "id": "c35590a23d48302c",
       "title": "Color Photography Exhibition",
       "url": "https://opportunities.wearecreativewest.org/opportunity/18610/CAFE",
@@ -1780,6 +1802,28 @@
       "is_new": false
     },
     {
+      "id": "c5727146152f7b88",
+      "title": "7th Annual Photography Exhibition at the Carriage Barn",
+      "url": "https://www.callforentries.com/members/user_account_add.php",
+      "source": "CallForEntries",
+      "organization": "",
+      "deadline": null,
+      "days_left": null,
+      "fee": "",
+      "eligibility": "",
+      "location": "",
+      "type": "exhibition",
+      "categories": "Photography",
+      "summary": "",
+      "score": 32,
+      "band": "good",
+      "reasons": [
+        "photography"
+      ],
+      "first_seen": "2026-12-19T07:59:37",
+      "is_new": false
+    },
+    {
       "id": "9fdd3c3a4bf95073",
       "title": "Artist Spotlight: Featured Interview Opportunity",
       "url": "https://www.artworkarchive.com/call-for-entry/artist-spotlight-featured-interview-opportunity-2026",
@@ -1793,28 +1837,6 @@
       "type": "award",
       "categories": "Craft/Traditional Arts, Photography, Drawing, Film/Video/New Media, Mixed-Media/Multi-Discipline, Painting, Sculpture",
       "summary": "Every artist has a story worth telling. The Pennsylvania Journal of Arts & Sciences (PJAS) invites artists to share the inspiration, experiences, and creative perspectives behind their work through their...",
-      "score": 32,
-      "band": "good",
-      "reasons": [
-        "photography"
-      ],
-      "first_seen": "2026-12-19T07:59:37",
-      "is_new": false
-    },
-    {
-      "id": "c5727146152f7b88",
-      "title": "Homo Technologicus",
-      "url": "https://www.callforentries.com/members/user_account_add.php",
-      "source": "CallForEntries",
-      "organization": "",
-      "deadline": null,
-      "days_left": null,
-      "fee": "",
-      "eligibility": "",
-      "location": "",
-      "type": "exhibition",
-      "categories": "Photography",
-      "summary": "",
       "score": 32,
       "band": "good",
       "reasons": [
@@ -3476,6 +3498,28 @@
       ],
       "first_seen": "2026-12-19T07:59:37",
       "is_new": false
+    },
+    {
+      "id": "5e08e674eaae9cbf",
+      "title": "A NEW YEAR! Arts California: Dorland Mountain Arts",
+      "url": "https://artistcommunities.org/directory/open-calls/new-year-arts-california-dorland-mountain-arts",
+      "source": "Artist Communities Alliance",
+      "organization": "Dorland Mountain Arts",
+      "deadline": "2027-01-04",
+      "days_left": 6,
+      "fee": "",
+      "eligibility": "",
+      "location": "California, United States",
+      "type": "residency",
+      "categories": "",
+      "summary": "Dorland Mountain Arts | A NEW YEAR! Arts California: Dorland Mountain Arts",
+      "score": 18,
+      "band": "watch",
+      "reasons": [
+        "deadline within 7 days"
+      ],
+      "first_seen": "2026-12-29T21:17:54",
+      "is_new": true
     },
     {
       "id": "a6265957ebc58887",
@@ -5574,6 +5618,28 @@
       "is_new": false
     },
     {
+      "id": "d2f8f9e5283a640f",
+      "title": "Print Residency - Spring & Summer - Barcelona 2027 - La Maldita Estampa",
+      "url": "https://artistcommunities.org/directory/open-calls/print-residency-spring-summer-barcelona-2027-la-maldita-estampa-0",
+      "source": "Artist Communities Alliance",
+      "organization": "La Maldita Estampa",
+      "deadline": "2027-01-15",
+      "days_left": 17,
+      "fee": "",
+      "eligibility": "",
+      "location": "Barcelona, Spain",
+      "type": "residency",
+      "categories": "",
+      "summary": "La Maldita Estampa | Print Residency - Spring & Summer - Barcelona 2027 - La Maldita Estampa",
+      "score": 14,
+      "band": "watch",
+      "reasons": [
+        "deadline within 21 days"
+      ],
+      "first_seen": "2026-12-29T21:17:54",
+      "is_new": true
+    },
+    {
       "id": "ff17baff92c74e0f",
       "title": "Sculpture Space International Artist Residency 2028",
       "url": "https://artistcommunities.org/directory/open-calls/sculpture-space-international-artist-residency-2028",
@@ -5792,6 +5858,28 @@
       ],
       "first_seen": "2026-12-19T07:59:37",
       "is_new": false
+    },
+    {
+      "id": "ca14467686713e98",
+      "title": "Your Time at Dorland Mountain Arts",
+      "url": "https://artistcommunities.org/directory/open-calls/your-time-dorland-mountain-arts",
+      "source": "Artist Communities Alliance",
+      "organization": "Dorland Mountain Arts",
+      "deadline": "2027-01-17",
+      "days_left": 19,
+      "fee": "",
+      "eligibility": "",
+      "location": "California, United States",
+      "type": "residency",
+      "categories": "",
+      "summary": "Dorland Mountain Arts | Your Time at Dorland Mountain Arts",
+      "score": 14,
+      "band": "watch",
+      "reasons": [
+        "deadline within 21 days"
+      ],
+      "first_seen": "2026-12-29T21:17:54",
+      "is_new": true
     },
     {
       "id": "d5b394b29a65f08c",
@@ -6424,7 +6512,7 @@
       "location": "Bay Harbor Islands, Florida",
       "type": "opportunity",
       "categories": "",
-      "summary": "Fairs/Festivals Bay Harbor Islands Arts Festival 2027 - Florida Bay Harbor Islands, Florida Application fee: $25 Event dates: Jan 17 - Jan 18, 2027 Deadline: 11:59 p.m. EST Dec. 28, 2026",
+      "summary": "Fairs/Festivals Bay Harbor Islands Arts Festival 2027 - Florida Bay Harbor Islands, Florida Application fee: $25 Event dates: Jan 17 - Jan 18, 2027 Deadline: 11:59 p.m. EST Jan. 4, 2027",
       "score": 10,
       "band": "watch",
       "reasons": [
@@ -7012,6 +7100,26 @@
       "reasons": [],
       "first_seen": "2026-12-19T07:59:37",
       "is_new": false
+    },
+    {
+      "id": "ccc62e6b8c02d0ff",
+      "title": "Arts California: Dorland Mountain Arts",
+      "url": "https://artistcommunities.org/directory/open-calls/arts-california-dorland-mountain-arts",
+      "source": "Artist Communities Alliance",
+      "organization": "Dorland Mountain Arts",
+      "deadline": "2027-02-04",
+      "days_left": 37,
+      "fee": "",
+      "eligibility": "",
+      "location": "California, United States",
+      "type": "residency",
+      "categories": "",
+      "summary": "Dorland Mountain Arts | Arts California: Dorland Mountain Arts",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-29T21:17:54",
+      "is_new": true
     },
     {
       "id": "4d37d61cf2d2c1dd",
@@ -9404,6 +9512,26 @@
       "is_new": false
     },
     {
+      "id": "f3bb6544ea6ae835",
+      "title": "Athenaeum Solo or Group Show 2026-2027",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/18230/CAFE",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2027-09-30",
+      "days_left": 275,
+      "fee": "Application fee: $40 Deadline: 11:59 p.m",
+      "eligibility": "",
+      "location": "Alexandria, Virginia",
+      "type": "exhibition",
+      "categories": "",
+      "summary": "Exhibition Athenaeum Solo or Group Show 2026-2027 Alexandria, Virginia Application fee: $40 Deadline: 11:59 p.m. MDT Sep. 30, 2027",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-29T21:17:54",
+      "is_new": true
+    },
+    {
       "id": "68186dd7d1469444",
       "title": "Open Call for Exhibition Proposals",
       "url": "https://opportunities.wearecreativewest.org/opportunity/18144/CAFE",
@@ -9682,6 +9810,26 @@
       "reasons": [],
       "first_seen": "2026-12-21T09:03:15",
       "is_new": false
+    },
+    {
+      "id": "b9a8f47771bd9a08",
+      "title": "2027/2028 Dorland Residencies",
+      "url": "https://artistcommunities.org/directory/open-calls/20272028-dorland-residencies",
+      "source": "Artist Communities Alliance",
+      "organization": "Dorland Mountain Arts",
+      "deadline": "rolling",
+      "days_left": null,
+      "fee": "",
+      "eligibility": "",
+      "location": "California, United States",
+      "type": "residency",
+      "categories": "",
+      "summary": "Dorland Mountain Arts | 2027/2028 Dorland Residencies",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-29T21:17:54",
+      "is_new": true
     },
     {
       "id": "e7a61f516598f5ad",
@@ -12547,7 +12695,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-29T09:43:43",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "26340bbbf05ffe14",
@@ -13330,6 +13478,26 @@
       "is_new": false
     },
     {
+      "id": "2a694c133e33fdf3",
+      "title": "Iowa Arts Festival 2027",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/14701/ZAPP",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2027-06-06",
+      "days_left": 159,
+      "fee": "Application fee: $35 Event dates: Jun 4",
+      "eligibility": "",
+      "location": "Iowa City, Iowa",
+      "type": "opportunity",
+      "categories": "",
+      "summary": "Fairs/Festivals Iowa Arts Festival 2027 Iowa City, Iowa Application fee: $35 Event dates: Jun 4 - Jun 6, 2027 Deadline: 11:59 p.m. CST Mar. 1, 2027",
+      "score": 6,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-29T21:17:54",
+      "is_new": true
+    },
+    {
       "id": "9488f87de01f7a6a",
       "title": "Webster Arts Fair 2027",
       "url": "https://opportunities.wearecreativewest.org/opportunity/15271/ZAPP",
@@ -13647,7 +13815,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-29T09:43:43",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "06400f8d06324617",
@@ -16095,7 +16263,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-29T09:43:43",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "dd0155ba006e1c99",
@@ -16555,7 +16723,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-29T09:43:43",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "4b95b972c98d9b2e",
@@ -18699,7 +18867,7 @@
     },
     {
       "id": "90b1aef12f9d7ef9",
-      "title": "Grand Traverse Bay Father's Day July 17-18, 2027",
+      "title": "Grand Traverse Bay Summer Art & Craft Show July 17-18, 2027",
       "url": "https://opportunities.wearecreativewest.org/opportunity/15154/ZAPP",
       "source": "Creative West / CaFE",
       "organization": "",
@@ -18710,7 +18878,7 @@
       "location": "Traverse City, Michigan",
       "type": "opportunity",
       "categories": "",
-      "summary": "Fairs/Festivals Grand Traverse Bay Father's Day July 17-18, 2027 Traverse City, Michigan Application fee: $25 Event dates: Jul 17 - Jul 18, 2027 Deadline: 11:59 p.m. EDT Jul. 15, 2027",
+      "summary": "Fairs/Festivals Grand Traverse Bay Summer Art & Craft Show July 17-18, 2027 Traverse City, Michigan Application fee: $25 Event dates: Jul 17 - Jul 18, 2027 Deadline: 11:59 p.m. EDT Jul. 15, 2027",
       "score": 0,
       "band": "watch",
       "reasons": [],
@@ -19398,6 +19566,26 @@
       "is_new": false
     },
     {
+      "id": "80de9aef44180402",
+      "title": "ArtSplash 2027",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/15391/ZAPP",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2027-09-19",
+      "days_left": 264,
+      "fee": "Application fee: $15 / $25 / $45 Event d",
+      "eligibility": "",
+      "location": "Sioux City , Iowa",
+      "type": "opportunity",
+      "categories": "",
+      "summary": "Fairs/Festivals ArtSplash 2027 Sioux City , Iowa Application fee: $15 / $25 / $45 Event dates: Sep 18 - Sep 19, 2027 Deadline: 11:59 p.m. CDT May 9, 2027",
+      "score": 0,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-29T21:17:54",
+      "is_new": true
+    },
+    {
       "id": "06c7d9b001eb2ae7",
       "title": "Grand Traverse Bay Fall A&C, September 18-19, 2027",
       "url": "https://opportunities.wearecreativewest.org/opportunity/15160/ZAPP",
@@ -19599,7 +19787,7 @@
     },
     {
       "id": "40b4c88c631b6840",
-      "title": "Colors by the Lake A&C October 2-3, 2027",
+      "title": "Colors by the Lake Art & Craft Show Petoskey October 2-3, 2027",
       "url": "https://opportunities.wearecreativewest.org/opportunity/15163/ZAPP",
       "source": "Creative West / CaFE",
       "organization": "",
@@ -19610,7 +19798,7 @@
       "location": "Petoskey, Michigan",
       "type": "opportunity",
       "categories": "",
-      "summary": "Fairs/Festivals Colors by the Lake A&C October 2-3, 2027 Petoskey, Michigan Application fee: $25 Event dates: Oct 2 - Oct 3, 2027 Deadline: 11:59 p.m. EDT Oct. 1, 2027",
+      "summary": "Fairs/Festivals Colors by the Lake Art & Craft Show Petoskey October 2-3, 2027 Petoskey, Michigan Application fee: $25 Event dates: Oct 2 - Oct 3, 2027 Deadline: 11:59 p.m. EDT Oct. 1, 2027",
       "score": 0,
       "band": "watch",
       "reasons": [],
