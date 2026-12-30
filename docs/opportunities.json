@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-30T09:27:29Z",
+  "generated_at": "2026-12-30T23:00:48Z",
   "artist": "Melinda Hurst Frye",
   "focus": "Soil science, forest ecology, and photography",
   "counts": {
-    "total": 984,
+    "total": 1003,
     "strong": 3,
-    "good": 86,
-    "soon": 126
+    "good": 89,
+    "soon": 125
   },
   "sources": [
     {
@@ -1516,6 +1516,28 @@
       "is_new": false
     },
     {
+      "id": "9775185e0c148c41",
+      "title": "COLOR Exhibition",
+      "url": "https://www.callforentries.com/color-exhibition.html",
+      "source": "CallForEntries",
+      "organization": "",
+      "deadline": "2027-01-28",
+      "days_left": 29,
+      "fee": "",
+      "eligibility": "",
+      "location": "",
+      "type": "exhibition",
+      "categories": "Photography",
+      "summary": "Dusk Gallery invites photographers to submit images for its Color exhibition, celebrating the expressive power of color as the central element of photographic composition.",
+      "score": 32,
+      "band": "good",
+      "reasons": [
+        "photography"
+      ],
+      "first_seen": "2026-12-30T23:00:48",
+      "is_new": true
+    },
+    {
       "id": "c35590a23d48302c",
       "title": "Color Photography Exhibition",
       "url": "https://opportunities.wearecreativewest.org/opportunity/18610/CAFE",
@@ -1558,6 +1580,28 @@
       ],
       "first_seen": "2026-12-19T07:59:37",
       "is_new": false
+    },
+    {
+      "id": "e329c4f0c5deb1f2",
+      "title": "7th Annual Visions of Self for Women",
+      "url": "https://www.callforentries.com/7th-annual-visions-of-self-for-women.html",
+      "source": "CallForEntries",
+      "organization": "",
+      "deadline": "2027-01-31",
+      "days_left": 32,
+      "fee": "",
+      "eligibility": "",
+      "location": "",
+      "type": "exhibition",
+      "categories": "Photography",
+      "summary": "The 7th Annual Visions of Self juried exhibition, sponsored by Yosemite Sierra Artists, celebrates women artists and invites work exploring self-portraiture, identity, emotions, the female experience, and the many ...",
+      "score": 32,
+      "band": "good",
+      "reasons": [
+        "photography"
+      ],
+      "first_seen": "2026-12-30T23:00:48",
+      "is_new": true
     },
     {
       "id": "cf023097a4e84078",
@@ -1734,6 +1778,28 @@
       ],
       "first_seen": "2026-12-19T07:59:37",
       "is_new": false
+    },
+    {
+      "id": "97a4fa9137950d0b",
+      "title": "Avi\u00e1rio Studio Photography Residency 2028",
+      "url": "https://artistcommunities.org/directory/open-calls/aviario-studio-photography-residency-2028",
+      "source": "Artist Communities Alliance",
+      "organization": "Avi\u00e1rio Studio",
+      "deadline": "2027-10-07",
+      "days_left": 281,
+      "fee": "",
+      "eligibility": "",
+      "location": "Portugal",
+      "type": "residency",
+      "categories": "",
+      "summary": "Avi\u00e1rio Studio | Avi\u00e1rio Studio Photography Residency 2028",
+      "score": 32,
+      "band": "good",
+      "reasons": [
+        "photography"
+      ],
+      "first_seen": "2026-12-30T23:00:48",
+      "is_new": true
     },
     {
       "id": "b31b044603114ff9",
@@ -2435,7 +2501,7 @@
         "deadline within 21 days"
       ],
       "first_seen": "2026-12-30T09:27:29",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "b510ae4d9d032666",
@@ -3011,28 +3077,6 @@
       "band": "watch",
       "reasons": [
         "Pacific Northwest / local"
-      ],
-      "first_seen": "2026-12-19T07:59:37",
-      "is_new": false
-    },
-    {
-      "id": "dd19563cf8b22ffe",
-      "title": "Special AIR program for BOOK project (in Trevelin \u2013 Chubut \u2013 Argentina)",
-      "url": "https://artistcommunities.org/directory/open-calls/special-air-program-book-project-trevelin-chubut-argentina",
-      "source": "Artist Communities Alliance",
-      "organization": "We-Che Art Residency",
-      "deadline": "2026-12-30",
-      "days_left": 0,
-      "fee": "",
-      "eligibility": "",
-      "location": "Chubut, Argentina",
-      "type": "residency",
-      "categories": "",
-      "summary": "We-Che Art Residency | Special AIR program for BOOK project (in Trevelin \u2013 Chubut \u2013 Argentina)",
-      "score": 18,
-      "band": "watch",
-      "reasons": [
-        "deadline within 7 days"
       ],
       "first_seen": "2026-12-19T07:59:37",
       "is_new": false
@@ -6689,7 +6733,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-30T09:27:29",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "416ae21dc0aee456",
@@ -6910,6 +6954,26 @@
       "reasons": [],
       "first_seen": "2026-12-22T20:30:16",
       "is_new": false
+    },
+    {
+      "id": "3d9a6b748cd13084",
+      "title": "Avi\u00e1rio Studio Drawing Residency 2026",
+      "url": "https://artistcommunities.org/directory/open-calls/aviario-studio-drawing-residency-2026",
+      "source": "Artist Communities Alliance",
+      "organization": "Avi\u00e1rio Studio",
+      "deadline": "2027-02-02",
+      "days_left": 34,
+      "fee": "",
+      "eligibility": "",
+      "location": "Portugal",
+      "type": "residency",
+      "categories": "",
+      "summary": "Avi\u00e1rio Studio | Avi\u00e1rio Studio Drawing Residency 2026",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-30T23:00:48",
+      "is_new": true
     },
     {
       "id": "ba7c3dc865ad861f",
@@ -7572,6 +7636,26 @@
       "is_new": false
     },
     {
+      "id": "dd19563cf8b22ffe",
+      "title": "Special AIR program for BOOK project (in Trevelin \u2013 Chubut \u2013 Argentina)",
+      "url": "https://artistcommunities.org/directory/open-calls/special-air-program-book-project-trevelin-chubut-argentina",
+      "source": "Artist Communities Alliance",
+      "organization": "We-Che Art Residency",
+      "deadline": "2027-02-28",
+      "days_left": 60,
+      "fee": "",
+      "eligibility": "",
+      "location": "Chubut, Argentina",
+      "type": "residency",
+      "categories": "",
+      "summary": "We-Che Art Residency | Special AIR program for BOOK project (in Trevelin \u2013 Chubut \u2013 Argentina)",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-19T07:59:37",
+      "is_new": false
+    },
+    {
       "id": "f4a2708e2558d1f8",
       "title": "Time and Space",
       "url": "https://artistcommunities.org/directory/open-calls/time-and-space",
@@ -7970,6 +8054,26 @@
       "reasons": [],
       "first_seen": "2026-12-24T08:57:47",
       "is_new": false
+    },
+    {
+      "id": "82a23330a0bb2049",
+      "title": "Homestead Experience Bootcamp program for the creative class (updated 2027 dates)",
+      "url": "https://artistcommunities.org/directory/open-calls/homestead-experience-bootcamp-program-creative-class-updated-2027-dates",
+      "source": "Artist Communities Alliance",
+      "organization": "Camp Wonder Wander",
+      "deadline": "2027-03-22",
+      "days_left": 82,
+      "fee": "",
+      "eligibility": "",
+      "location": "Tennessee, United States",
+      "type": "residency",
+      "categories": "",
+      "summary": "Camp Wonder Wander | Homestead Experience Bootcamp program for the creative class (updated 2027 dates)",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-30T23:00:48",
+      "is_new": true
     },
     {
       "id": "4769839b5bf9596e",
@@ -8998,6 +9102,26 @@
       "is_new": false
     },
     {
+      "id": "a082dcb522cae55d",
+      "title": "Large Format Printmaking Residency - Winter and Spring 2027/28",
+      "url": "https://artistcommunities.org/directory/open-calls/large-format-printmaking-residency-winter-and-spring-202728",
+      "source": "Artist Communities Alliance",
+      "organization": "Avi\u00e1rio Studio",
+      "deadline": "2027-06-30",
+      "days_left": 182,
+      "fee": "",
+      "eligibility": "",
+      "location": "Portugal",
+      "type": "residency",
+      "categories": "",
+      "summary": "Avi\u00e1rio Studio | Large Format Printmaking Residency - Winter and Spring 2027/28",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-30T23:00:48",
+      "is_new": true
+    },
+    {
       "id": "ce2326a71b176e30",
       "title": "Anything Goes 2027",
       "url": "https://opportunities.wearecreativewest.org/opportunity/18526/CAFE",
@@ -9178,6 +9302,26 @@
       "is_new": false
     },
     {
+      "id": "597c12a576d922d8",
+      "title": "Avi\u00e1rio Studio Cyanotype Residency",
+      "url": "https://artistcommunities.org/directory/open-calls/aviario-studio-cyanotype-residency",
+      "source": "Artist Communities Alliance",
+      "organization": "Avi\u00e1rio Studio",
+      "deadline": "2027-07-12",
+      "days_left": 194,
+      "fee": "",
+      "eligibility": "",
+      "location": "Portugal",
+      "type": "residency",
+      "categories": "",
+      "summary": "Avi\u00e1rio Studio | Avi\u00e1rio Studio Cyanotype Residency",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-30T23:00:48",
+      "is_new": true
+    },
+    {
       "id": "e47b0231d447f135",
       "title": "Abstract Zone - 2027 (5th Juried Annual Exhibition, Promotion, Sales)",
       "url": "https://opportunities.wearecreativewest.org/opportunity/18643/CAFE",
@@ -9218,6 +9362,26 @@
       ],
       "first_seen": "2026-12-21T09:03:15",
       "is_new": false
+    },
+    {
+      "id": "1ec91b13227e154e",
+      "title": "Avi\u00e1rio Studio Ceramics Furniture Making Residency",
+      "url": "https://artistcommunities.org/directory/open-calls/aviario-studio-ceramics-furniture-making-residency",
+      "source": "Artist Communities Alliance",
+      "organization": "Avi\u00e1rio Studio",
+      "deadline": "2027-07-25",
+      "days_left": 207,
+      "fee": "",
+      "eligibility": "",
+      "location": "Portugal",
+      "type": "residency",
+      "categories": "",
+      "summary": "Avi\u00e1rio Studio | Avi\u00e1rio Studio Ceramics Furniture Making Residency",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-30T23:00:48",
+      "is_new": true
     },
     {
       "id": "3e29acac77aa97d9",
@@ -9340,6 +9504,26 @@
       "is_new": false
     },
     {
+      "id": "a5860d1ef0b35527",
+      "title": "Avi\u00e1rio Studio Screen Printing Residency 2027/28",
+      "url": "https://artistcommunities.org/directory/open-calls/aviario-studio-screen-printing-residency-202728",
+      "source": "Artist Communities Alliance",
+      "organization": "Avi\u00e1rio Studio",
+      "deadline": "2027-08-10",
+      "days_left": 223,
+      "fee": "",
+      "eligibility": "",
+      "location": "Portugal",
+      "type": "residency",
+      "categories": "",
+      "summary": "Avi\u00e1rio Studio | Avi\u00e1rio Studio Screen Printing Residency 2027/28",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-30T23:00:48",
+      "is_new": true
+    },
+    {
       "id": "76f62be4505de699",
       "title": "2027 Benson Sculpture in the Park Show & Sale",
       "url": "https://opportunities.wearecreativewest.org/opportunity/18484/CAFE",
@@ -9378,6 +9562,66 @@
       "reasons": [],
       "first_seen": "2026-12-20T08:16:56",
       "is_new": false
+    },
+    {
+      "id": "298e8ca2b2438836",
+      "title": "Avi\u00e1rio Studio Multidisciplinary Art Residency - Winter and Spring 2028",
+      "url": "https://artistcommunities.org/directory/open-calls/aviario-studio-multidisciplinary-art-residency-winter-and-spring-2028",
+      "source": "Artist Communities Alliance",
+      "organization": "Avi\u00e1rio Studio",
+      "deadline": "2027-08-20",
+      "days_left": 233,
+      "fee": "",
+      "eligibility": "",
+      "location": "Portugal",
+      "type": "residency",
+      "categories": "",
+      "summary": "Avi\u00e1rio Studio | Avi\u00e1rio Studio Multidisciplinary Art Residency - Winter and Spring 2028",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-30T23:00:48",
+      "is_new": true
+    },
+    {
+      "id": "48d32f8935113c9b",
+      "title": "Avi\u00e1rio Studio Ceramics Figure Sculpting Residency",
+      "url": "https://artistcommunities.org/directory/open-calls/aviario-studio-ceramics-figure-sculpting-residency",
+      "source": "Artist Communities Alliance",
+      "organization": "Avi\u00e1rio Studio",
+      "deadline": "2027-09-10",
+      "days_left": 254,
+      "fee": "",
+      "eligibility": "",
+      "location": "Portugal",
+      "type": "residency",
+      "categories": "",
+      "summary": "Avi\u00e1rio Studio | Avi\u00e1rio Studio Ceramics Figure Sculpting Residency",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-30T23:00:48",
+      "is_new": true
+    },
+    {
+      "id": "1c3784fc17032bd4",
+      "title": "Avi\u00e1rio Studio Artist Book Residency - Spring/Summer 2028",
+      "url": "https://artistcommunities.org/directory/open-calls/aviario-studio-artist-book-residency-springsummer-2028",
+      "source": "Artist Communities Alliance",
+      "organization": "Avi\u00e1rio Studio",
+      "deadline": "2027-09-22",
+      "days_left": 266,
+      "fee": "",
+      "eligibility": "",
+      "location": "Portugal",
+      "type": "residency",
+      "categories": "",
+      "summary": "Avi\u00e1rio Studio | Avi\u00e1rio Studio Artist Book Residency - Spring/Summer 2028",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-30T23:00:48",
+      "is_new": true
     },
     {
       "id": "e7e3887a158b9894",
@@ -9419,6 +9663,26 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-29T21:17:54",
+      "is_new": false
+    },
+    {
+      "id": "982e661154de3a93",
+      "title": "Avi\u00e1rio Studio Printmaking Residency - Winter/Spring 2028",
+      "url": "https://artistcommunities.org/directory/open-calls/aviario-studio-printmaking-residency-winterspring-2028",
+      "source": "Artist Communities Alliance",
+      "organization": "Avi\u00e1rio Studio",
+      "deadline": "2027-10-17",
+      "days_left": 291,
+      "fee": "",
+      "eligibility": "",
+      "location": "Portugal",
+      "type": "residency",
+      "categories": "",
+      "summary": "Avi\u00e1rio Studio | Avi\u00e1rio Studio Printmaking Residency - Winter/Spring 2028",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-30T23:00:48",
       "is_new": true
     },
     {
@@ -9462,6 +9726,26 @@
       "is_new": true
     },
     {
+      "id": "d9461524cb8a65b7",
+      "title": "Avi\u00e1rio Studio Intaglio Printmaking Residency 2027",
+      "url": "https://artistcommunities.org/directory/open-calls/aviario-studio-intaglio-printmaking-residency-2027",
+      "source": "Artist Communities Alliance",
+      "organization": "Avi\u00e1rio Studio",
+      "deadline": "2027-11-05",
+      "days_left": 310,
+      "fee": "",
+      "eligibility": "",
+      "location": "Portugal",
+      "type": "residency",
+      "categories": "",
+      "summary": "Avi\u00e1rio Studio | Avi\u00e1rio Studio Intaglio Printmaking Residency 2027",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-30T23:00:48",
+      "is_new": true
+    },
+    {
       "id": "01f1678dbe54ec05",
       "title": "Uncommon Threads on the Wall",
       "url": "https://opportunities.wearecreativewest.org/opportunity/18711/CAFE",
@@ -9480,6 +9764,66 @@
       "reasons": [],
       "first_seen": "2026-12-23T08:53:31",
       "is_new": false
+    },
+    {
+      "id": "2ca978a0c7a3f665",
+      "title": "Avi\u00e1rio Studio Ceramics Residency - Winter/Spring 2028",
+      "url": "https://artistcommunities.org/directory/open-calls/aviario-studio-ceramics-residency-winterspring-2028",
+      "source": "Artist Communities Alliance",
+      "organization": "Avi\u00e1rio Studio",
+      "deadline": "2027-11-26",
+      "days_left": 331,
+      "fee": "",
+      "eligibility": "",
+      "location": "Portugal",
+      "type": "residency",
+      "categories": "",
+      "summary": "Avi\u00e1rio Studio | Avi\u00e1rio Studio Ceramics Residency - Winter/Spring 2028",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-30T23:00:48",
+      "is_new": true
+    },
+    {
+      "id": "340cc73e493fe123",
+      "title": "Avi\u00e1rio Studio Slab Building Residency",
+      "url": "https://artistcommunities.org/directory/open-calls/aviario-studio-slab-building-residency",
+      "source": "Artist Communities Alliance",
+      "organization": "Avi\u00e1rio Studio",
+      "deadline": "2027-12-10",
+      "days_left": 345,
+      "fee": "",
+      "eligibility": "",
+      "location": "Portugal",
+      "type": "residency",
+      "categories": "",
+      "summary": "Avi\u00e1rio Studio | Avi\u00e1rio Studio Slab Building Residency",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-30T23:00:48",
+      "is_new": true
+    },
+    {
+      "id": "369154d759abb01c",
+      "title": "Avi\u00e1rio Studio Relief Printmaking Residency 2028",
+      "url": "https://artistcommunities.org/directory/open-calls/aviario-studio-relief-printmaking-residency-2028",
+      "source": "Artist Communities Alliance",
+      "organization": "Avi\u00e1rio Studio",
+      "deadline": "2027-12-14",
+      "days_left": 349,
+      "fee": "",
+      "eligibility": "",
+      "location": "Portugal",
+      "type": "residency",
+      "categories": "",
+      "summary": "Avi\u00e1rio Studio | Avi\u00e1rio Studio Relief Printmaking Residency 2028",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-30T23:00:48",
+      "is_new": true
     },
     {
       "id": "f8667ff33da11593",
@@ -12062,7 +12406,7 @@
       "location": "",
       "type": "opportunity",
       "categories": "",
-      "summary": "From a Concerned Citizen Letter to America by Denise Duhamel",
+      "summary": "The Year\u2019s Best Speculative Ecofiction Terrain.org Podcast: Season 2, Episode 8",
       "score": 8,
       "band": "watch",
       "reasons": [
@@ -12091,7 +12435,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2026-12-30T09:27:29",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "bd978bb766690e9c",
@@ -12113,7 +12457,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2026-12-30T09:27:29",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "697a04c37ae63773",
@@ -12135,7 +12479,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2026-12-30T09:27:29",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "a6bfe5591641076e",
@@ -12951,7 +13295,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-30T09:27:29",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "2552937a3e7452d9",
@@ -13491,7 +13835,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-29T21:17:54",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "9488f87de01f7a6a",
@@ -16269,12 +16613,12 @@
       "organization": "",
       "deadline": "2027-01-24",
       "days_left": 25,
-      "fee": "",
+      "fee": "Application fee: $30 Event dates: Jan 23",
       "eligibility": "",
       "location": "Pinecrest, Florida",
       "type": "opportunity",
       "categories": "",
-      "summary": "Fairs/Festivals Pinecrest Gardens Art and Design Fair 2027 Pinecrest, Florida Event dates: Jan 23 - Jan 24, 2027 Deadline: 11:59 p.m. EST Jan. 15, 2027",
+      "summary": "Fairs/Festivals Pinecrest Gardens Art and Design Fair 2027 Pinecrest, Florida Application fee: $30 Event dates: Jan 23 - Jan 24, 2027 Deadline: 11:59 p.m. EST Jan. 15, 2027",
       "score": 0,
       "band": "watch",
       "reasons": [],
@@ -16702,6 +17046,26 @@
       "is_new": false
     },
     {
+      "id": "0edaa21a85de4136",
+      "title": "We Made This Art Fair 2027",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/14899/ZAPP",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2027-03-07",
+      "days_left": 67,
+      "fee": "Application fee: $25 Event dates: Mar 6",
+      "eligibility": "",
+      "location": "Minneapolis, Minnesota",
+      "type": "opportunity",
+      "categories": "",
+      "summary": "Fairs/Festivals We Made This Art Fair 2027 Minneapolis, Minnesota Application fee: $25 Event dates: Mar 6 - Mar 7, 2027 Deadline: 11:59 p.m. CST Jan. 3, 2027",
+      "score": 0,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-30T23:00:48",
+      "is_new": true
+    },
+    {
       "id": "2525b366aa4f3a51",
       "title": "Arizona Wine Country Artists Village Spring March 2027",
       "url": "https://opportunities.wearecreativewest.org/opportunity/14956/ZAPP",
@@ -16760,6 +17124,26 @@
       "reasons": [],
       "first_seen": "2026-12-21T09:03:15",
       "is_new": false
+    },
+    {
+      "id": "97f4d64edfac8229",
+      "title": "Marco Island Fine Art in the Park - March 13-14, 2027",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/14535/ZAPP",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2027-03-14",
+      "days_left": 74,
+      "fee": "Application fee: $20 / $25 Event dates:",
+      "eligibility": "",
+      "location": "Marco Island, Florida",
+      "type": "opportunity",
+      "categories": "",
+      "summary": "Fairs/Festivals Marco Island Fine Art in the Park - March 13-14, 2027 Marco Island, Florida Application fee: $20 / $25 Event dates: Mar 13 - Mar 14, 2027 Deadline: 11:59 p.m. EST Mar. 11, 2027",
+      "score": 0,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-30T23:00:48",
+      "is_new": true
     },
     {
       "id": "4e75785fbfd2bdb9",
@@ -19599,7 +19983,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-29T21:17:54",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "06c7d9b001eb2ae7",
