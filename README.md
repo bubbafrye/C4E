@@ -4,7 +4,9 @@ Scanner and dashboard for arts calls, grants, residencies, awards, commissions, 
 
 ## Dashboard
 
-The public dashboard is served from `docs/` on GitHub Pages.
+The public dashboard is served from `docs/` on GitHub Pages and at `https://hurstfrye.com/c4e/`.
+
+`.github/workflows/deploy.yml` mirrors `docs/` to `https://hurstfrye.com/c4e/` over SFTP after every push to `main` and every successful scan. It uses the `SFTP_USERNAME` and `SFTP_PASSWORD` repository secrets.
 
 GitHub Actions runs a background scan at 6:15 AM and 6:15 PM Pacific and publishes `docs/opportunities.json`.
 
@@ -16,7 +18,7 @@ On-demand scans run on this computer. Start the local dashboard server:
 python3 -m c4e.serve
 ```
 
-Then open `http://127.0.0.1:8765/` and use **Scan Now**. The same button on the GitHub Pages site can start a local scan if that server is running.
+Then open `http://127.0.0.1:8765/` and use **Scan Now**. The same button on the public site can start a local scan if that server is running.
 
 ## Run a scan
 

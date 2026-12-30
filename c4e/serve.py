@@ -15,6 +15,8 @@ PORT = 8765
 DOCS = os.path.join(ROOT, "docs")
 ALLOWED_ORIGINS = {
     "https://bubbafrye.github.io",
+    "https://hurstfrye.com",
+    "https://www.hurstfrye.com",
     "http://127.0.0.1:8765",
     "http://localhost:8765",
 }

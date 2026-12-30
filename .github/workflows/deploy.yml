@@ -1,0 +1,93 @@
+name: Deploy dashboard
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # Commits pushed by the scan workflow do not trigger push workflows.
+  workflow_run:
+    workflows: ["Scan opportunities"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: c4e-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install SFTP client
+        # The host only offers ssh-rsa host keys, which Paramiko 5 dropped.
+        run: pip install "paramiko==4.0.0"
+
+      - name: Upload docs to hurstfrye.com/c4e
+        env:
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_HOST_KEY: AAAAB3NzaC1yc2EAAAADAQABAAACAQCzkrwDdykdiE4DFMlNxiEk2hehBnYRJfuasxmy753TT/xaxrO1JtZg2ssEZA9BqJHVH0JujChOpV1ogTOk7LUMVo/C5mWc0JEQNPxKtWFXhDUOltxLpVArfn3PogugaIinSF4eBcZAa9Zzwgmw25BahZZtpMQm3oTLvGTHKLibmRf6mF0/z3kikEYGTTBi+52XxYc7Uj+mP+r7tL+eREDEZwMxbNxT7oPhUfgt8sfo8kmCFVZExv0HsZJb2NFZwi3zrgAYCgx1f6sU7U3uyxq3GeRzCsQI8cveKpBj4fpMHmqKCyL5K5qBY/ptZ/y2DCS0ygguHXDUsBOkl6NJ5ZgfqaHYAOi+3s4b9Xw3Z4GhfO2nB2JDTxdOE3jDcY/DHDQRFPS7bHiiZgWVYxdXbGepLvwhTfqMOnYo/9Y93Qx8mBQjOVKSfhxz+C2JNfLKemtXc0n+y1/J5xw6QbEqFxrRePtScssL+LKHGxgpYa52hcz1UkAMhscnz04R6/i7moyB8Us7uStfK1wX9nBMSDxbRFk5ahTzCV9jILETJDExWMFjz5gFZDVkWol5lkb0R/9Ve/suOq7o7jKlQHYShrcQUZm9gRbwaPhjErX649qslSibP7rZzdZlKwIbLm7GOEppJer72rXXh6s174oNN4sK0oqFCpwfKuMcrseXTVQIfw==
+        run: |
+          python3 - <<'PY'
+          import base64
+          import os
+          import stat
+          from pathlib import Path
+
+          import paramiko
+
+
+          def is_dir(entry):
+              return stat.S_ISDIR(entry.st_mode)
+
+
+          def remove(sftp, path, entry):
+              if is_dir(entry):
+                  for child in sftp.listdir_attr(path):
+                      remove(sftp, f"{path}/{child.filename}", child)
+                  sftp.rmdir(path)
+              else:
+                  sftp.remove(path)
+              print(f"Removed {path}")
+
+
+          def sync(sftp, source, target):
+              remote = {entry.filename: entry for entry in sftp.listdir_attr(target)}
+              kept = set()
+              # Upload index.html last so its assets are already in place.
+              for item in sorted(source.iterdir(), key=lambda p: (p.name == "index.html", p.name)):
+                  if item.name.startswith("."):
+                      continue
+                  kept.add(item.name)
+                  path = f"{target}/{item.name}"
+                  if item.is_dir():
+                      if item.name not in remote:
+                          sftp.mkdir(path)
+                      sync(sftp, item, path)
+                  else:
+                      sftp.put(str(item), path)
+                      print(f"Uploaded {path}")
+              for name, entry in remote.items():
+                  if name not in kept and not name.startswith("."):
+                      remove(sftp, f"{target}/{name}", entry)
+
+
+          transport = paramiko.Transport(("ftp.hurstfrye.com", 2222))
+          transport.connect(
+              hostkey=paramiko.RSAKey(data=base64.b64decode(os.environ["SFTP_HOST_KEY"])),
+              username=os.environ["SFTP_USERNAME"],
+              password=os.environ["SFTP_PASSWORD"],
+          )
+          # The SFTP account is confined to the c4e folder.
+          sync(paramiko.SFTPClient.from_transport(transport), Path("docs"), ".")
+          transport.close()
+          PY
