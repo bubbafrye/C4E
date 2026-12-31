@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-31T09:32:22Z",
+  "generated_at": "2026-12-31T21:00:00Z",
   "artist": "Melinda Hurst Frye",
   "focus": "Soil science, forest ecology, and photography",
   "counts": {
-    "total": 1000,
+    "total": 1003,
     "strong": 3,
     "good": 87,
-    "soon": 126
+    "soon": 127
   },
   "sources": [
     {
@@ -566,7 +566,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2026-12-31T09:32:22",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "b6020bdb5f760088",
@@ -3269,6 +3269,28 @@
       "type": "residency",
       "categories": "",
       "summary": "La Maldita Estampa | Print Residency - Spring - Barcelona 2027 - La Maldita Estampa.",
+      "score": 18,
+      "band": "watch",
+      "reasons": [
+        "deadline within 7 days"
+      ],
+      "first_seen": "2026-12-19T07:59:37",
+      "is_new": false
+    },
+    {
+      "id": "ace555f9f175bfe1",
+      "title": "The Art of Us: Many Voices, One Community - Juried Call for Entry",
+      "url": "https://www.artworkarchive.com/call-for-entry/the-art-of-us-many-voices-one-community-juried-call-for-entry-2026",
+      "source": "Artwork Archive",
+      "organization": "Palette of Roses Art League",
+      "deadline": "2026-12-31",
+      "days_left": 0,
+      "fee": "$35.00",
+      "eligibility": "Local",
+      "location": "Tyler, TX 75702, United States",
+      "type": "exhibition",
+      "categories": "",
+      "summary": "Palette of Roses Art League and Gallery Main Street OPEN ART CALL for The Art of Us - 2027Entry Fee: $35 for 1st entry piece and $15 for each additional entry piece. 10 piece Maximum entryDiscount Code:...",
       "score": 18,
       "band": "watch",
       "reasons": [
@@ -12761,7 +12783,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-31T09:32:22",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "a4f51aa6d6ed620b",
@@ -13782,6 +13804,26 @@
       "reasons": [],
       "first_seen": "2026-12-21T09:03:15",
       "is_new": false
+    },
+    {
+      "id": "20ef8993ff41b14b",
+      "title": "Putnam CT Fine Arts and Crafts Fair 2027",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/18428/CAFE",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2027-06-13",
+      "days_left": 164,
+      "fee": "Application fee: $15 Event dates: Jun 12",
+      "eligibility": "",
+      "location": "Putnam, Connecticut",
+      "type": "opportunity",
+      "categories": "",
+      "summary": "Fairs/Festivals Putnam CT Fine Arts and Crafts Fair 2027 Putnam, Connecticut Application fee: $15 Event dates: Jun 12 - Jun 13, 2027 Deadline: 11:59 p.m. EDT Mar. 31, 2027",
+      "score": 6,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-31T21:00:00",
+      "is_new": true
     },
     {
       "id": "00b85585bf61d8fe",
@@ -14805,7 +14847,7 @@
         "deadline within 21 days"
       ],
       "first_seen": "2026-12-31T09:32:22",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "af7a3c553170f6e9",
@@ -14891,7 +14933,7 @@
         "deadline within 21 days"
       ],
       "first_seen": "2026-12-31T09:32:22",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "bfd49e6f942cc9cf",
@@ -14906,7 +14948,7 @@
       "location": "Venice, Florida",
       "type": "opportunity",
       "categories": "",
-      "summary": "Fairs/Festivals Venice-Nokomis Rotary Art Festival 2027 - 35th Annual Venice, Florida Application fee: $30 Event dates: Jan 16 - Jan 17, 2027 Deadline: 11:59 p.m. EST Dec. 27, 2026",
+      "summary": "Fairs/Festivals Venice-Nokomis Rotary Art Festival 2027 - 35th Annual Venice, Florida Application fee: $30 Event dates: Jan 16 - Jan 17, 2027 Deadline: 11:59 p.m. EST Jan. 3, 2027",
       "score": 4,
       "band": "watch",
       "reasons": [
@@ -16908,7 +16950,7 @@
       "location": "Englewood, Florida",
       "type": "opportunity",
       "categories": "",
-      "summary": "Fairs/Festivals Englewood Invitational Spring Art Festival 2027 Englewood, Florida Application fee: $25 Event dates: Mar 6 - Mar 7, 2027 Deadline: 11:59 p.m. EST Jan. 5, 2027",
+      "summary": "Fairs/Festivals Englewood Invitational Spring Art Festival 2027 Englewood, Florida Application fee: $25 Event dates: Mar 6 - Mar 7, 2027 Deadline: 11:59 p.m. EST Jan. 15, 2027",
       "score": 0,
       "band": "watch",
       "reasons": [],
@@ -17413,6 +17455,26 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2026-12-31T09:32:22",
+      "is_new": true
+    },
+    {
+      "id": "0080323ea223530d",
+      "title": "South Street Art Festival 2027",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/14974/ZAPP",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2027-04-11",
+      "days_left": 101,
+      "fee": "Application fee: $25 Event dates: Apr 9",
+      "eligibility": "",
+      "location": "Arlington, Texas",
+      "type": "opportunity",
+      "categories": "",
+      "summary": "Fairs/Festivals South Street Art Festival 2027 Arlington, Texas Application fee: $25 Event dates: Apr 9 - Apr 11, 2027 Deadline: 11:59 p.m. CST Dec. 31, 2026",
+      "score": 0,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-31T21:00:00",
       "is_new": true
     },
     {
