@@ -1,9 +1,9 @@
 {
-  "generated_at": "2027-01-01T09:53:39Z",
+  "generated_at": "2027-01-01T21:24:43Z",
   "artist": "Melinda Hurst Frye",
   "focus": "Soil science, forest ecology, and photography",
   "counts": {
-    "total": 1011,
+    "total": 1016,
     "strong": 3,
     "good": 92,
     "soon": 156
@@ -334,7 +334,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "b6020bdb5f760088",
@@ -380,7 +380,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "247d54780fe39bbf",
@@ -589,7 +589,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "dd7cce9826eabc6c",
@@ -612,7 +612,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "ba8aff44a52bcb31",
@@ -635,7 +635,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "94176d2d074b8103",
@@ -658,7 +658,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "0a5d35e776e982d3",
@@ -2045,7 +2045,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "9c05dd7f240c5dca",
@@ -2068,7 +2068,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "41bec8e3455640f7",
@@ -2114,7 +2114,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "6aee61f55674d49e",
@@ -2501,7 +2501,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "020afa26962a6fe3",
@@ -3124,7 +3124,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "f903e38c59101c61",
@@ -4627,7 +4627,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "1e2b2e6e9d30e4dd",
@@ -4649,7 +4649,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "14ad8ee1e3fb53d5",
@@ -4671,7 +4671,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "c172c88eae7cc3a5",
@@ -4737,7 +4737,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "993e2a5cd51aed45",
@@ -4759,7 +4759,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "166a2d562772169b",
@@ -4781,7 +4781,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "dff89c9ddc66cbae",
@@ -4803,7 +4803,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "a557e5b65ac1e23e",
@@ -4825,7 +4825,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "76c414270b61fe02",
@@ -4847,7 +4847,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "8f3b4b15b8e9ebf6",
@@ -4869,7 +4869,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "a70c4326d03ebc7d",
@@ -4913,7 +4913,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "f916dba6df905d61",
@@ -4935,7 +4935,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "96a0ecd664d9d589",
@@ -4957,7 +4957,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "ce5e73a5f9a83ef7",
@@ -5023,7 +5023,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "ed9a5124d30adc55",
@@ -5045,7 +5045,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "7b9746d9e4ae64bc",
@@ -5067,7 +5067,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "6a50bd0609be25f1",
@@ -5906,6 +5906,28 @@
       "is_new": false
     },
     {
+      "id": "b133228866c0526d",
+      "title": "Made in New York 2027",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/18497/CAFE",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2027-01-22",
+      "days_left": 21,
+      "fee": "Application fee: $35 Deadline: 11:59 p.m",
+      "eligibility": "",
+      "location": "Auburn, New York",
+      "type": "exhibition",
+      "categories": "",
+      "summary": "Exhibition Made in New York 2027 Auburn, New York Application fee: $35 Deadline: 11:59 p.m. EST Jan. 22, 2027",
+      "score": 14,
+      "band": "watch",
+      "reasons": [
+        "deadline within 21 days"
+      ],
+      "first_seen": "2027-01-01T21:24:43",
+      "is_new": true
+    },
+    {
       "id": "675f27caf8d3cbcb",
       "title": "City of Spokane 2027-2029 Poet Laureate",
       "url": "https://opportunities.wearecreativewest.org/opportunity/18638/CAFE",
@@ -6322,7 +6344,7 @@
         "deadline within 21 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "3b0f90c02e5ac55f",
@@ -6571,6 +6593,26 @@
       "reasons": [],
       "first_seen": "2026-12-19T07:59:37",
       "is_new": false
+    },
+    {
+      "id": "d6c674dc1d2e4bbf",
+      "title": "Buinho Creatives Residency (Portugal) \u2014 Spring 2027",
+      "url": "https://artistcommunities.org/directory/open-calls/buinho-creatives-residency-portugal-spring-2027",
+      "source": "Artist Communities Alliance",
+      "organization": "Buinho",
+      "deadline": "2027-01-29",
+      "days_left": 28,
+      "fee": "",
+      "eligibility": "",
+      "location": "Portugal",
+      "type": "residency",
+      "categories": "",
+      "summary": "Buinho | Buinho Creatives Residency (Portugal) \u2014 Spring 2027",
+      "score": 10,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2027-01-01T21:24:43",
+      "is_new": true
     },
     {
       "id": "776d061da49140f9",
@@ -8150,7 +8192,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "08fe0a856842024b",
@@ -9096,7 +9138,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "ce2326a71b176e30",
@@ -12390,7 +12432,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "62711baa036757f4",
@@ -12412,7 +12454,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "c96f6d14b84179c4",
@@ -12478,7 +12520,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "8c456394932f0ac5",
@@ -12500,7 +12542,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "a91f0b2150904994",
@@ -12544,7 +12586,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "c454a38ad7e4e4c2",
@@ -12566,7 +12608,7 @@
         "deadline within 7 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "6566baa63977a41c",
@@ -13598,7 +13640,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "17b2b47c58e78b8a",
@@ -13722,7 +13764,7 @@
     },
     {
       "id": "b44d43e0edba4374",
-      "title": "Jacksonville Arts Festival 2027, Jacksonville, FL (Inaguaral) Riverfront Plaza",
+      "title": "Jacksonville Arts Festival 2027, Jacksonville, FL (Spring/Inaguaral) Riverfront Plaza",
       "url": "https://opportunities.wearecreativewest.org/opportunity/14906/ZAPP",
       "source": "Creative West / CaFE",
       "organization": "",
@@ -13733,7 +13775,7 @@
       "location": "Jacksonville, Florida",
       "type": "opportunity",
       "categories": "",
-      "summary": "Fairs/Festivals Jacksonville Arts Festival 2027, Jacksonville, FL (Inaguaral) Riverfront Plaza Jacksonville, Florida Application fee: $35 Event dates: May 22 - May 23, 2027 Deadline: 11:59 p.m. EDT Apr. 8, 2027",
+      "summary": "Fairs/Festivals Jacksonville Arts Festival 2027, Jacksonville, FL (Spring/Inaguaral) Riverfront Plaza Jacksonville, Florida Application fee: $35 Event dates: May 22 - May 23, 2027 Deadline: 11:59 p.m. EDT Apr. 8, 2027",
       "score": 6,
       "band": "watch",
       "reasons": [],
@@ -15002,7 +15044,7 @@
         "deadline within 21 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "1bd34ca53dac0410",
@@ -15110,7 +15152,7 @@
         "deadline within 21 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "f77004c22b0d36b4",
@@ -15154,7 +15196,7 @@
         "deadline within 21 days"
       ],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "a0b39f511c819c2f",
@@ -16841,6 +16883,26 @@
       "is_new": false
     },
     {
+      "id": "0ad4d20290393e0c",
+      "title": "Terrain.org Submissions",
+      "url": "https://www.terrain.org/submit/",
+      "source": "Terrain.org",
+      "organization": "",
+      "deadline": "2027-01-31",
+      "days_left": 30,
+      "fee": "",
+      "eligibility": "",
+      "location": "",
+      "type": "opportunity",
+      "categories": "",
+      "summary": "The Year\u2019s Best Speculative Ecofiction Terrain.org Podcast: Season 2, Episode 8",
+      "score": 0,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2026-12-19T07:59:37",
+      "is_new": false
+    },
+    {
       "id": "1b800bcfb5f45cec",
       "title": "Central Park Art Festival 2027 - 50th Annual Show",
       "url": "https://opportunities.wearecreativewest.org/opportunity/14831/ZAPP",
@@ -16939,6 +17001,26 @@
       "reasons": [],
       "first_seen": "2026-12-21T09:03:15",
       "is_new": false
+    },
+    {
+      "id": "8c0c37115dc2bcb2",
+      "title": "Ellis Square Art Market, Savannah, GA : Feb 19-20-21, 2027",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/15058/ZAPP",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2027-02-21",
+      "days_left": 51,
+      "fee": "Application fee: $30 Event dates: Feb 19",
+      "eligibility": "",
+      "location": "Savannah, Georgia",
+      "type": "opportunity",
+      "categories": "",
+      "summary": "Fairs/Festivals Ellis Square Art Market, Savannah, GA : Feb 19-20-21, 2027 Savannah, Georgia Application fee: $30 Event dates: Feb 19 - Feb 21, 2027 Deadline: 11:59 p.m. EST Jan. 13, 2027",
+      "score": 0,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2027-01-01T21:24:43",
+      "is_new": true
     },
     {
       "id": "4179e5e1cc625091",
@@ -17178,7 +17260,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "2525b366aa4f3a51",
@@ -19718,7 +19800,7 @@
       "band": "watch",
       "reasons": [],
       "first_seen": "2027-01-01T09:53:39",
-      "is_new": true
+      "is_new": false
     },
     {
       "id": "b60d9f949119be1e",
@@ -20099,6 +20181,26 @@
       "reasons": [],
       "first_seen": "2026-12-21T09:03:15",
       "is_new": false
+    },
+    {
+      "id": "741bbfb4cda57f37",
+      "title": "Ellis Square Art Market, Savannah, GA September 10-12 2027",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/15187/ZAPP",
+      "source": "Creative West / CaFE",
+      "organization": "",
+      "deadline": "2027-09-12",
+      "days_left": 254,
+      "fee": "Application fee: $30 Event dates: Sep 10",
+      "eligibility": "",
+      "location": "Savannah, Georgia",
+      "type": "opportunity",
+      "categories": "",
+      "summary": "Fairs/Festivals Ellis Square Art Market, Savannah, GA September 10-12 2027 Savannah, Georgia Application fee: $30 Event dates: Sep 10 - Sep 12, 2027 Deadline: 11:59 p.m. EDT Jul. 1, 2027",
+      "score": 0,
+      "band": "watch",
+      "reasons": [],
+      "first_seen": "2027-01-01T21:24:43",
+      "is_new": true
     },
     {
       "id": "02523ca64c6a2a26",
